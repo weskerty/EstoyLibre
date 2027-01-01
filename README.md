@@ -62,7 +62,7 @@ Lo que ve cada uno: todos, el nombre y la zona del chofer; el chofer al que le s
 ## Que falta
 
 - iPhone: recibir pedidos con la pantalla apagada, sin probar.
-- Con otra app adelante o la pantalla apagada el navegador no da la posicion: el cliente ve "ubicacion de hace N". Para eso hace falta una app.
+- Con otra app adelante o la pantalla apagada el navegador puede dejar de dar la posicion: el cliente ve "ubicacion de hace N". Una app lo resolveria.
 - Otros idiomas.
 - No hay verificacion de personas ni administrador: cada uno bloquea a quien quiera.
 
