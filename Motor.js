@@ -230,7 +230,7 @@ export function MT1(o){
   M.ini=async()=>{
     await SL_T0;P=SL_R1({op:UP,cl:UP});LI();
     const s=C.get('el_s'),e=s?Date.now()-s.t:0;
-    if(await ID())if(s?.my&&e<(s.VJ?216e5:s.my.m==='b'?18e4:6e5)){
+    if(await ID())if(s?.my&&[s.VJ,s.my.m==='b'&&s.my].every(v=>!v||TF[v.tf])&&e<(s.VJ?216e5:s.my.m==='b'?18e4:6e5)){
       M.my=s.my;M.VJ=s.VJ||null;TM=s.TM||0;M.my.w=Date.now()+6e3;if(M.VJ?.q)M.VJ.q.u=0;
       if(M.my.m==='l'&&M.my.a!=null&&!M.gp){M.gp=[M.my.a,M.my.o];M.gx=M.my.z?0:1;}
       if(M.VJ)LQ.set(M.VJ.p,M.VJ);if(M.my.m==='l'&&M.VJ?.et&&!M.VJ.ok)VE(M.VJ);AR();
