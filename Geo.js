@@ -18,6 +18,6 @@ export function ZB1(g){
 }
 export const KT=(a,o,b,p)=>{const r=Math.PI/180,s=Math.sin((b-a)*r/2)**2+Math.cos(a*r)*Math.cos(b*r)*Math.sin((p-o)*r/2)**2;return 12742*Math.asin(Math.sqrt(Math.min(1,s)));};
 export const OC=d=>Number.isFinite(d.a)&&Number.isFinite(d.o)&&Math.abs(d.a)<=90&&Math.abs(d.o)<=180;
-export const KE=k=>k<1?Math.round(k*100)*10+' m':(k<20?k.toFixed(1):Math.round(k))+' km';
+export const KE=k=>k<1?Math.round(k*100)*10+' m':(k<20?k.toFixed(1).replace('.',','):Math.round(k))+' km';
 export const KM=k=>k<1.5?'1 km o menos':(k<20?Math.round(k):Math.round(k/5)*5)+' km';
 export const MI=(k,s)=>k>150?'':Math.max(1,Math.round(k*1.35/(s==='moto'?30:25)*60))+' min';

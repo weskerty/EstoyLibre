@@ -11,7 +11,8 @@
 <meta property="og:image" content="%URL%/portada.png">
 <meta property="og:url" content="%URL%/">
 <link rel="canonical" href="%URL%/">
-<meta name="theme-color" content="#15803d">
+<meta name="theme-color" content="#101214">
+<meta name="color-scheme" content="dark">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icono.png">
@@ -21,17 +22,20 @@
 <link rel="modulepreload" href="../P2P/1/p2p.js">
 <link rel="modulepreload" href="Motor.js">
 <link rel="modulepreload" href="Geo.js">
+<link rel="modulepreload" href="Tarifa.js">
+<link rel="modulepreload" href="Qr.js">
 <link rel="modulepreload" href="Chat.js">
 <link rel="modulepreload" href="Archivos.js">
 <link rel="modulepreload" href="Ui.js">
 </head>
 <body>
+<div id="M"></div>
+<div id="PI" hidden><span>🙋</span></div>
 <header id="T"><h1>🙋 Estoy Libre</h1><button type="button" id="TC" aria-label="Contactos y viajes">⭐</button><button type="button" id="TM" aria-label="Como funciona">?</button></header>
-<div id="LL" role="alert" hidden></div>
-<main>
-<div id="W"><div id="M"></div><div id="PI" hidden>📍</div><button type="button" id="GP" aria-label="Mi ubicacion">🎯</button><div id="AV" role="status" hidden></div></div>
+<button type="button" id="GP" aria-label="Mi ubicacion">🎯</button>
 <section id="P" aria-label="Viaje"><p>Cargando...</p></section>
-</main>
+<div id="LL" role="alert" hidden></div>
+<div id="AV" role="status" hidden></div>
 <noscript>Hace falta JavaScript</noscript>
 <script src="lib/leaflet/leaflet.js"></script>
 <script type="module" src="Libre.js"></script>

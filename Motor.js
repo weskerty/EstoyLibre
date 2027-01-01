@@ -1,6 +1,7 @@
 /*! Estoy Libre - Copyright (c) 2027 Weskerty - LaWiskaPY - MIT */
 import{SL_N as N,SL_R1,SL_PV,SL_NW as NW,SL_T0,AM_T,AM_N,AM_G,AM_Y,BL_S,BL_C,PV1,PU_CADA,PU_FIN}from'p2p';
 import{GH,GE1,GD1,ZB1,KT,OC}from'./Geo.js';
+import{TF,PX1,PF1,CK1}from'./Tarifa.js';
 export const ET='estoylibre:1',SV={moto:['🏍️','Moto'],coche:['🚗','Coche']};
 const TL=600,IH=/^[0-9a-f]{64}$/,I0='0'.repeat(12),TG=(v,k)=>v.tags.find(t=>t[0]===k)?.[1];
 const AZ=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>x.toString(16).padStart(2,'0')).join('');
@@ -13,7 +14,7 @@ export function MT1(o){
   const UP=()=>o.on?.(),SU=n=>o.suena?.(n),AV1=(n,t)=>{SU(n);o.avisa?.(t);};
   const GU=()=>{TS=Date.now();C.set('el_s',M.my?{t:TS,TM,my:M.my,VJ:M.VJ}:null);};
   const SE=(p,k,i,d,s)=>K?K.senal(p,{k,i,...d},s).catch(()=>false):Promise.resolve(false);
-  const GS=async(p,k,i)=>{for(let n=0;n<12;n++){if(await SE(p,k,i,{},21600))return;await new Promise(r=>setTimeout(r,5000));}};
+  const GS=async(p,k,i,d)=>{for(let n=0;n<12;n++){if(await SE(p,k,i,d||{},21600))return;await new Promise(r=>setTimeout(r,5000));}};
 
   const GC=()=>{
     const l=Object.entries(M.CO).sort((a,b)=>(b[1].f||0)-(a[1].f||0)||(b[1].t||0)-(a[1].t||0)).slice(0,200);M.CO=Object.fromEntries(l);C.set('el_c',M.CO);
@@ -56,7 +57,7 @@ export function MT1(o){
   };
   const EX=()=>{if(K&&!(M.my&&(M.my.m==='l'||M.VJ))&&!o.oculto?.())for(const n of M.li().filter(n=>n.f).slice(0,8))SE(n.p,'e',I0);};
 
-  const LA=b=>{const y=M.my;SE(b.p,'q',y.i,{s:y.s,x:y.x,of:y.of,g:GE1(y.a,y.o,6),...(y.ta!=null?{h:GE1(y.ta,y.to,6)}:{}),n:Y.n});b.u=Date.now();};
+  const LA=b=>{const y=M.my;SE(b.p,'q',y.i,{s:y.s,x:y.x,km:y.k,l:y.l,tf:y.tf,g:GE1(y.a,y.o,6),h:GE1(y.ta,y.to,6),n:Y.n});b.u=Date.now();};
   const LV=()=>{const w=M.VJ,y=M.my;if(y.a==null)return;LT=Date.now();LP=[y.a,y.o];SE(w.p,'g',w.i,{a:+y.a.toFixed(5),o:+y.o.toFixed(5),z:M.gx?0:1});};
   const PD=(k,d,m)=>{M.VJ.q={k,d:d||{},n:0,m,u:0};PR(Date.now());};
   const PR=t=>{
@@ -67,6 +68,8 @@ export function MT1(o){
     else if(q.k==='v'&&!w.lt){GS(w.p,'c',w.i);NO.set(w.p,1/0);M.VJ=null;M.ms=w.n+' dejo de contestar';BR();}
     GU();UP();
   };
+  const MA=w=>{GS(w.p,'c',w.i,{d:1});RJ.add(w.i);M.VJ=null;M.ms='⚠️ La distancia que mando '+w.n+' no coincide: cancelado';AV1(1,M.ms);PU();GU();UP();};
+  const VE=async w=>{const r=await CK1([w.a,w.o],[w.ta,w.to],w.k,w.l,o.ruta).catch(()=>2);if(M.VJ!==w)return;if(!r)return MA(w);w.ok=r;GU();UP();};
   const BR=()=>{const y=M.my,t=Date.now();y.w=t+6e3;y.f=Math.max(y.f,t+36e5);M.BS.clear();LI();TI();};
   const OR=(y,n)=>n.p===y.pr?0:n.f&&n.d<15?1:2;
   const BU=t=>{
@@ -101,7 +104,7 @@ export function MT1(o){
 
   function SN({p,d}){
     const{k,i}=d,y=M.my,w=M.VJ,l=M.LL,b=M.BS.get(p);
-    if(k==='w'){if(w?.p===p||M.CO[p]?.f)o.llamada?.(p,d);return;}
+    if(k==='w'){const c=Object.hasOwn(M.CO,p)&&M.CO[p];if(w?.p===p||c&&(c.f||c.c&&NW()-c.t<86400))o.llamada?.(p,d);else if(c&&d.t==='o')SE(p,'w',i,{t:'n',i,g:1});return;}
     if(typeof i!=='string'||!/^[0-9a-f]{12}$/.test(i))return;
     if(k==='e'){
       const n=M.AV.get(p);
@@ -117,23 +120,26 @@ export function MT1(o){
         if(y.a==null)return;
         if(w)return v?0:SE(p,'o',i);
         if(l)return SE(p,l.p===p&&l.i===i?'k':'o',i);
-        if(RJ.has(i)||d.s!==y.s||!GH.test(d.g))return SE(p,'n',i);
+        const u=Math.round(d.km*10)/10;if(RJ.has(i)||d.s!==y.s||!GH.test(d.g)||!GH.test(d.h)||typeof d.tf!=='string'||!Object.hasOwn(TF,d.tf)||!(u>0&&u<2e3)||u<KT(...GD1(d.g),...GD1(d.h))-1.5)return SE(p,'n',i);
         const t=Date.now(),r=(RC.get(p)||[]).filter(x=>t-x<6e5);if(r.length>4)return SE(p,'n',i);r.push(t);RC.set(p,r);if(RC.size>500)RC.clear();
-        const[a,b]=GD1(d.g),h=GH.test(d.h)?GD1(d.h):null;
-        M.LL={p,i,n:AM_T(d.n,24)||'anon',x:AM_T(d.x,120),of:AM_T(d.of,24),s:y.s,a,o:b,t,d:KT(y.a,y.o,a,b),...(h?{ta:h[0],to:h[1],km:KT(a,b,...h)}:{})};
+        const[a,b]=GD1(d.g),h=GD1(d.h);
+        M.LL={p,i,n:AM_T(d.n,24)||'anon',x:AM_T(d.x,120),s:y.s,a,o:b,t,d:KT(y.a,y.o,a,b),ta:h[0],to:h[1],g:d.g,h:d.h,k:u,l:d.l?1:0,tf:d.tf,pr:PX1(d.tf,y.s,u)};
         M.ms='';SE(p,'k',i);AV1(50,'🔔 '+M.LL.n+' pide '+y.s);
       }
       else if(k==='c'&&l&&l.p===p&&l.i===i){M.LL=null;SU(0);M.ms=d.w?'A '+l.n+' ya lo lleva otro':l.n+' cancelo';}
       else if(!v)return;
-      else if(k==='c'||k==='f'){if(k==='f'&&w.et)FC(w,1);M.VJ=null;M.ms=k==='f'?w.n+' termino el viaje':d.w?'A '+w.n+' ya lo lleva otro':w.n+' cancelo';AV1(1,M.ms);PU();}
-      else if(k==='v'&&OC(d)){
+      else if(k==='c'||k==='f'){if(k==='f'&&w.et)FC(w,1);M.VJ=null;M.ms=k==='f'?w.n+' termino el viaje. Cobra '+PF1(w.tf,w.pr):d.w?'A '+w.n+' ya lo lleva otro':d.d?w.n+' calculo otro precio: cancelado':w.n+' cancelo';AV1(1,M.ms);PU();}
+      else if(k==='v'&&OC(d)&&OC({a:d.ta,o:d.to})){
         if(w.q?.k==='y')w.q=null;
-        if(!w.et){w.et=1;w.a=d.a;w.o=d.o;FC(w);PU('x');}
+        if(!w.et){
+          if(KT(...GD1(w.g),d.a,d.o)>1.5||KT(...GD1(w.h),d.ta,d.to)>1.5)return MA(w);
+          Object.assign(w,{et:1,a:d.a,o:d.o,ta:d.ta,to:d.to});FC(w);PU('x');VE(w);
+        }
         w.d=KT(y.a,y.o,w.a,w.o);LV();
       }
       else if(k==='r'){if(w.q?.k==='l')w.q=null;}
       else if(k==='p'&&w.q?.k==='p'){
-        w.q=null;if(d.ok){w.et=3;M.ms='';if(OC(d)){w.ta=d.a;w.to=d.o;w.te=1;}}else M.ms='Codigo equivocado';
+        w.q=null;if(d.ok){w.et=3;M.ms='';}else M.ms='Codigo equivocado';
       }
       else return;
     }else{
@@ -141,12 +147,14 @@ export function MT1(o){
       if(k==='y'){
         if(w){if(!v)SE(p,'c',i,{w:1});return;}
         if(NO.get(p)===1/0)return SE(p,'c',i);
+        const pr=PX1(y.tf,y.s,y.k);if(d.pr!==pr){NO.set(p,1/0);M.BS.delete(p);SE(p,'c',i,{d:1});M.ms='⚠️ '+LQ.get(p).n+' mando otro precio, seguimos buscando';return UP();}
         for(const q of M.BS.keys())if(q!==p)SE(q,'c',i,{w:1});
-        M.BS.clear();M.VJ={...LQ.get(p),i,et:1,n:AM_T(d.n,24)||LQ.get(p).n,v:AM_T(d.v,40),c:AM_T(d.c,16),t:Date.now()};M.ms='';
-        PD('v',{a:+y.a.toFixed(5),o:+y.o.toFixed(5)},6);FC(M.VJ);AV1(4,'✅ '+M.VJ.n+' va hacia vos');LI();
+        M.BS.clear();M.VJ={...LQ.get(p),i,et:1,n:AM_T(d.n,24)||LQ.get(p).n,v:AM_T(d.v,40),c:AM_T(d.c,16),t:Date.now(),pr,k:y.k,l:y.l,tf:y.tf};M.ms='';
+        PD('v',{a:+y.a.toFixed(5),o:+y.o.toFixed(5),ta:+y.ta.toFixed(5),to:+y.to.toFixed(5)},6);FC(M.VJ);AV1(4,'✅ '+M.VJ.n+' va hacia vos');LI();
       }
       else if(v&&(k==='c'||k==='f')){
         if(k==='f'){FC(w,1);w.et=4;w.q=null;AV1(1,'🏁 Viaje terminado');}
+        else if(d.d){M.quita();M.ms='⚠️ '+w.n+' midio otra distancia y cancelo. Volve a pedir';AV1(1,M.ms);return UP();}
         else{NO.set(p,1/0);M.VJ=null;M.ms=w.n+' cancelo';AV1(1,M.ms);BR();}
       }
       else if(v&&k==='g'&&OC(d)&&w.et<4){
@@ -156,7 +164,7 @@ export function MT1(o){
       }
       else if(v&&k==='l'){SE(p,'r',i);if(w.et!==1)return;w.et=2;AV1(4,'📍 '+w.n+' llego');}
       else if(v&&k==='p'){
-        if(d.n===y.pin||w.et===3){if(w.et<3){w.et=3;AV1(1,'▶️ Viaje en curso');}SE(p,'p',i,{ok:1,...(y.ta!=null?{a:y.ta,o:y.to}:{})});}
+        if(d.n===y.pin||w.et===3){if(w.et<3){w.et=3;AV1(1,'▶️ Viaje en curso');}SE(p,'p',i,{ok:1});}
         else{w.px=w.px||[];if(!w.px.includes(d.n))w.px.push(String(d.n).slice(0,8));if(w.px.length>5)return;SE(p,'p',i,{ok:0});}
       }
       else if(!b)return;
@@ -200,12 +208,12 @@ export function MT1(o){
     if(M.LL)SE(M.LL.p,'n',M.LL.i);for(const p of M.BS.keys())SE(p,'c',y.i);
     if(!M.VJ)PU('x');PU_FIN(ti);SU(0);M.my=M.LL=M.VJ=null;M.BS.clear();M.ms='';GU();LI();UP();
   };
-  M.si=()=>{const l=M.LL,y=M.my;if(!l)return;M.VJ={...l,et:0};M.LL=null;M.ms='';SU(0);PD('y',{n:Y.n,v:y.v,c:y.c},5);GU();UP();};
+  M.si=()=>{const l=M.LL,y=M.my;if(!l)return;M.VJ={...l,et:0};M.LL=null;M.ms='';SU(0);PD('y',{n:Y.n,v:y.v,c:y.c,pr:l.pr},5);GU();UP();};
   M.no=()=>{const l=M.LL;if(!l)return;RJ.add(l.i);SE(l.p,'n',l.i);M.LL=null;SU(0);UP();};
   M.llegue=()=>{const w=M.VJ;if(w?.et!==1)return;w.et=2;PD('l',0,20);GU();UP();};
   M.pin=n=>{if(M.VJ?.et===1||M.VJ?.et===2){M.ms='';PD('p',{n:String(n).slice(0,8)},8);UP();}};
   M.cancela=()=>{const w=M.VJ;if(!w)return;GS(w.p,'c',w.i);M.VJ=null;M.ms='';if(M.my.m==='b')return M.quita();PU();GU();UP();};
-  M.termina=()=>{const w=M.VJ;if(!w)return;if(w.et<4){FC(w,1);GS(w.p,'f',w.i);}if(M.my.m==='b'){if(w.et===4)return M.quita();w.et=4;}else{M.VJ=null;M.ms='';PU();}GU();UP();};
+  M.termina=()=>{const w=M.VJ;if(!w)return;if(w.et<4){FC(w,1);GS(w.p,'f',w.i);}if(M.my.m==='b'){if(w.et===4)return M.quita();w.et=4;}else{M.VJ=null;M.ms=w.et>2?'Cobrale '+PF1(w.tf,w.pr)+' a '+w.n:'';PU();}GU();UP();};
   M.gu=(a,b,x,f)=>{
     const y=M.my,w=M.VJ;M.gp=[a,b];M.gx=x;if(P)LI();
     if(y&&y.m==='l'){y.a=a;y.o=b;if(w)w.d=KT(a,b,w.a,w.o);else if(y.z!==(x?0:1)||GE1(a,b,6)!==y.g&&(f||Date.now()-TP>3e4))PU();}
@@ -225,7 +233,7 @@ export function MT1(o){
     if(await ID())if(s?.my&&e<(s.VJ?216e5:s.my.m==='b'?18e4:6e5)){
       M.my=s.my;M.VJ=s.VJ||null;TM=s.TM||0;M.my.w=Date.now()+6e3;if(M.VJ?.q)M.VJ.q.u=0;
       if(M.my.m==='l'&&M.my.a!=null&&!M.gp){M.gp=[M.my.a,M.my.o];M.gx=M.my.z?0:1;}
-      if(M.VJ)LQ.set(M.VJ.p,M.VJ);AR();
+      if(M.VJ)LQ.set(M.VJ.p,M.VJ);if(M.my.m==='l'&&M.VJ?.et&&!M.VJ.ok)VE(M.VJ);AR();
     }else C.set('el_s',null);
     tg=setInterval(EX,60e3);UP();
   };
