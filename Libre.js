@@ -12,6 +12,18 @@ const SU=n=>{
 SN.onpause=()=>{if(SN.loop)setTimeout(()=>{if(SN.loop)SN.play().catch(()=>{});},600);};
 const PS=()=>{if(SN.loop||!SN.paused)return;SN.muted=true;SN.play().then(()=>{if(SN.loop||!SN.muted)return;SN.pause();SN.currentTime=0;SN.muted=false;},()=>{SN.muted=false;});};
 addEventListener('pointerup',PS,{once:true});
+let SB=null;
+const BS=()=>!!SB&&!SB.paused,BO=n=>{
+  if(!n)return SB?.pause();
+  if(!SB){
+    const n=8e4,b=new DataView(new ArrayBuffer(44+n*2)),s=(o,t)=>[...t].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));
+    s(0,'RIFF');b.setUint32(4,36+n*2,true);s(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,8000,true);b.setUint32(28,16000,true);b.setUint16(32,2,true);b.setUint16(34,16,true);s(36,'data');b.setUint32(40,n*2,true);
+    for(let i=0;i<n;i++)b.setInt16(44+i*2,Math.round((Math.random()-.5)*60),true);
+    SB=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));SB.loop=true;SB.onplay=SB.onpause=()=>D1();
+  }
+  if(navigator.mediaSession)navigator.mediaSession.metadata=new MediaMetadata({title:'Estas libre',artist:'Estoy Libre',artwork:[{src:'icono.png',sizes:'512x512',type:'image/png'}]});
+  SB.play().catch(()=>{});
+};
 const AV1=t=>{if(D.hidden&&self.Notification?.permission==='granted')RG?.showNotification(t,{tag:'el',renotify:true,icon:'icono.png',requireInteraction:!!M.LL}).catch(()=>{});};
 const M=window.__EL=MT1({red:new URLSearchParams(location.search).get('red')?.slice(0,40),on:()=>{if(!TD)TD=setTimeout(()=>{TD=0;D1();},80);},suena:SU,avisa:AV1,oculto:()=>D.hidden,abierto:()=>C.abierto(),llamada:(p,d)=>C.llamada(p,d)}),C=CT1(M,SU);
 const NM=n=>n.n+' #'+n.p.slice(-4),IC=s=>SV[s][0],DS=n=>n.d==null?'':n.z?'distancia sin confirmar':'a '+(n.e?KE(n.d):KM(n.d));
@@ -47,7 +59,7 @@ const BU=async()=>{
 const PB=async()=>{
   const n=ST.n?.trim()||M.nombre(),v=(ST.v||'').trim();if(!n){SY('Falta tu nombre');return $('NO')?.focus();}if(!v){SY('Falta el vehiculo');return $('VE')?.focus();}
   PS();const u={s:ST.s,v,c:(ST.c||'').trim(),x:(ST.x||'').trim()};CJ.set('el_u',u);
-  CT();UB();if(!await M.pone({m:'l',...u,n}))SY('Error Nombre');
+  if(CJ.get('el_b'))BO(1);CT();UB();if(!await M.pone({m:'l',...u,n}))SY('Error Nombre');
 };
 const FO=()=>{const u=CJ.get('el_u')||{};Object.assign(ST,{s:SV[u.s]?u.s:'moto',v:u.v||'',c:u.c||'',x:u.x||''});PA0('l');};
 const CO=async()=>{
@@ -83,7 +95,7 @@ function VJ(y,w){
 }
 function PA(Q){
   const y=M.my,w=M.VJ,l=M.LL,s=Q.find(n=>n.p===SEL),B=[...M.BS.values()],cm=Q.filter(n=>n.s==='moto').length,cc=Q.length-cm;
-  const K=JSON.stringify([ST.p,ST.s,ST.pr,M.ms,y&&[y.m,y.s,y.r,y.a==null,M.gx],l?.i,w&&[w.i,w.p,w.et,w.te,w.v],ST.p?0:[s&&[s,M.CO[s.p]?.f],M.red(),y?[cm,cc]:[cm,cc,Q[0]&&DS(Q[0]),M.listo(),Date.now()-T0>5000],B.map(b=>b.p+b.k)],UL&&[UL.p,M.CO[UL.p]?.f],w?.et===4&&M.CO[w.p]?.f]);
+  const K=JSON.stringify([ST.p,ST.s,ST.pr,M.ms,y&&[y.m,y.s,y.r,y.a==null,M.gx],l?.i,w&&[w.i,w.p,w.et,w.te,w.v],ST.p?0:[s&&[s,M.CO[s.p]?.f],M.red(),y?[cm,cc]:[cm,cc,Q[0]&&DS(Q[0]),M.listo(),Date.now()-T0>5000],B.map(b=>b.p+b.k)],UL&&[UL.p,M.CO[UL.p]?.f],BS(),w?.et===4&&M.CO[w.p]?.f]);
   if(K===KP)return;KP=K;
   const x=[],e=$('P');e.className=l?'al':y&&y.m==='l'&&y.a==null?'fa':'';
   if(M.ms&&y)x.push(T('ℹ️ '+M.ms,'MS'));
@@ -96,7 +108,7 @@ function PA(Q){
     x.push(H(B.length?'📞 Llamando a '+B.length:'🔎 Buscando '+SV[y.s].join(' ').toLowerCase()),...(B.length?B.map(b=>T(NM(b)+' · '+DS(b)+(b.k?' · le esta sonando 🔔':''),'LI')):[T(n?'Nadie acepto todavia, seguimos llamando':'No hay '+y.s+' libre ahora. Deja la pagina abierta: llamamos apenas aparezca')]),!B.length&&z?R(BT('Hay '+z+' '+q+' libre: pedir '+q,()=>{y.s=q;D1();},'','si')):null,R(BT('✖️ Cancelar',M.quita,'','no')));
   }
   else if(y&&y.a==null)x.push(H('📍 Falta tu ubicacion'),T('Todavia no figuras libre. Permiti la ubicacion en el navegador, o toca el mapa donde estas'),R(BT('🔄 Reintentar',UB,'','si'),BT('Cancelar',M.quita)));
-  else if(y)x.push(H('🟢 Estas libre'),T(SV[y.s].join(' ')+(y.r===1?' · te suena el gato si te piden':y.r===2?' · ⚠️ sin conexion, reintentando':' · publicando...')),M.gx?null:T('📍 Tu ubicacion es aproximada: toca el mapa donde estas','MS'),self.Notification?.permission==='default'?R(BT('🔔 Avisarme aunque use otra app',()=>{KP='';Notification.requestPermission().then(()=>{KP='';D1();},()=>{});})):null,UL&&!M.CO[UL.p]?.f?R(BT('⭐ Guardar a '+UL.n,()=>ES(UL.p,UL.n,UL.s,'b'))):null,R(BT('⏹️ Dejar de estar libre',()=>{UL=null;M.quita();})));
+  else if(y)x.push(H('🟢 Estas libre'),T(SV[y.s].join(' ')+(y.r===1?' · te suena el gato si te piden':y.r===2?' · ⚠️ sin conexion, reintentando':' · publicando...')),M.gx?null:T('📍 Tu ubicacion es aproximada: toca el mapa donde estas','MS'),self.Notification?.permission==='default'?R(BT('🔔 Avisarme aunque use otra app',()=>{KP='';Notification.requestPermission().then(()=>{KP='';D1();},()=>{});})):null,/Android/.test(navigator.userAgent)?R(Object.assign(BT(BS()?'📱 Suena con la pantalla apagada':'📱 Que suene con la pantalla apagada (pausa tu musica)',()=>{const n=!BS();CJ.set('el_b',n?1:null);BO(n);}),{ariaPressed:String(BS())})):null,UL&&!M.CO[UL.p]?.f?R(BT('⭐ Guardar a '+UL.n,()=>ES(UL.p,UL.n,UL.s,'b'))):null,R(BT('⏹️ Dejar de estar libre',()=>{UL=null;M.quita();})));
   else if(ST.p===1||ST.p===2){
     const i=E('input',{placeholder:'Buscar calle o lugar',autocomplete:'off',enterKeyHint:'search'}),r=E('div',{className:'RE'});i.setAttribute('aria-label','Buscar calle o lugar');
     x.push(H(ST.p===1?'📍 Donde te buscamos?':'🏁 A donde vas?'),E('form',{className:'R',onsubmit:f=>BD(f,i,r)},i,E('button',{textContent:'🔎',ariaLabel:'Buscar'})),r,T('O move el mapa hasta dejar el pin en el lugar','G'),R(Object.assign(BT('',PO,'','si'),{id:'PO'}),ST.p===2?BT('Saltar',()=>{ST.ta=null;PA0(3);}):null,BT('Atras',CE)));
@@ -105,7 +117,7 @@ function PA(Q){
     const c=ST.p==='l',g=(k,t,v,o)=>{const[a,i]=IN(t,v,o);i.oninput=()=>{ST[k]=i.value;};return a;},n=g('n','Tu nombre',ST.n??M.nombre(),{id:'NO',maxLength:24});
     if(c){
       const h=['moto','coche'].map(k=>{const b=BT(SV[k].join(' '),()=>{ST.s=k;h.forEach(z=>z.setAttribute('aria-pressed',z===b));});b.setAttribute('aria-pressed',ST.s===k);return b;});
-      x.push(H('🟢 Estoy libre'),n,R(...h),g('v','Vehiculo y color',ST.v,{id:'VE',maxLength:40,placeholder:'Ej: Toyota Vitz gris'}),g('c','Chapa (opcional)',ST.c,{maxLength:16}),g('x','Detalle (opcional)',ST.x,{maxLength:80,placeholder:'Ej: con aire, 4 lugares'}),T('Todos ven tu nombre, el detalle y tu zona a 1 km. El vehiculo, la chapa y tu lugar exacto, solo el cliente que aceptes. Deja la pagina abierta y la pantalla prendida.','G'),R(BT('🟢 Publicar',PB,'','si'),BT('Atras',CE)));
+      x.push(H('🟢 Estoy libre'),n,R(...h),g('v','Vehiculo y color',ST.v,{id:'VE',maxLength:40,placeholder:'Ej: Toyota Vitz gris'}),g('c','Chapa (opcional)',ST.c,{maxLength:16}),g('x','Detalle (opcional)',ST.x,{maxLength:80,placeholder:'Ej: con aire, 4 lugares'}),T('Todos ven tu nombre, el detalle y tu zona a 1 km. El vehiculo, la chapa y tu lugar exacto, solo el cliente que aceptes. Deja la pagina abierta'+(/Android/.test(navigator.userAgent)?'.':' y la pantalla prendida.'),'G'),R(BT('🟢 Publicar',PB,'','si'),BT('Atras',CE)));
     }else x.push(H(SV[ST.s][0]+' Pedir '+ST.s),T((ST.ta!=null?'Viaje de '+KE(KT(ST.a,ST.o,ST.ta,ST.to))+' en linea recta':'Sin destino marcado')+(ST.pr?' · primero a '+ST.pn:'')),n,g('of','Cuanto ofreces (opcional)',ST.of,{maxLength:24,placeholder:'Ej: 20.000'}),g('x','Nota (opcional)',ST.x,{maxLength:120,placeholder:'Ej: porton verde, voy con valija'}),T('Ven la zona, no el punto exacto: ese lo ve solo el que acepta.','G'),R(BT('🔎 Buscar '+ST.s,BU,'','si'),BT('Atras',CE)));
   }
   else{
@@ -142,7 +154,8 @@ function D1(){
 function EF(){
   const y=M.my,g=y?.m==='l';
   if(g&&wi===null&&navigator.geolocation)wi=navigator.geolocation.watchPosition(p=>M.ps(p.coords),()=>{},{enableHighAccuracy:true,maximumAge:2000});else if(!g&&wi!==null){navigator.geolocation.clearWatch(wi);wi=null;}
-  if(y&&!WL&&!wb&&!D.hidden&&navigator.wakeLock){wb=1;navigator.wakeLock.request('screen').then(x=>{wb=0;WL=x;x.onrelease=()=>{WL=null;};if(!M.my)x.release();},()=>{setTimeout(()=>{wb=0;},20000);});}else if(!y&&WL)WL.release();
+  if(!g&&BS())BO(0);
+  if(y&&!BS()&&!WL&&!wb&&!D.hidden&&navigator.wakeLock){wb=1;navigator.wakeLock.request('screen').then(x=>{wb=0;WL=x;x.onrelease=()=>{WL=null;};if(!M.my||BS())x.release();},()=>{setTimeout(()=>{wb=0;},20000);});}else if((!y||BS())&&WL)WL.release();
 }
 function UB(q){navigator.geolocation?.getCurrentPosition(p=>{M.ps(p.coords);if(ST.p===1&&!MT)map?.setView(M.gp,16,{animate:false});},()=>{if(q===1)SY('Sin acceso a la ubicacion');},{enableHighAccuracy:true,maximumAge:10000,timeout:12000});}
 function GE(){
@@ -152,11 +165,11 @@ function GE(){
   };
   const d=OV('⭐ Contactos y viajes',c),t=setInterval(F,5000);d.fin=()=>clearInterval(t);F();
 }
-const AY=()=>OV('❔ Como funciona',E('div',{className:'LS'},...[['🔎 Para pedir','Marca en el mapa donde te buscan y a donde vas. Llamamos a los tres mas cercanos a la vez; el primero que acepta viene. Lo ves acercarse en el mapa y hablas con el por chat, audio o llamada.'],['🟢 Para manejar','Toca "estoy libre" y deja la pagina abierta con la pantalla prendida. Cuando te piden suena un gato: ves la distancia y lo que ofrecen, y decidis.'],['🔢 El codigo','Al subir, el cliente le dice al chofer 4 numeros. Asi los dos saben que es la persona correcta.'],['💵 El precio','Lo arreglan entre ustedes. Nadie cobra comision.'],['🔒 Quien ve que','Del chofer, todos ven el nombre y la zona a 1 km. El punto exacto lo ve solo quien acepta. Los mensajes van cifrados y pasan por servidores publicos de Nostr. El mapa y el buscador son de OpenStreetMap.'],['⚠️ Cuidado','No verificamos a nadie. Mira que el vehiculo y la chapa coincidan y comparti el viaje con alguien.']].flatMap(([a,b])=>[H(a),T(b)]),R(E('a',{className:'B',href:'https://github.com/weskerty/EstoyLibre',target:'_blank',rel:'noopener',textContent:'Codigo libre'}),E('a',{className:'B',href:'https://cheagana.com/',textContent:'😻 Mas apps'}))));
+const AY=()=>OV('❔ Como funciona',E('div',{className:'LS'},...[['🔎 Para pedir','Marca en el mapa donde te buscan y a donde vas. Llamamos a los tres mas cercanos a la vez; el primero que acepta viene. Lo ves acercarse en el mapa y hablas con el por chat, audio o llamada.'],['🟢 Para manejar','Toca "estoy libre" y deja la pagina abierta con la pantalla prendida; en Android hay un boton para que suene tambien con la pantalla apagada. Cuando te piden suena un gato: ves la distancia y lo que ofrecen, y decidis.'],['🔢 El codigo','Al subir, el cliente le dice al chofer 4 numeros. Asi los dos saben que es la persona correcta.'],['💵 El precio','Lo arreglan entre ustedes. Nadie cobra comision.'],['🔒 Quien ve que','Del chofer, todos ven el nombre y la zona a 1 km. El punto exacto lo ve solo quien acepta. Los mensajes van cifrados y pasan por servidores publicos de Nostr. El mapa y el buscador son de OpenStreetMap.'],['⚠️ Cuidado','No verificamos a nadie. Mira que el vehiculo y la chapa coincidan y comparti el viaje con alguien.']].flatMap(([a,b])=>[H(a),T(b)]),R(E('a',{className:'B',href:'https://github.com/weskerty/EstoyLibre',target:'_blank',rel:'noopener',textContent:'Codigo libre'}),E('a',{className:'B',href:'https://cheagana.com/',textContent:'😻 Mas apps'}))));
 
 const INI=()=>{
   navigator.locks?.request('estoylibre',{steal:true},()=>new Promise(()=>{})).catch(()=>{
-    CX=1;CT();SU(0);C.corta();M.fin();if(wi!==null)navigator.geolocation.clearWatch(wi);WL?.release();D.title=TI0;
+    CX=1;CT();SU(0);BO(0);C.corta();M.fin();if(wi!==null)navigator.geolocation.clearWatch(wi);WL?.release();D.title=TI0;
     $('P').className='';$('P').replaceChildren(H('Seguis en otra pestana'),T('Lo abriste de nuevo y todo paso para alla'),R(BT('🔄 Usar esta',()=>location.reload(),'','si')));
   });
   return M.ini().then(D1);
