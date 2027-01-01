@@ -47,7 +47,6 @@ const BU=async()=>{
 const PB=async()=>{
   const n=ST.n?.trim()||M.nombre(),v=(ST.v||'').trim();if(!n){SY('Falta tu nombre');return $('NO')?.focus();}if(!v){SY('Falta el vehiculo');return $('VE')?.focus();}
   PS();const u={s:ST.s,v,c:(ST.c||'').trim(),x:(ST.x||'').trim()};CJ.set('el_u',u);
-  if(self.Notification?.permission==='default')Notification.requestPermission().catch(()=>{});
   CT();UB();if(!await M.pone({m:'l',...u,n}))SY('Error Nombre');
 };
 const FO=()=>{const u=CJ.get('el_u')||{};Object.assign(ST,{s:SV[u.s]?u.s:'moto',v:u.v||'',c:u.c||'',x:u.x||''});PA0('l');};
@@ -97,7 +96,7 @@ function PA(){
     x.push(H(B.length?'📞 Llamando a '+B.length:'🔎 Buscando '+SV[y.s].join(' ').toLowerCase()),...(B.length?B.map(b=>T(NM(b)+' · '+DS(b)+(b.k?' · le esta sonando 🔔':''),'LI')):[T(n?'Nadie acepto todavia, seguimos llamando':'No hay '+y.s+' libre ahora. Deja la pagina abierta: llamamos apenas aparezca')]),!B.length&&z?R(BT('Hay '+z+' '+q+' libre: pedir '+q,()=>{y.s=q;D1();},'','si')):null,R(BT('✖️ Cancelar',M.quita,'','no')));
   }
   else if(y&&y.a==null)x.push(H('📍 Falta tu ubicacion'),T('Todavia no figuras libre. Permiti la ubicacion en el navegador, o toca el mapa donde estas'),R(BT('🔄 Reintentar',UB,'','si'),BT('Cancelar',M.quita)));
-  else if(y)x.push(H('🟢 Estas libre'),T(SV[y.s].join(' ')+(y.r===1?' · te suena el gato si te piden':y.r===2?' · ⚠️ sin conexion, reintentando':' · publicando...')),M.gx?null:T('📍 Tu ubicacion es aproximada: toca el mapa donde estas','MS'),UL&&!M.CO[UL.p]?.f?R(BT('⭐ Guardar a '+UL.n,()=>ES(UL.p,UL.n,UL.s,'b'))):null,R(BT('⏹️ Dejar de estar libre',()=>{UL=null;M.quita();})));
+  else if(y)x.push(H('🟢 Estas libre'),T(SV[y.s].join(' ')+(y.r===1?' · te suena el gato si te piden':y.r===2?' · ⚠️ sin conexion, reintentando':' · publicando...')),M.gx?null:T('📍 Tu ubicacion es aproximada: toca el mapa donde estas','MS'),self.Notification?.permission==='default'?R(BT('🔔 Avisarme aunque use otra app',()=>{KP='';Notification.requestPermission().then(()=>{KP='';D1();},()=>{});})):null,UL&&!M.CO[UL.p]?.f?R(BT('⭐ Guardar a '+UL.n,()=>ES(UL.p,UL.n,UL.s,'b'))):null,R(BT('⏹️ Dejar de estar libre',()=>{UL=null;M.quita();})));
   else if(ST.p===1||ST.p===2){
     const i=E('input',{placeholder:'Buscar calle o lugar',autocomplete:'off',enterKeyHint:'search'}),r=E('div',{className:'RE'});i.setAttribute('aria-label','Buscar calle o lugar');
     x.push(H(ST.p===1?'📍 Donde te buscamos?':'🏁 A donde vas?'),E('form',{className:'R',onsubmit:f=>BD(f,i,r)},i,E('button',{textContent:'🔎',ariaLabel:'Buscar'})),r,T('O move el mapa hasta dejar el pin en el lugar','G'),R(Object.assign(BT('',PO,'','si'),{id:'PO'}),ST.p===2?BT('Saltar',()=>{ST.ta=null;PA0(3);}):null,BT('Atras',CE)));
