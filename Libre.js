@@ -81,8 +81,8 @@ function VJ(y,w){
   if(w.et)x.push(R(CB(w.p,w.n),!c&&w.et>0?BT('📤 Compartir viaje',CO):null,w.et===3||c&&w.et===2?BT(w.et===3?'🏁 Terminado':'🏁 Terminar sin codigo',()=>{if(w.et===3||confirm('Terminar sin codigo?')){if(c)UL={p:w.p,n:w.n,s:w.s};M.termina();}},'',w.et===3?'si':''):null,w.et<3?BT('✖️ Cancelar',()=>{if(confirm('Cancelar el viaje?'))M.cancela();},'','no'):null));
   return x;
 }
-function PA(){
-  const y=M.my,w=M.VJ,l=M.LL,Q=M.li(),s=Q.find(n=>n.p===SEL),B=[...M.BS.values()],cm=Q.filter(n=>n.s==='moto').length,cc=Q.length-cm;
+function PA(Q){
+  const y=M.my,w=M.VJ,l=M.LL,s=Q.find(n=>n.p===SEL),B=[...M.BS.values()],cm=Q.filter(n=>n.s==='moto').length,cc=Q.length-cm;
   const K=JSON.stringify([ST.p,ST.s,ST.pr,M.ms,y&&[y.m,y.s,y.r,y.a==null,M.gx],l?.i,w&&[w.i,w.p,w.et,w.te,w.v],ST.p?0:[s&&[s,M.CO[s.p]?.f],M.red(),y?[cm,cc]:[cm,cc,Q[0]&&DS(Q[0]),M.listo(),Date.now()-T0>5000],B.map(b=>b.p+b.k)],UL&&[UL.p,M.CO[UL.p]?.f],w?.et===4&&M.CO[w.p]?.f]);
   if(K===KP)return;KP=K;
   const x=[],e=$('P');e.className=l?'al':y&&y.m==='l'&&y.a==null?'fa':'';
@@ -116,14 +116,14 @@ function PA(){
 }
 const PN=(h,s)=>L.divIcon({html:E('div',{textContent:h,style:`font-size:${s}px;line-height:1`}),className:'',iconSize:[s,s],iconAnchor:[s/2,/📍|🏁/u.test(h)?s*.92:s/2]});
 const MK=(k,c,h,s)=>{let m=MR[k];if(m&&(!c||m.h!==h)){m.remove();m=MR[k]=null;}if(!c)return;if(!m){m=MR[k]=L.marker(c,{icon:PN(h,s),interactive:false,zIndexOffset:900}).addTo(map);m.h=h;}m.setLatLng(c);};
-function MP(){
+function MP(Q=M.li()){
   if(!map)return;
   const y=M.my,w=M.VJ||M.LL,c=y?.m==='l',p=ST.p,u=M.VJ?.et>0&&M.VJ,A=c?y.a!=null&&[y.a,y.o]:y?[y.a,y.o]:p>1&&p!=='l'?[ST.a,ST.o]:null,B=y?.ta!=null&&!c?[y.ta,y.to]:p===3&&ST.ta!=null?[ST.ta,ST.to]:c&&w?.ta!=null&&(w.te||!M.VJ)?[w.ta,w.to]:null,S=w&&(!c||u||M.LL)?[w.a,w.o]:null;
   $('PI').hidden=p!==1&&p!==2;$('PI').textContent=p===2?'🏁':'📍';if($('PO'))$('PO').textContent=map.getZoom()<13?'🔍 Acercar':p===1?'✅ Buscarme aca':'✅ Voy aca';
   MK('y',M.gp,c?IC(y.s):'🔵',c?34:16);MK('a',c?null:A,'📍',34);MK('b',B,'🏁',32);MK('s',u?.et===3&&c?null:S,S?c?u?'📍':'🙋':IC(w.s):'',36);
   const G=u?.et===3?[S&&!c?S:A,B]:S?[A,S]:A&&B?[A,B]:0;
   if(G&&G[0]&&G[1]){LN=LN||L.polyline([],{color:'#16a34a',weight:4,dashArray:'2 10'}).addTo(map);LN.setLatLngs(G);}else if(LN){LN.remove();LN=null;}
-  const V=p?[]:y?w?[]:[...M.BS.values()]:M.li().slice(0,60),K=V.map(n=>n.p+n.s+n.a+n.f+(n.p===SEL)).join();
+  const V=p?[]:y?w?[]:[...M.BS.values()]:Q.slice(0,60),K=V.map(n=>n.p+n.s+n.a+n.f+(n.p===SEL)).join();
   if(K!==KM0){KM0=K;CG.clearLayers();V.forEach(n=>CG.addLayer(L.marker([n.a,n.o],{title:n.n,icon:L.divIcon({html:E('div',{className:'IC'+(n.p===SEL?' on':'')+(n.f?' f':''),textContent:IC(n.s)}),className:'',iconSize:[38,38],iconAnchor:[19,19]})}).on('click',()=>{SEL=n.p;D1();})));}
   const k=[y?.m,w?.i,u?.et,p,!!M.gp].join()+(p?'':!!V.length);
   if(k!==KV){KV=k;if(w||p===3)MT=0;}
@@ -132,7 +132,7 @@ function MP(){
 }
 function D1(){
   if(CX)return;
-  const y=M.my,w=M.VJ,l=M.LL;PA();MP();EF();C.pinta();
+  const y=M.my,w=M.VJ,l=M.LL,Q=M.li();PA(Q);MP(Q);EF();C.pinta();
   if(l&&$('TR'))$('TR').value=35-(Date.now()-l.t)/1e3;
   if(w&&$('KM')){const c=y.m==='l',s=w.lt?Math.round((Date.now()-w.lt)/1e3):0,d=c&&w.et===3?w.te?KT(y.a,y.o,w.ta,w.to):null:!c&&w.et===3?y.ta!=null?KT(w.a,w.o,y.ta,y.to):null:w.d,m=d==null?'':MI(d,w.s);$('KM').textContent=(d==null||w.z?w.et===3?'':'Distancia sin confirmar':(w.et===3?'Faltan ':'A ')+KE(d)+(m?' · '+m:''))+(!c&&s>25?' · ubicacion de hace '+(s<90?s+' s':Math.round(s/60)+' min'):!c&&!w.lt?' · conectando':'');}
   for(const b of D.querySelectorAll('[data-c]')){const n=M.sin(b.dataset.c);b.textContent='💬 Chat'+(n?' ('+n+')':'');b.classList.toggle('al',!!n);}

@@ -8,7 +8,7 @@ export const CJ={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e)
 
 export function MT1(o){
   const C=o.caja||CJ,RD=o.red||ET,M={AV:new Map(),BS:new Map(),CH:new Map(),CO:C.get('el_c')||{},my:null,LL:null,VJ:null,gp:null,gx:0,ms:'',me:''};
-  const NO=new Map(),LQ=new Map(),RJ=new Set(),RC=new Map(),LE=C.get('el_l')||{};
+  const NO=new Map(),LQ=new Map(),RJ=new Set(),RC=new Map(),BB=new Map(),LE=C.get('el_l')||{};
   let P=null,Y=null,K=null,LR=0,TM=0,TP=0,TS=0,LT=0,LP=[0,0],gm=0,ti=0,tg=0,su='';
   const UP=()=>o.on?.(),SU=n=>o.suena?.(n),AV1=(n,t)=>{SU(n);o.avisa?.(t);};
   const GU=()=>{TS=Date.now();C.set('el_s',M.my?{t:TS,TM,my:M.my,VJ:M.VJ}:null);};
@@ -20,7 +20,7 @@ export function MT1(o){
   };
   const FC=(w,k)=>{const c=M.CO[w.p]||{};M.CO[w.p]={...c,n:w.n,s:w.s,r:M.my.m==='l'?'b':'l',t:NW(),c:(c.c||0)+(k?1:0),...(w.v?{v:w.v}:{})};GC();};
   M.estrella=(p,n,s)=>{const c=M.CO[p]||{n,s,t:NW()};if(c.f)delete c.f;else c.f=1;M.CO[p]=c;if(!c.f&&!c.c)delete M.CO[p];GC();EX();UP();};
-  M.oculta=(p,n,q)=>{BL_C(p,n,q);if(!q){delete M.CO[p];GC();if(M.LL?.p===p)M.no();}UP();};
+  M.oculta=(p,n,q)=>{BL_C(p,n,q);BB.clear();if(!q){delete M.CO[p];GC();if(M.LL?.p===p)M.no();}UP();};
 
   const IV=v=>{
     const t=NW(),q=M.AV.get(v.pubkey);
@@ -32,10 +32,11 @@ export function MT1(o){
     M.AV.set(v.pubkey,{p:v.pubkey,t:v.created_at,m:c.m,s:c.s,x:AM_T(c.x,80),z:c.z?1:0,n:AM_T(TG(v,'n'),24)||'anon',a:a+h(0)*.003,o:b+h(4)*.006,e:q?.e});
     UP();
   };
+  const OB=p=>{let b=BB.get(p);if(b===undefined)BB.set(p,b=BL_S(p));return b;};
   M.li=s=>{
     const t=NW()-TL,y=M.my,r=y&&y.a!=null?[y.a,y.o]:M.gp,L=[];
     for(const n of M.AV.values()){
-      if(n.m!=='l'||n.t<t||n.p===M.me||s&&n.s!==s||BL_S(n.p))continue;
+      if(n.m!=='l'||n.t<t||n.p===M.me||s&&n.s!==s||OB(n.p))continue;
       const e=n.e&&Date.now()-n.e.t<18e4?n.e:null,a=e?e.a:n.a,b=e?e.o:n.o;
       L.push({...n,a,o:b,e:!!e,z:e?0:n.z,f:M.CO[n.p]?.f?1:0,d:r?KT(...r,a,b):null});
     }
