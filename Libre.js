@@ -128,7 +128,7 @@ function MP(){
   const k=[y?.m,w?.i,u?.et,p,!!M.gp].join()+(p?'':!!V.length);
   if(k!==KV){KV=k;if(w||p===3)MT=0;}
   const X=(y||p===3?[A,B&&(p===3||u?.et===3||M.LL)?B:null,S,...V.map(n=>[n.a,n.o])]:p?[]:[M.gp,...V.slice(0,M.gp?4:60).map(n=>[n.a,n.o])]).filter(Boolean),z=X.join()+k;
-  if(X.length&&!MT&&z!==MP.z){MP.z=z;X.length>1?map.fitBounds(X,{padding:[40,40],maxZoom:16,animate:false}):map.setView(X[0],15,{animate:false});}
+  if(X.length&&(!MT||u&&Date.now()-MT>2e4)&&z!==MP.z){MP.z=z;X.length>1?map.fitBounds(X,{padding:[40,40],maxZoom:16,animate:false}):map.setView(X[0],15,{animate:false});}
 }
 function D1(){
   if(CX)return;
@@ -165,7 +165,7 @@ map=L.map('M',{minZoom:3,worldCopyJump:true,zoomControl:false});
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',maxZoom:19}).addTo(map);
 CG=L.layerGroup().addTo(map);{const g=CJ.get('el_g');map.setView(Array.isArray(g)&&g.every(Number.isFinite)?g:[-25.3,-57.5],g?14:9);}
 map.on('click',e=>{if(ST.p===1||ST.p===2){MT=1;map.panTo(e.latlng);}else if(M.my?.m==='l'&&!M.VJ&&!M.gx){const c=e.latlng.wrap();M.toca(c.lat,c.lng);}else if(SEL){SEL='';D1();}});
-map.on('zoomend',()=>MP());for(const k of['pointerdown','wheel'])$('M').addEventListener(k,()=>{MT=1;},{passive:true});
+map.on('zoomend',()=>MP());for(const k of['pointerdown','wheel'])$('M').addEventListener(k,()=>{MT=Date.now();},{passive:true});
 new ResizeObserver(()=>map.invalidateSize({pan:false})).observe($('M'));
 $('GP').onclick=()=>{MT=0;MP.z='';if(M.gp&&!M.VJ)map.setView(M.gp,16);UB(1);D1();};$('TC').onclick=GE;$('TM').onclick=AY;
 D.addEventListener('visibilitychange',()=>{if(D.hidden)return;M.vuelve();D1();RG?.getNotifications?.({tag:'el'}).then(l=>l.forEach(n=>n.close())).catch(()=>{});});
