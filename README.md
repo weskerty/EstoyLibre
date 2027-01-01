@@ -14,6 +14,7 @@ Usar: https://git.cheagana.com/EstoyLibre/
 - Chat con audios, fotos y llamada. El precio se arregla ahi.
 - Choferes guardados con ⭐: se los llama primero si estan a menos de 15 km. Si los dos se guardan, se ve su lugar exacto.
 - Recargar la pagina no pierde el viaje. Si uno cancela con el otro desconectado, se entera al volver.
+- En Android suena con la pantalla apagada (boton en "Estas libre").
 - Se instala desde el navegador. No pide datos personales.
 
 ## Como esta hecho
@@ -60,7 +61,8 @@ Lo que ve cada uno: todos, el nombre y la zona del chofer; el chofer al que le s
 
 ## Que falta
 
-- Recibir pedidos con la pantalla apagada: hace falta una app.
+- iPhone: recibir pedidos con la pantalla apagada, sin probar.
+- Con otra app adelante o la pantalla apagada el navegador no da la posicion: el cliente ve "ubicacion de hace N". Para eso hace falta una app.
 - Otros idiomas.
 - No hay verificacion de personas ni administrador: cada uno bloquea a quien quiera.
 
