@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Estoy Libre</title>
+<meta name="description" content="Pedi moto o coche - Alternativa a Taxi/Bolt/Uber. Gratis, sin cuenta y sin comision">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Estoy Libre - Pedi moto o coche">
+<meta property="og:description" content="Pedi moto o coche - Alternativa a Taxi/Bolt/Uber. Gratis, sin cuenta y sin comision">
+<meta property="og:image" content="%URL%/portada.png">
+<meta property="og:url" content="%URL%/">
+<link rel="canonical" href="%URL%/">
+<meta name="theme-color" content="#15803d">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono.png">
+<link rel="stylesheet" href="lib/leaflet/leaflet.css">
+<link rel="stylesheet" href="estilo.css">
+<script type="importmap">{"imports":{"p2p":"../P2P/1/p2p.js"}}</script>
+<link rel="modulepreload" href="../P2P/1/p2p.js">
+<link rel="modulepreload" href="Motor.js">
+<link rel="modulepreload" href="Geo.js">
+<link rel="modulepreload" href="Chat.js">
+<link rel="modulepreload" href="Archivos.js">
+<link rel="modulepreload" href="Ui.js">
+</head>
+<body>
+<header id="T"><h1>🙋 Estoy Libre</h1><button type="button" id="TC" aria-label="Contactos y viajes">⭐</button><button type="button" id="TM" aria-label="Como funciona">?</button></header>
+<div id="LL" role="alert" hidden></div>
+<main>
+<div id="W"><div id="M"></div><div id="PI" hidden>📍</div><button type="button" id="GP" aria-label="Mi ubicacion">🎯</button><div id="AV" role="status" hidden></div></div>
+<section id="P" aria-label="Viaje"><p>Cargando...</p></section>
+</main>
+<noscript>Hace falta JavaScript</noscript>
+<script src="lib/leaflet/leaflet.js"></script>
+<script type="module" src="Libre.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+name: Web
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: web
+  cancel-in-progress: true
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.w.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - id: p
+        uses: actions/configure-pages@v6
+      - env:
+          U: ${{ steps.p.outputs.base_url }}
+        run: |
+          git clone -q --depth 1 https://github.com/weskerty/P2P ../P2P
+          for f in *.js; do node --check --input-type=module < "$f"; done
+          node pruebas/motor.mjs
+          mkdir _site; git archive HEAD | tar x -C _site; cd _site; rm -rf .github pruebas README.md
+          U="${U%/}"; sed -i "s#%URL%#https://${U#*://}#g" index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: w
+        uses: actions/deploy-pages@v5
