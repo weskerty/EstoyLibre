@@ -228,6 +228,6 @@ export function MT1(o){
     }else C.set('el_s',null);
     tg=setInterval(EX,60e3);UP();
   };
-  M.fin=()=>{PU_FIN(ti);clearInterval(tg);K?.fin();P?.fin();};
+  M.fin=()=>{M.my=M.LL=M.VJ=null;PU_FIN(ti);clearInterval(tg);K?.fin();P?.fin();};
   return M;
 }

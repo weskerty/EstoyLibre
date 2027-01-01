@@ -154,12 +154,12 @@ function GE(){
 }
 const AY=()=>OV('❔ Como funciona',E('div',{className:'LS'},...[['🔎 Para pedir','Marca en el mapa donde te buscan y a donde vas. Llamamos a los tres mas cercanos a la vez; el primero que acepta viene. Lo ves acercarse en el mapa y hablas con el por chat, audio o llamada.'],['🟢 Para manejar','Toca "estoy libre" y deja la pagina abierta con la pantalla prendida. Cuando te piden suena un gato: ves la distancia y lo que ofrecen, y decidis.'],['🔢 El codigo','Al subir, el cliente le dice al chofer 4 numeros. Asi los dos saben que es la persona correcta.'],['💵 El precio','Lo arreglan entre ustedes. Nadie cobra comision.'],['🔒 Quien ve que','Del chofer, todos ven el nombre y la zona a 1 km. El punto exacto lo ve solo quien acepta. Los mensajes van cifrados y pasan por servidores publicos de Nostr. El mapa y el buscador son de OpenStreetMap.'],['⚠️ Cuidado','No verificamos a nadie. Mira que el vehiculo y la chapa coincidan y comparti el viaje con alguien.']].flatMap(([a,b])=>[H(a),T(b)]),R(E('a',{className:'B',href:'https://github.com/weskerty/EstoyLibre',target:'_blank',rel:'noopener',textContent:'Codigo libre'}),E('a',{className:'B',href:'https://cheagana.com/',textContent:'😻 Mas apps'}))));
 
-const INI=async()=>{
-  if(navigator.locks){
-    const ok=await new Promise(r=>navigator.locks.request('estoylibre',{signal:AbortSignal.timeout(2500)},()=>{r(1);return new Promise(()=>{});}).catch(()=>r(0)));
-    if(!ok){CX=1;$('P').replaceChildren(H('Ya esta abierto en otra pestana'),T('Segui ahi, o cerrala y toca el boton'),R(BT('🔄 Usar esta',()=>location.reload(),'','si')));return;}
-  }
-  await M.ini();D1();
+const INI=()=>{
+  navigator.locks?.request('estoylibre',{steal:true},()=>new Promise(()=>{})).catch(()=>{
+    CX=1;CT();SU(0);C.corta();M.fin();if(wi!==null)navigator.geolocation.clearWatch(wi);WL?.release();D.title=TI0;
+    $('P').className='';$('P').replaceChildren(H('Seguis en otra pestana'),T('Lo abriste de nuevo y todo paso para alla'),R(BT('🔄 Usar esta',()=>location.reload(),'','si')));
+  });
+  return M.ini().then(D1);
 };
 map=L.map('M',{minZoom:3,worldCopyJump:true,zoomControl:false});
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',maxZoom:19}).addTo(map);
@@ -168,7 +168,7 @@ map.on('click',e=>{if(ST.p===1||ST.p===2){MT=1;map.panTo(e.latlng);}else if(M.my
 map.on('zoomend',()=>MP());for(const k of['pointerdown','wheel'])$('M').addEventListener(k,()=>{MT=Date.now();},{passive:true});
 new ResizeObserver(()=>map.invalidateSize({pan:false})).observe($('M'));
 $('GP').onclick=()=>{MT=0;MP.z='';if(M.gp&&!M.VJ)map.setView(M.gp,16);UB(1);D1();};$('TC').onclick=GE;$('TM').onclick=AY;
-D.addEventListener('visibilitychange',()=>{if(D.hidden)return;M.vuelve();D1();RG?.getNotifications?.({tag:'el'}).then(l=>l.forEach(n=>n.close())).catch(()=>{});});
+D.addEventListener('visibilitychange',()=>{if(D.hidden||CX)return;M.vuelve();D1();RG?.getNotifications?.({tag:'el'}).then(l=>l.forEach(n=>n.close())).catch(()=>{});});
 addEventListener('pagehide',()=>M.sale());addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
 navigator.permissions?.query({name:'geolocation'}).then(p=>{if(p.state==='granted')UB();}).catch(()=>{});
 if(navigator.serviceWorker&&!/^(localhost|127\.)/.test(location.hostname))navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>{RG=r;}).catch(()=>{});

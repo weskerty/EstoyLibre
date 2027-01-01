@@ -29,7 +29,7 @@ const E={
   },
   async recarga(){
     const r='r',a=await CH(r,'R',3),x=await CL(r,'Caro');await HASTA(()=>a.M.LL);a.M.si();await HASTA(()=>x.M.VJ?.lt);
-    x.M.sale();x.M.fin();const y=await PE(r,x.K,x.q);SI('el cliente recarga y sigue en viaje',y.M.VJ?.n==='R'&&y.M.my.pin===x.M.my.pin);y.M.VJ.lt=0;SI('y lo sigue viendo',await HASTA(()=>y.M.VJ.lt,15000));
+    const pin=x.M.my.pin;x.M.sale();x.M.fin();const y=await PE(r,x.K,x.q);SI('el cliente recarga y sigue en viaje',y.M.VJ?.n==='R'&&y.M.my.pin===pin);y.M.VJ.lt=0;SI('y lo sigue viendo',await HASTA(()=>y.M.VJ.lt,15000));
     a.M.sale();a.M.fin();await ES(100);y.M.cancela();await ES(300);const b=await PE(r,a.K,a.q);SI('cancela con el chofer desconectado: se entera al volver',await HASTA(()=>!b.M.VJ&&/cancelo/.test(b.M.ms)));SI('y vuelve a estar libre',b.M.my?.m==='l');
     b.M.sale();b.M.fin();const c=await PE(r,b.K,b.q);SI('el chofer recarga y sigue libre',c.M.my?.m==='l'&&await HASTA(()=>c.M.my.r===1));
     const K=new Map(c.K);K.set('el_s',JSON.stringify({...JSON.parse(K.get('el_s')),t:Date.now()-7e5}));const d=await PE(r,K,c.q);SI('guardado viejo no revive',!d.M.my);

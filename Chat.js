@@ -1,7 +1,7 @@
 /*! Estoy Libre - Copyright (c) 2027 Weskerty - LaWiskaPY - MIT */
 import{SL_P1}from'p2p';
 import{AS1,AB1,AF1}from'./Archivos.js';
-import{D,$,E,BT,OV,CE,SY}from'./Ui.js';
+import{D,$,E,BT,OV,SY}from'./Ui.js';
 const RA={l:['Ya salgo','Estoy afuera','Hay trafico, llego en un rato','Donde estas?'],b:['Ya bajo','Estoy en la puerta','Cuanto sale?','Donde estas?']},MA={audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}};
 export function CT1(M,SU){
   const FI=new Map();let CU=null,MR=null,CA=null,KC='';
@@ -71,5 +71,5 @@ export function CT1(M,SU){
     else if(d.t==='n')FL(d.b?'Esta ocupado':'No puede atender');
     else if(d.t==='x')FL('Llamada terminada');
   };
-  return{abre,pinta:DI,llamada,abierto:()=>D.hidden?null:CU?.p,cierra:()=>{if(CU)CE();}};
+  return{abre,pinta:DI,llamada,abierto:()=>D.hidden?null:CU?.p,corta:()=>{if(CA)CO();}};
 }
