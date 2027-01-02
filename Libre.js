@@ -230,7 +230,7 @@ function D1(){
   if(w&&$('KM')){const c=y.m==='l',s=w.lt?Math.round((Date.now()-w.lt)/1e3):0,d=w.et===3?c?KT(y.a,y.o,w.ta,w.to):KT(w.a,w.o,y.ta,y.to):w.d,m=d==null?'':MI(d,w.s);$('KM').textContent=(d==null||w.z?w.et===3?'':'Distancia sin confirmar':(w.et===3?'Faltan ':'A ')+KE(d)+(m?' · '+m:''))+(!c&&s>25?' · ubicacion de hace '+(s<90?s+' s':Math.round(s/60)+' min'):!c&&!w.lt?' · conectando':'');}
   for(const b of D.querySelectorAll('[data-c]')){const n=M.sin(b.dataset.c);if(n)b.dataset.n=n;else delete b.dataset.n;}
   if($('MB')){const f=ME.t&&ME.b<ME.t&&!ME.e;$('MB').hidden=!f;if(f)$('MB').textContent='🗺️ Bajando el mapa de calles: '+Math.floor(ME.b/ME.t*100)+'% de '+Math.round(ME.t/1048576)+' MB. Ya podes pedir';}
-  let n=0;for(const p of M.CH.keys())n+=M.sin(p);if(n)$('TC').dataset.n=n;else delete $('TC').dataset.n;$('TB').hidden=!!M.my;
+  let n=0;for(const p of M.CH.keys())n+=M.sin(p);if(n)$('TC').dataset.n=n;else delete $('TC').dataset.n;$('TB').hidden=!!M.my||!AJ.hosts.includes(location.hostname);
   D.title=(l?'🔔 '+l.n+' pide '+l.s+' - ':n?'💬 '+n+' - ':w?'✅ ':y?y.m==='l'?'🟢 ':'🔎 ':'')+TI0;
 }
 function EF(){
