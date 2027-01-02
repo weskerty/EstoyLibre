@@ -8,5 +8,5 @@ export const AJ={
   llave:'4a5c2b0f00d930557c037b93675ae84d3c7f8cb310d0c17e1b356ef1cc9682fc',
   precios:[W+A,'https://cheagana.github.io/MyNiEcomerce/'+A],
   mapas:['https://cheagana-mapas.pages.dev/','mapas/'],
-  denuncia:'595972184435'
+  correo:'info@cheagana.com'
 };

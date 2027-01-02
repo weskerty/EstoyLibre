@@ -15,7 +15,7 @@ Usar: https://git.cheagana.com/EstoyLibre/
 - Las calles de la zona se guardan en el telefono: medir un viaje no usa ningun servidor.
 - Viaje en vivo en el mapa, aviso de llegada, codigo de 4 numeros o QR al subir.
 - Chat con audios, fotos y llamada, hasta 24 horas despues del viaje.
-- Bloquear y denunciar.
+- Bloquear, y quejas por correo con los datos del viaje (`correo` en `Ajustes.js`).
 - Recargar la pagina no pierde el viaje. Si uno cancela con el otro desconectado, se entera al volver.
 - En Android suena con la pantalla apagada (boton en "Estas libre").
 - Se instala desde el navegador.
