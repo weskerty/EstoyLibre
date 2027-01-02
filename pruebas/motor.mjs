@@ -17,7 +17,7 @@ const E={
   async servidores(){
     const r='sv',a=await CH(r,'A',3),x=await CL(r,'Ana');await HASTA(()=>a.M.LL);a.M.si();await HASTA(()=>x.M.VJ?.et===1&&a.M.VJ?.et===1&&x.M.VJ.lt&&!a.M.VJ.q);await ES(1500);
     const MU=async(km,n)=>{PASO.length=0;for(let i=1;i<=n;i++){a.M.gu(LA+(km-i*.02)/111,LO,1);await ES(4300);}const c={};for(const[h,k]of PASO)if(k===21059)c[h]=(c[h]||0)+1;return c;},VI=async km=>HASTA(()=>Math.abs(x.M.VJ.d-km)<.015,3000);
-    let c=await MU(3,3);SI('en vivo casi todo por el propio',c[AJ.vivo]>=3&&AJ.nostr.slice(1).every(h=>(c[h]||0)<=1)&&!c['offchain.pub']);SI('y el cliente lo ve',await VI(2.94));
+    let c=await MU(3,3);SI('en vivo casi todo por el propio',c[AJ.vivo]>=3&&AJ.nostr.slice(1).every(h=>(c[h]||0)<=1)&&!c['relay.ditto.pub']);SI('y el cliente lo ve',await VI(2.94));
     const CO=(z,f)=>{for(const w of[...SO])if(w.u.includes(AJ.vivo)&&f(w))w.close();};MAL.push(AJ.vivo);CO(0,()=>1);await ES(200);
     c=await MU(2.8,2);SI('propio caido: sigue por los publicos',!c[AJ.vivo]&&AJ.nostr.slice(1).every(h=>c[h]>=2));SI('y el cliente lo sigue viendo',await VI(2.76));MAL.length=0;
     SI('vuelve solo al propio',await HASTA(()=>[...SO].filter(w=>w.a&&w.u.includes(AJ.vivo)).length>=2,20000));
