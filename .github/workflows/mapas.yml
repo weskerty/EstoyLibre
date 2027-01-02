@@ -1,0 +1,50 @@
+name: Mapas
+on:
+  schedule:
+    - cron: '20 6 3 * *'
+  workflow_dispatch:
+env:
+  PAISES: south-america central-america north-america/mexico
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: mapas
+jobs:
+  mapas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y osmium-tool
+          pip install -q osmium
+      - run: |
+          mkdir /tmp/p
+          for p in $PAISES; do
+            f=$(echo "$p" | tr / -)
+            curl -fsSL --retry 5 -o /tmp/r.pbf "https://download.geofabrik.de/$p-latest.osm.pbf"
+            osmium tags-filter --no-progress -o "/tmp/p/$f.osm.pbf" /tmp/r.pbf w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link,secondary,secondary_link,tertiary,tertiary_link,unclassified,residential,living_street,service
+            rm /tmp/r.pbf
+          done
+          ls -la /tmp/p; df -h /tmp | tail -1
+          osmium merge --no-progress -o /tmp/t.osm.pbf /tmp/p/*.pbf && rm -r /tmp/p
+      - run: python3 mapas/saca.py /tmp/t.osm.pbf /tmp/v && rm /tmp/t.osm.pbf && df -h /tmp | tail -1
+      - run: node mapas/arma.mjs /tmp/v /tmp/o && du -sh /tmp/o
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          U="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY"
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          cd /tmp/o
+          echo '© OpenStreetMap contributors, ODbL 1.0 - https://www.openstreetmap.org/copyright' > LICENSE.txt
+          git init -qb mapas && git add -A && git commit -qm "Mapas $(date +%F)" && git push -qf "$U" mapas
+          cd "$GITHUB_WORKSPACE"
+          date +%F > mapas/fecha.txt
+          git add mapas/fecha.txt
+          git diff --cached --quiet || { git commit -qm "Mapas al $(date +%F)"; git pull -q --rebase; git push -q; }
+          gh workflow run web.yml --ref main
