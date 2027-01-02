@@ -8,5 +8,8 @@ export const AJ={
   llave:'4a5c2b0f00d930557c037b93675ae84d3c7f8cb310d0c17e1b356ef1cc9682fc',
   precios:[W+A,'https://cheagana.github.io/MyNiEcomerce/'+A],
   mapas:['https://cheagana-mapas.pages.dev/','mapas/'],
+  nostr:['mc.cheagana.com','relay.damus.io','relay.primal.net','no.str.cr'],
+  vivo:'mc.cheagana.com',
+  chat:['relay.damus.io','relay.primal.net','no.str.cr','offchain.pub','relay.ditto.pub'],
   correo:'info@cheagana.com'
 };

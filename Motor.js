@@ -1,8 +1,9 @@
 /*! Estoy Libre - Copyright (c) 2027 Weskerty - LaWiskaPY - MIT */
-import{SL_N as N,SL_R1,SL_PV,SL_NW as NW,SL_T0,AM_T,AM_N,AM_G,AM_Y,BL_S,PV1,PU_CADA,PU_FIN}from'p2p';
+import{SL_N as N,SL_R1,SL_NW as NW,SL_T0,AM_T,AM_N,AM_G,AM_Y,BL_S,PV1,PU_CADA,PU_FIN}from'p2p';
 import{GH,GE1,GD1,ZB1,KT,OC}from'./Geo.js';
 import{PX1,VN1,PF1,PG1,NH1,CK1,TB1,TV,TE}from'./Tarifa.js';
 import{SE1,SP1,BN2}from'./Sello.js';
+import{AJ}from'./Ajustes.js';
 export const ET='estoylibre:2',SV={moto:['🏍️','Moto'],coche:['🚗','Coche']};
 const TL=600,DM=100,LX=3e3,VT=4,IH=/^[0-9a-f]{64}$/,I0='0'.repeat(12),TG=(v,k)=>v.tags.find(t=>t[0]===k)?.[1];
 const AZ=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>x.toString(16).padStart(2,'0')).join('');
@@ -11,10 +12,10 @@ export const CJ={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e)
 export function MT1(o){
   const C=o.caja||CJ,RD=o.red||ET,M={AV:new Map(),BS:new Map(),CH:new Map(),CO:C.get('el_c')||{},QB:C.get('el_q')||[],my:null,LL:null,VJ:null,gp:null,gx:0,ms:'',me:'',pg:'',lb:[],ns:0,nv:C.get('el_nv')?1:0};
   const NO=new Map(),LQ=new Map(),RJ=new Set(),RC=new Map(),BB=new Map(),TX=new Map(),LE=C.get('el_l')||{};
-  let P=null,Y=null,K=null,LR=0,TM=0,TP=0,TS=0,LT=0,LP=[0,0],gm=0,ti=0,su='',pk=null,ga=1e4,gt=0,ZE=C.get('el_z');
+  let P=null,Y=null,K=null,LR=0,TM=0,TP=0,TS=0,LT=0,LG=0,LP=[0,0],gm=0,ti=0,su='',pk=null,ga=1e4,gt=0,ZE=C.get('el_z');
   const UP=()=>o.on?.(),SU=n=>o.suena?.(n),AV1=(n,t)=>{SU(n);o.avisa?.(t);};
   const GU=()=>{TS=Date.now();C.set('el_s',M.my?{t:TS,e:RD,TM,my:M.my,VJ:M.VJ}:null);},GT=()=>C.set('el_t',{...C.get('el_t'),t:TE()});
-  const SE=(p,k,i,d,s)=>K?K.senal(p,{k,i,...d},s).catch(()=>false):Promise.resolve(false);
+  const SE=(p,k,i,d,s,u)=>K?K.senal(p,{k,i,...d},s,u).catch(()=>false):Promise.resolve(false);
   const GS=async(p,k,i,d)=>{for(let n=0;n<12;n++){if(await SE(p,k,i,d||{},21600))return;await new Promise(r=>setTimeout(r,5000));}};
 
   const QF=(p,c)=>M.QB.find(q=>q.p===p||c&&q.cu===c);
@@ -68,17 +69,17 @@ export function MT1(o){
     const y=M.my,c=y&&y.m==='b'&&y.a!=null?[y.a,y.o]:pk||M.gx&&M.gp,g=y&&(y.m==='l'||M.VJ)?'':'s'+(c?GE1(...c,4):'');
     if(g===su)return;su=g;
     if(!g){LR=0;return P.x('el');}
-    P.s('el',SL_PV,()=>{const f={kinds:[30078],'#t':[RD],since:NW()-TL,limit:500},z=g.slice(1);return z?[z.slice(0,3),z].map(z=>({...f,'#g':ZB1(z)})):[f];},IV,(u,x)=>{if(!x&&!LR)LR=Date.now();UP();});
+    P.s('el',AJ.nostr,()=>{const f={kinds:[30078],'#t':[RD],since:NW()-TL,limit:500},z=g.slice(1);return z?[z.slice(0,3),z].map(z=>({...f,'#g':ZB1(z)})):[f];},IV,(u,x)=>{if(!x&&!LR)LR=Date.now();UP();});
   };
   M.mira=c=>{pk=c;if(P)LI();};
   const PU=m=>{
     const y=M.my;if(!y||y.m!=='l'||y.a==null)return;
     const g=GE1(y.a,y.o,6);TM=Math.max(NW(),TM+1);TP=Date.now();y.g=g;y.z=M.gx?0:1;
     const v=N.finalizeEvent({kind:30078,created_at:TM,tags:[['d',RD],['t',RD],...Array.from(g,(_,i)=>['g',g.slice(0,6-i)]),['expiration',String(TM+TL)]],content:JSON.stringify({m:m||'l',s:y.s,z:y.z,v:ZS()})},Y.s);
-    P.p(v,SL_PV,m?null:r=>{if(M.my===y){y.r=r;UP();}});GU();
+    P.p(v,AJ.nostr,m?null:r=>{if(M.my===y){y.r=r;UP();}});GU();
   };
   const LA=b=>{const y=M.my;b.va=Math.min(y.va,VN1(b,y.g));b.pr=PX1(y.g,y.s,y.k,y.h,b.va);b.nc=y.nc;SE(b.p,'q',y.i,{s:y.s,x:y.x,km:y.k,l:y.l,d:b.va,hr:y.h,tv:TV(),g:y.g,h:GE1(y.ta,y.to,6),n:Y.n,v:ZS()});b.u=Date.now();};
-  const LV=()=>{const w=M.VJ,y=M.my;if(y.a==null)return;LT=Date.now();LP=[y.a,y.o];SE(w.p,'g',w.i,{a:+y.a.toFixed(5),o:+y.o.toFixed(5),z:M.gx?0:1});};
+  const LV=()=>{const w=M.VJ,y=M.my;if(y.a==null)return;LT=Date.now();LP=[y.a,y.o];const e=LT-LG>2e4||!P.o(AJ.vivo);if(e)LG=LT;SE(w.p,'g',w.i,{a:+y.a.toFixed(5),o:+y.o.toFixed(5),z:M.gx?0:1},0,e?AJ.nostr.filter(P.o):[AJ.vivo]);};
   const PD=(k,d,m)=>{M.VJ.q={k,d:d||{},n:0,m,u:0};PR(Date.now());};
   const PR=t=>{
     const w=M.VJ,q=w.q;if(!q||t-q.u<3500)return;
@@ -218,7 +219,7 @@ export function MT1(o){
   const ID=async n=>{
     n=AM_T(n,24);if(n&&n!==AM_N())AM_G(n);
     const y=await AM_Y();if(!y)return false;
-    if(!K||Y.n!==y.n){Y=y;M.me=y.d;K?.fin();K=await PV1({local:1,P,desde:259200,tope:300,archivos:1,llega:LM,senal:SN});}
+    if(!K||Y.n!==y.n){Y=y;M.me=y.d;K?.fin();K=await PV1({local:1,P,u:AJ.chat,us:AJ.nostr,desde:259200,tope:300,archivos:1,llega:LM,senal:SN});}
     return true;
   };
   const AR=()=>{PU_FIN(ti);ti=PU_CADA(TI,1000);LI();GU();PU();TI();UP();};
@@ -251,7 +252,7 @@ export function MT1(o){
   M.toca=(a,b)=>{gm=1;M.gu(a,b,1,1);};
   M.vuelve=()=>{if(!P)return;P.v();if(M.my?.m==='l'&&!M.VJ&&Date.now()-TP>2e5)PU();if(M.my)TI();};
   M.sale=()=>{const y=M.my;if(!y)return;if(M.LL)SE(M.LL.p,'o',M.LL.i);for(const p of M.BS.keys())SE(p,'c',y.i);if(!M.VJ)PU('x');GU();};
-  M.red=()=>!!P&&SL_PV.some(P.o);
+  M.red=()=>!!P&&AJ.nostr.some(P.o);
   M.listo=()=>LR>0;
   M.oc=BL_S;
   M.nombre=AM_N;M.nombra=ID;

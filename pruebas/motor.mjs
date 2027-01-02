@@ -1,6 +1,6 @@
 import{registerHooks}from'node:module';
 import{readFileSync}from'node:fs';
-import{EV,ES,SI,HASTA,FIN}from'../../P2P/pruebas/rele.mjs';
+import{EV,ES,SI,HASTA,FIN,SO,MAL,SOLO,PASO}from'../../P2P/pruebas/rele.mjs';
 registerHooks({resolve:(s,c,n)=>s==='p2p'?{url:new URL('../../P2P/1/p2p.js'+new URL(c.parentURL).search,import.meta.url).href,shortCircuit:true}:n(s,c)});
 Object.defineProperty(globalThis,'localStorage',{value:{getItem(){throw new Error('x');},setItem(){throw new Error('x');},removeItem(){throw new Error('x');}},configurable:true});
 let n=0;const LA=-25.3,LO=-57.6,{PX1,PF1,PG1,NH1,CK1,TB1,TV,PS1}=await import('../Tarifa.js'),{AJ}=await import('../Ajustes.js'),{BN1,SE1}=await import('../Sello.js'),{SL_N:N}=await import('../../P2P/1/p2p.js'),{GE1}=await import('../Geo.js'),KL=(a,b)=>{const r=Math.PI/180,s=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;return 12742*Math.asin(Math.sqrt(s));},RUTA=async(a,b)=>({k:Math.round(KL(a,b)*14)/10,l:0}),T0=Date.now(),RJ=new Set(process.argv.slice(2));
@@ -12,7 +12,18 @@ const CU=n=>Buffer.from(n.padEnd(8,'.')).toString('hex').slice(0,16);
 const PE=async(red,caja,v,nom)=>{const q=v||'?'+ ++n,{MT1}=await import('../Motor.js'+q),K=caja||new Map(),K0=0;let z={q,K,s:[],a:[],l:[]};z.o={red,caja:{get:k=>K.has(k)?JSON.parse(K.get(k)):null,set:(k,v)=>v==null?K.delete(k):K.set(k,JSON.stringify(v))},suena:x=>z.s.push(x),avisa:x=>z.a.push(x),llamada:(p,d)=>z.l.push([p,d]),ruta:async(a,b)=>(z.r=(z.r||0)+1,RUTA(a,b))};if(nom){const{AM_G,AM_Y}=await import('../../P2P/1/p2p.js'+q);AM_G(nom);const y=await AM_Y();K.set('el_z',JSON.stringify({p:y.d,z:SE(y.d,CU(nom),2e6)}));}z=Object.assign(z,{M:MT1(z.o)});await z.M.ini();return z;};
 const CH=async(r,nom,km,s='moto',o,lib)=>{const z=await PE(r,0,0,lib?'':nom);z.M.gu(LA+km/111,LO,1);await z.M.pone({m:'l',s,x:'con aire',v:'Vehiculo '+nom,c:'ABC'+nom,n:nom,...o});return z;};
 const CL=async(r,nom,o,lib)=>{const z=await PE(r,0,0,lib?'':nom);await z.M.pone({m:'b',s:'moto',x:'porton verde',a:LA,o:LO,ta:LA-.05,to:LO,k:7.8,l:0,n:nom,...o});return z;};
+SOLO[AJ.vivo]=[20000,20001,21059,30078];
 const E={
+  async servidores(){
+    const r='sv',a=await CH(r,'A',3),x=await CL(r,'Ana');await HASTA(()=>a.M.LL);a.M.si();await HASTA(()=>x.M.VJ?.et===1&&a.M.VJ?.et===1&&x.M.VJ.lt&&!a.M.VJ.q);await ES(1500);
+    const MU=async(km,n)=>{PASO.length=0;for(let i=1;i<=n;i++){a.M.gu(LA+(km-i*.02)/111,LO,1);await ES(4300);}const c={};for(const[h,k]of PASO)if(k===21059)c[h]=(c[h]||0)+1;return c;},VI=async km=>HASTA(()=>Math.abs(x.M.VJ.d-km)<.015,3000);
+    let c=await MU(3,3);SI('en vivo casi todo por el propio',c[AJ.vivo]>=3&&AJ.nostr.slice(1).every(h=>(c[h]||0)<=1)&&!c['offchain.pub']);SI('y el cliente lo ve',await VI(2.94));
+    const CO=(z,f)=>{for(const w of[...SO])if(w.u.includes(AJ.vivo)&&f(w))w.close();};MAL.push(AJ.vivo);CO(0,()=>1);await ES(200);
+    c=await MU(2.8,2);SI('propio caido: sigue por los publicos',!c[AJ.vivo]&&AJ.nostr.slice(1).every(h=>c[h]>=2));SI('y el cliente lo sigue viendo',await VI(2.76));MAL.length=0;
+    SI('vuelve solo al propio',await HASTA(()=>[...SO].filter(w=>w.a&&w.u.includes(AJ.vivo)).length>=2,20000));
+    SI('chat no toca el propio',(PASO.length=0,await x.M.manda(a.M.me,'hola'))&&await HASTA(()=>a.M.CH.get(x.M.me)?.[0]?.x==='hola')&&!PASO.some(([h,k])=>h===AJ.vivo&&k===1059)&&PASO.filter(([,k])=>k===1059).length>=AJ.chat.length);
+    a.M.cancela();SI('cancelar llega',await HASTA(()=>!x.M.VJ));
+  },
   async viaje(){
     const r='v',a=await CH(r,'A',2),b=await CH(r,'B',4),c=await CH(r,'C',4.5),d=await CH(r,'D',8),x=await CL(r,'Ana');
     SI('suenan los tres mas cercanos',await HASTA(()=>a.M.LL&&b.M.LL&&c.M.LL));SI('el cuarto todavia no',!d.M.LL);

@@ -86,6 +86,8 @@ Falta una calle? Se agrega en [OpenStreetMap](https://www.openstreetmap.org/fixt
 
 Libre: evento Nostr `30078` (se reemplaza), firmado por el chofer, vence a los 10 minutos y se renueva cada 4.
 
+Servidores, en `Ajustes.js`: `nostr` para choferes libres y pedidos, todos a la vez (dos copias de la app se ven si comparten al menos uno); `vivo` para la ubicacion en viaje, que es casi todo el trafico: uno de cada cinco avisos va igual por todos, y si `vivo` no anda van todos; `chat` para los mensajes, que se guardan 30 dias. `mc.cheagana.com` es de cheagana.com: con mucho uso, pone el tuyo (acepta los tipos 21059 y 30078).
+
 - Etiquetas: `d` y `t` = `estoylibre:2`, `g` = geohash de 6 letras a 1 (la mas fina, ~1 km), `expiration`.
 - Contenido: `{"m":"l","s":"moto","z":0,"v":{sello}}`. `m` `l` libre, `x` dejo de estar. `s` `moto` o `coche`. `z` 1 = ubicacion aproximada. `v` falta si no esta verificado.
 
