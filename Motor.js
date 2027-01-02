@@ -34,6 +34,8 @@ export function MT1(o){
     UP();return r;
   };
   const OZ=()=>{ZE=null;C.set('el_z',null);if(M.my&&!M.VJ)M.quita();};
+  let VF=0;
+  M.revisa=()=>{if(!ZE||!Y||VF||ZS()&&NW()-ZE.z.t<172800)return;VF=1;M.verifica().finally(()=>{VF=0;});};
   M.cierra=async()=>{
     if(M.VJ)return 0;
     if(Y)await SP1(Y,'','salir');
@@ -247,7 +249,7 @@ export function MT1(o){
       if(M.my.m==='l'&&M.my.a!=null&&!M.gp){M.gp=[M.my.a,M.my.o];M.gx=M.my.z?0:1;}
       if(M.VJ)LQ.set(M.VJ.p,M.VJ);if(M.my.m==='l'&&M.VJ?.et&&!M.VJ.ok)VE(M.VJ);AR();
     }else C.set('el_s',null);
-    if(ZE)M.verifica();UP();
+    M.revisa();UP();
   };
   M.fin=()=>{M.my=M.LL=M.VJ=null;PU_FIN(ti);K?.fin();P?.fin();};
   return M;

@@ -53,7 +53,7 @@ En `git.cheagana.com` hay que entrar con una cuenta para pedir o publicarse. Las
 - La cuenta confirma el numero de telefono una vez. El servidor firma un sello con un codigo de cuenta al azar y la llave del telefono, y vale 30 dias. Ni el sello ni la red llevan el numero.
 - Cada telefono comprueba el sello del otro con la llave publica `sello`, sin preguntarle al servidor. Si el servidor cae, los que ya entraron siguen funcionando.
 - Las cuentas expulsadas van en la misma lista firmada que los precios y desaparecen para todos.
-- Cerrar en todos los telefonos, cambiar la contrasena o el numero: el servidor deja de renovar esos sellos (la app pregunta al abrir y cada media hora, y se cierra sola) y la lista firmada lleva 30 dias `{codigo: fecha}`; un sello de esa fecha o anterior no vale para nadie. Evento `21779`, contenido `{"b":[expulsados],"r":{codigo:fecha}}`.
+- Cerrar en todos los telefonos, cambiar la contrasena o el numero: el servidor deja de renovar esos sellos y la lista firmada lleva 30 dias `{codigo: fecha}`; un sello de esa fecha o anterior no vale para nadie. La app lee la lista al abrir y cada media hora; si su sello quedo anulado, o tiene mas de 2 dias, recien ahi le pregunta al servidor. Evento `21779`, contenido `{"b":[expulsados],"r":{codigo:fecha}}`.
 
 Una copia puede aceptar nuestros sellos, que es lo que hace sin cambiar nada, o poner su propia llave y su propio servidor.
 

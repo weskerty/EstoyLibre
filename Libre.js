@@ -259,7 +259,7 @@ const INI=()=>{
     CX=1;CT();SU(0);BO(0);C.corta();M.fin();MP3();if(wi!==null)navigator.geolocation.clearWatch(wi);WL?.release();D.title=TI0;
     $('P').className='';$('P').replaceChildren(H('Seguis en otra pestana'),T('Lo abriste de nuevo y todo paso para alla'),R(BT('🔄 Usar esta',()=>location.reload(),'','si')));
   });
-  TR1(CJ).then(()=>{D1();TR2(CJ).then(D1);}).catch(()=>SY('Error Precios'));
+  TR1(CJ).then(()=>{D1();TR2(CJ).then(()=>{D1();M.revisa();});}).catch(()=>SY('Error Precios'));
   const g=CJ.get('el_g');MP1(Array.isArray(g)?g:null,()=>{if(ST.p===0&&!M.my)D1();});
   return M.ini().then(()=>{QC();D1();return VU();});
 };
@@ -274,4 +274,4 @@ D.addEventListener('visibilitychange',()=>{if(D.hidden||CX)return;M.vuelve();D1(
 addEventListener('pagehide',()=>M.sale());addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
 navigator.permissions?.query({name:'geolocation'}).then(p=>{if(p.state==='granted')UB();}).catch(()=>{});
 if(navigator.serviceWorker&&!/^(localhost|127\.)/.test(location.hostname))navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>{RG=r;}).catch(()=>{});
-setInterval(()=>{if(!D.hidden||M.my)D1();},1000);setInterval(()=>{if(!CX&&(!D.hidden||M.my)){TR2(CJ).then(D1);if(M.sello())M.verifica();}},18e5);D1();INI().catch(()=>SY('Error de conexion'));
+setInterval(()=>{if(!D.hidden||M.my)D1();},1000);setInterval(()=>{if(!CX&&(!D.hidden||M.my))TR2(CJ).then(()=>{D1();M.revisa();});},18e5);D1();INI().catch(()=>SY('Error de conexion'));

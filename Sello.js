@@ -20,7 +20,7 @@ export const BN2=(...l)=>l.some(x=>x&&BA.has(x));
 export async function SP1(Y,v,a='sello'){
   const ev=N.finalizeEvent({kind:27235,created_at:NW(),tags:[['u',AJ.api]],content:v||''},Y.s);
   try{
-    const r=await fetch(AJ.api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:a,ev}),signal:AbortSignal.timeout(15000)}),d=await r.json();
+    const r=await fetch(AJ.api,{method:'POST',body:JSON.stringify({action:a,ev}),signal:AbortSignal.timeout(15000)}),d=await r.json();
     if(r.ok&&SE1(d,Y.d))return{z:{c:d.c,t:d.t,x:d.x,s:d.s}};
     return{e:r.status,m:typeof d.error==='string'?d.error.slice(0,80):''};
   }catch(x){return{e:0,m:'Sin conexion con las cuentas, proba de nuevo'};}
