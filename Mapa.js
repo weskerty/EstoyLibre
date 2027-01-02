@@ -12,4 +12,5 @@ export function MP1(z,on){
   W.postMessage({u:AJ.mapas.map(u=>new URL(u,location.href.split(/[?#]/)[0]).href),z:Z0||z,poco:navigator.connection?.saveData?1:0});
 }
 export const MP2=z=>{Z0=z;W?.postMessage({z});},MP3=ZA;
-export const RL1=(a,b)=>W?new Promise(ok=>{const i=++n,t=setTimeout(()=>{Q.delete(i);ok(null);},25000);Q.set(i,r=>{clearTimeout(t);ok(r);});W.postMessage({i,a,b});}):Promise.resolve(null);
+const PM=d=>W?new Promise(ok=>{const i=++n,t=setTimeout(()=>{Q.delete(i);ok(null);},25000);Q.set(i,r=>{clearTimeout(t);ok(r);});W.postMessage({i,...d});}):Promise.resolve(null);
+export const RL1=(a,b)=>PM({a,b}),BS1=(q,c)=>PM({q,c}),RV1=r=>PM({r});

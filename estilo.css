@@ -66,6 +66,7 @@ details>label{margin:0 14px 12px}
 .RE{display:flex;flex-direction:column;gap:6px;max-height:26vh;overflow:auto}
 .RE:not(:empty){margin-bottom:10px}
 .li{flex:none;justify-content:flex-start;text-align:left;font-weight:400}
+.li small{display:block}
 .ST{display:flex;gap:5px;margin:0 0 12px}
 .ST i{flex:1;height:4px;border-radius:2px;background:var(--BS)}
 .ST i.on{background:var(--V)}

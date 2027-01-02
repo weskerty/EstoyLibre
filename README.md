@@ -34,6 +34,7 @@ Sin compilar y sin dependencias que instalar: HTML, CSS y modulos de JavaScript.
 | `Tarifa.js` | precio por pais y hora, y control de la distancia |
 | `Mapa.js` `MapaW.js` | bajar y guardar el mapa de calles, en un hilo aparte |
 | `Calles.js` | armar el grafo de calles y buscar el camino (A*) |
+| `Buscar.js` | buscar calles, esquinas, lugares y ciudades, y dar nombre a un punto |
 | `mapas/` | programas que arman el mapa (los corre GitHub) |
 | `paises.json` `precios.json` | fronteras y precios de respaldo |
 | `Qr.js` | crear y leer el QR del codigo |
@@ -77,6 +78,8 @@ El telefono guarda los paquetes en su disco (OPFS): los que quedan a menos de 20
 
 Sin OPFS, fuera del mapa o a mas de 400 km se usan los servidores libres de rutas de OpenStreetMap; si tampoco responden, la linea recta por 1,35, y se avisa.
 
+Los nombres van aparte, por los mismos paquetes (`.nom`, JSON comprimido: `s` calles, `x` esquinas en columnas calle, otra calle, latitud y longitud, `p` lugares y `q` sus puntos; todo en diferencias, en 1/10000 de grado) mas `ciudades.nom`. Paraguay: 0,8 MB. Busca en el telefono mientras se escribe, sin servidor; "Buscar mas lugares" usa [Nominatim](https://operations.osmfoundation.org/policies/nominatim/), que no permite buscar mientras se escribe.
+
 Falta una calle? Se agrega en [OpenStreetMap](https://www.openstreetmap.org/fixthemap) y llega con el mapa del mes siguiente.
 
 ## Protocolo
@@ -103,7 +106,7 @@ Pedido: nunca es publico. Mensajes cifrados de uno a uno (sobre `21059`, no se g
 | `f` `c` | los dos | termino / cancelo (se guardan 6 horas). `w` 1 = lo lleva otro, `d` 1 = no coincide el precio o la distancia |
 | `w` | los dos | llamada de voz (WebRTC) |
 
-Lo que ve cada uno: todos, que hay una moto o un coche libre en una zona de 1 km, sin nombre; el chofer al que le suena, el nombre del cliente, su zona y la del destino; el que acepta, los puntos exactos de salida y destino. El buscador recibe lo que se escribe y los puntos marcados, sin nombre.
+Lo que ve cada uno: todos, que hay una moto o un coche libre en una zona de 1 km, sin nombre; el chofer al que le suena, el nombre del cliente, su zona y la del destino; el que acepta, los puntos exactos de salida y destino. Lo que se busca no sale del telefono, salvo con "Buscar mas lugares": OpenStreetMap recibe ese texto, sin nombre.
 
 El QR es la direccion de la app con `#c` y el codigo: se lee desde la app o con la camara del telefono.
 
