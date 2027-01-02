@@ -130,5 +130,5 @@ SI('tarifas',PC('moto',1)===6000*DIA&&PC('coche',10)===30000*DIA&&PF1('XX',300)=
     const z=await CL(r,'Fede');await HASTA(()=>a.M.LL);a.M.si();await HASTA(()=>z.M.VJ);await K.senal(z.M.me,{k:'c',i:z.M.my.i});await K.senal(z.M.me,{k:'g',i:z.M.my.i,a:1,o:1});await ES(300);SI('un tercero no puede cancelar ni mover el viaje',z.M.VJ?.n==='X1'&&z.M.VJ.a!==1);
   }
 };
-await Promise.all(Object.entries(E).filter(([k])=>!RJ.size||RJ.has(k)).map(([k,f])=>f().catch(e=>SI(k+' '+(e.stack||e).slice(0,300),0))));
+await Promise.all(Object.entries(E).filter(([k])=>RJ.size?RJ.has(k):k!=='servidores').map(([k,f])=>f().catch(e=>SI(k+' '+(e.stack||e).slice(0,300),0))));
 console.log((Date.now()-T0)/1e3|0,'s');FIN();

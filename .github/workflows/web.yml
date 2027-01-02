@@ -29,6 +29,7 @@ jobs:
           git clone -q --depth 1 https://github.com/weskerty/P2P ../P2P
           for f in *.js; do node --check --input-type=module < "$f"; done
           node pruebas/motor.mjs
+          node pruebas/motor.mjs servidores
           mkdir _site; git archive HEAD | tar x -C _site; cd _site; rm -rf .github pruebas mapas README.md
           git clone -q --depth 1 -b mapas "https://github.com/$GITHUB_REPOSITORY" mapas && rm -rf mapas/.git || echo 'Sin mapas: correr el flujo Mapas'
           U="${U%/}"; sed -i "s#%URL%#https://${U#*://}#g" index.html
