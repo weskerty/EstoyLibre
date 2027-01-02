@@ -1,19 +1,25 @@
 import{registerHooks}from'node:module';
+import{readFileSync}from'node:fs';
 import{EV,ES,SI,HASTA,FIN}from'../../P2P/pruebas/rele.mjs';
 registerHooks({resolve:(s,c,n)=>s==='p2p'?{url:new URL('../../P2P/1/p2p.js'+new URL(c.parentURL).search,import.meta.url).href,shortCircuit:true}:n(s,c)});
 Object.defineProperty(globalThis,'localStorage',{value:{getItem(){throw new Error('x');},setItem(){throw new Error('x');},removeItem(){throw new Error('x');}},configurable:true});
-let n=0;const LA=-25.3,LO=-57.6,{PX1,PF1,CK1}=await import('../Tarifa.js'),KL=(a,b)=>{const r=Math.PI/180,s=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;return 12742*Math.asin(Math.sqrt(s));},RUTA=async(a,b)=>({k:Math.round(KL(a,b)*14)/10,l:0}),T0=Date.now(),RJ=new Set(process.argv.slice(2));
-const PE=async(red,caja,v)=>{const q=v||'?'+ ++n,{MT1}=await import('../Motor.js'+q),K=caja||new Map(),z={q,K,s:[],a:[],l:[]};z.M=MT1({red,caja:{get:k=>K.has(k)?JSON.parse(K.get(k)):null,set:(k,v)=>v==null?K.delete(k):K.set(k,JSON.stringify(v))},suena:x=>z.s.push(x),avisa:x=>z.a.push(x),llamada:(p,d)=>z.l.push([p,d]),ruta:async(a,b)=>(z.r=(z.r||0)+1,RUTA(a,b))});await z.M.ini();return z;};
-const CH=async(r,nom,km,s='moto',o)=>{const z=await PE(r);z.M.gu(LA+km/111,LO,1);await z.M.pone({m:'l',s,x:'',v:'Vehiculo '+nom,c:'ABC'+nom,n:nom,...o});return z;};
-const CL=async(r,nom,o)=>{const z=await PE(r);await z.M.pone({m:'b',s:'moto',x:'porton verde',a:LA,o:LO,ta:LA-.05,to:LO,k:7.8,l:0,tf:'PY',n:nom,...o});return z;};
+let n=0;const LA=-25.3,LO=-57.6,{PX1,PF1,PG1,NH1,CK1,TB1,TV,PS1}=await import('../Tarifa.js'),{AJ}=await import('../Ajustes.js'),{BN1}=await import('../Sello.js'),{SL_N:N}=await import('../../P2P/1/p2p.js'),{GE1}=await import('../Geo.js'),KL=(a,b)=>{const r=Math.PI/180,s=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;return 12742*Math.asin(Math.sqrt(s));},RUTA=async(a,b)=>({k:Math.round(KL(a,b)*14)/10,l:0}),T0=Date.now(),RJ=new Set(process.argv.slice(2));
+const U8=h=>Uint8Array.from({length:32},()=>h),SK=U8(7),LK=U8(9),AH=()=>Date.now()/1e3|0,LE=f=>JSON.parse(readFileSync(new URL(f,import.meta.url)));
+AJ.sello=N.getPublicKey(SK);PS1(LE('../paises.json'));SI('tabla de precios firmada',TB1(LE('../precios.json').t)===1&&PG1(GE1(LA,LO,6))==='PY');
+const DIA=(h=>h>=2&&h<7)(new Date().getUTCHours())?1.5:1,PC=(s,k)=>Math.ceil(PX1('6ex0bb',s,k,1798920000)*DIA/500)*500;
+const SE=(p,c,x=864000)=>{const t=AH(),e=N.finalizeEvent({kind:21777,created_at:t,tags:[['p',p],['c',c],['expiration',String(t+x)]],content:''},SK);return{c,t,x:t+x,s:e.sig};};
+const CU=n=>Buffer.from(n.padEnd(8,'.')).toString('hex').slice(0,16);
+const PE=async(red,caja,v,nom)=>{const q=v||'?'+ ++n,{MT1}=await import('../Motor.js'+q),K=caja||new Map(),K0=0;let z={q,K,s:[],a:[],l:[]};z.o={red,caja:{get:k=>K.has(k)?JSON.parse(K.get(k)):null,set:(k,v)=>v==null?K.delete(k):K.set(k,JSON.stringify(v))},suena:x=>z.s.push(x),avisa:x=>z.a.push(x),llamada:(p,d)=>z.l.push([p,d]),ruta:async(a,b)=>(z.r=(z.r||0)+1,RUTA(a,b))};if(nom){const{AM_G,AM_Y}=await import('../../P2P/1/p2p.js'+q);AM_G(nom);const y=await AM_Y();K.set('el_z',JSON.stringify({p:y.d,z:SE(y.d,CU(nom),2e6)}));}z=Object.assign(z,{M:MT1(z.o)});await z.M.ini();return z;};
+const CH=async(r,nom,km,s='moto',o,lib)=>{const z=await PE(r,0,0,lib?'':nom);z.M.gu(LA+km/111,LO,1);await z.M.pone({m:'l',s,x:'con aire',v:'Vehiculo '+nom,c:'ABC'+nom,n:nom,...o});return z;};
+const CL=async(r,nom,o,lib)=>{const z=await PE(r,0,0,lib?'':nom);await z.M.pone({m:'b',s:'moto',x:'porton verde',a:LA,o:LO,ta:LA-.05,to:LO,k:7.8,l:0,n:nom,...o});return z;};
 const E={
   async viaje(){
     const r='v',a=await CH(r,'A',2),b=await CH(r,'B',4),c=await CH(r,'C',6),d=await CH(r,'D',8),x=await CL(r,'Ana');
     SI('suenan los tres mas cercanos',await HASTA(()=>a.M.LL&&b.M.LL&&c.M.LL));SI('el cuarto todavia no',!d.M.LL);
-    const l=a.M.LL;SI('el chofer calcula el precio',l.pr===PX1('PY','moto',7.8)&&l.pr===15000&&PF1('PY',l.pr)==='Gs 15.000'&&l.x==='porton verde'&&l.n==='Ana');
+    const l=a.M.LL;SI('el chofer calcula el precio',l.pr===PC('moto',7.8)&&PF1('PY',15000)==='Gs 15.000'&&l.x==='porton verde'&&l.n==='Ana'&&l.cu===CU('Ana')&&!l.bl,[l.pr,l.cu]);
     SI('no trae el punto exacto ni el codigo',l.a!==LA&&!JSON.stringify(l).includes(x.M.my.pin));
-    b.M.si();SI('acepta y el cliente lo ve',await HASTA(()=>x.M.VJ?.v==='Vehiculo B'&&x.M.VJ.c==='ABCB'));SI('a los otros les deja de sonar',await HASTA(()=>!a.M.LL&&!c.M.LL&&/ya lo lleva otro/.test(a.M.ms)));
-    SI('recien ahi tiene los puntos exactos',await HASTA(()=>b.M.VJ?.et===1&&b.M.VJ.a===LA&&b.M.VJ.ta===LA-.05));SI('mide el viaje por su cuenta',await HASTA(()=>b.M.VJ.ok===1)&&b.r===1&&!x.r);SI('mismo precio en los dos',x.M.VJ.pr===15000&&b.M.VJ.pr===15000);SI('el chofer sale de la lista',await HASTA(()=>!a.M.AV.size||1)&&EV.some(e=>e.v.kind===30078&&e.v.pubkey===b.M.me&&/"x"/.test(e.v.content)));
+    b.M.si();SI('acepta y el cliente lo ve',await HASTA(()=>x.M.VJ?.v==='Vehiculo B'&&x.M.VJ.c==='ABCB'&&x.M.VJ.n==='B'&&x.M.VJ.x==='con aire'&&x.M.VJ.cu===CU('B')));SI('a los otros les deja de sonar',await HASTA(()=>!a.M.LL&&!c.M.LL&&/ya lo lleva otro/.test(a.M.ms)));
+    SI('recien ahi tiene los puntos exactos',await HASTA(()=>b.M.VJ?.et===1&&b.M.VJ.a===LA&&b.M.VJ.ta===LA-.05));SI('mide el viaje por su cuenta',await HASTA(()=>b.M.VJ.ok===1)&&b.r===1&&!x.r);SI('mismo precio en los dos',x.M.VJ.pr===l.pr&&b.M.VJ.pr===l.pr);SI('el chofer sale de la lista',await HASTA(()=>!a.M.AV.size||1)&&EV.some(e=>e.v.kind===30078&&e.v.pubkey===b.M.me&&/"x"/.test(e.v.content)));SI('el anuncio publico no lleva nombre, detalle ni vehiculo',!EV.some(e=>e.v.kind===30078&&/"n"|con aire|Vehiculo|ABC/.test(JSON.stringify([e.v.content,e.v.tags]))));
     SI('el cliente lo ve venir',await HASTA(()=>x.M.VJ.lt&&Math.abs(x.M.VJ.d-4)<.1));b.M.gu(LA+.001,LO,1);SI('avisa que esta llegando',await HASTA(()=>x.a.some(t=>/esta llegando/.test(t)),9000));
     b.M.llegue();SI('llego',await HASTA(()=>x.M.VJ.et===2&&!b.M.VJ.q));
     b.M.pin('0000');SI('codigo malo no pasa',await HASTA(()=>b.M.ms==='Codigo equivocado')&&x.M.VJ.et===2);b.M.pin(x.M.my.pin);SI('codigo bueno: en viaje',await HASTA(()=>b.M.VJ.et===3&&x.M.VJ.et===3));
@@ -24,7 +30,7 @@ const E={
     b.M.CO[x.M.me].t-=9e4;x.M.senal(b.M.me,{t:'o',i:'d'.repeat(12)});SI('al otro dia ya no, y se avisa',await HASTA(()=>x.l.some(([,d])=>d.t==='n'&&d.g))&&b.l.length===1);
   },
   async siguiente(){
-    const r='s',L=[];for(let i=1;i<6;i++)L.push(await CH(r,'S'+i,i));L[0].M.estrella;const x=await CL(r,'Beto');
+    const r='s',L=[];for(let i=1;i<6;i++)L.push(await CH(r,'S'+i,i));const x=await CL(r,'Beto');
     await HASTA(()=>L[2].M.LL);L[0].M.no();SI('rechaza y llama al cuarto',await HASTA(()=>L[3].M.LL,3000)&&!L[4].M.LL);const t=Date.now();SI('a los 15 s suma mas',await HASTA(()=>L[4].M.LL,20000)&&Date.now()-t>9000);
     L[1].M.si();L[2].M.si();SI('dos aceptan a la vez: queda uno solo',await HASTA(()=>x.M.VJ&&[L[1],L[2]].filter(z=>z.M.VJ?.et===1).length===1&&[L[1],L[2]].filter(z=>!z.M.VJ).length===1,8000));
     const g=L.find(z=>z.M.VJ);g.M.cancela();SI('el chofer cancela y sigue buscando',await HASTA(()=>!x.M.VJ&&x.M.my&&x.M.BS.size));SI('no vuelve a llamar al que cancelo',!x.M.BS.has(g.M.me)&&!x.M.BS.has(L[0].M.me));
@@ -41,23 +47,46 @@ const E={
     SI('el que acepta y se cae no traba',await HASTA(()=>x.M.VJ?.n==='M1'));SI('a los 25 s llama a otro',await HASTA(()=>!x.M.VJ&&x.M.BS.has(b.M.me),32000)&&/dejo de contestar/.test(x.M.ms));
     await HASTA(()=>b.M.LL);b.M.si();SI('y viaja con el otro',await HASTA(()=>x.M.VJ?.n==='M2'&&b.M.VJ?.et===1));
   },
-  async favorito(){
-    const r='f',a=await CH(r,'F1',1),b=await CH(r,'F2',2),c=await CH(r,'F3',3),d=await CH(r,'F4',9),x=await PE(r);x.M.gu(LA,LO,1);await HASTA(()=>x.M.li().length===4);
-    x.M.estrella(d.M.me,'F4','moto');const J={m:'b',s:'moto',x:'',a:LA,o:LO,ta:LA-.05,to:LO,k:7.8,l:0,tf:'PY',n:'Eva'};await x.M.pone({...J});SI('la estrella va primero',await HASTA(()=>d.M.LL)&&x.M.BS.size===3&&!c.M.LL);x.M.quita();SI('cancelar apaga todo',await HASTA(()=>!d.M.LL&&!a.M.LL&&!b.M.LL));
-    SI('estrella de un solo lado no da ubicacion',!x.M.AV.get(d.M.me).e);d.M.estrella(x.M.me,'Eva','moto');x.M.estrella(d.M.me);x.M.estrella(d.M.me,'F4','moto');SI('estrella de los dos lados: lugar exacto',await HASTA(()=>x.M.AV.get(d.M.me).e&&Math.abs(x.M.AV.get(d.M.me).e.a-(LA+9/111))<1e-4));
-    await x.M.pone({...J,pr:c.M.me});SI('pedirle a uno: suena solo ese',await HASTA(()=>c.M.LL)&&x.M.BS.size===1);c.M.no();SI('si no quiere, sigue con los demas',await HASTA(()=>x.M.BS.size===3));x.M.quita();
+  async verificar(){
+    const r='ve',a=await CH(r,'Vera',6),b=await CH(r,'Suelto',1,'moto',{},1),x=await CL(r,'Eva');
+    SI('llama al verificado aunque haya otro mas cerca',await HASTA(()=>a.M.LL)&&!b.M.LL&&x.M.BS.size===1&&!x.M.pg);a.M.no();
+    SI('sin verificados cerca pregunta',await HASTA(()=>x.M.pg==='s'&&x.M.ns===1)&&!b.M.LL);x.M.resp('s',1);SI('si quiere, llama al sin verificar',await HASTA(()=>b.M.LL)&&!x.M.pg);
+    b.M.si();SI('y se ve sin sello',await HASTA(()=>x.M.VJ?.n==='Suelto'&&x.M.VJ.cu===''));x.M.quita();a.M.quita();
+    const c=await CH(r,'Lejano',14),y=await CL(r,'Ivo',{},1);SI('verificado lejos: lo llama y pregunta igual',await HASTA(()=>c.M.LL&&y.M.pg==='s'));SI('el chofer ve que el cliente no esta verificado',c.M.LL.cu===''&&c.s.includes(50));y.M.resp('s',0);await ES(1500);SI('si no quiere, no lo llama ni insiste',!b.M.LL&&!y.M.pg);y.M.quita();
+    const z=await PE(r);z.K.set('el_z',JSON.stringify({p:'0'.repeat(64),z:SE('0'.repeat(64),CU('Ana'))}));const w=await PE(r,z.K,z.q);SI('sello de otra llave no vale',!!w.M.sello()===true&&(await w.M.pone({m:'l',s:'moto',x:'',v:'v',c:'',n:'Trucho'}),!w.M.sello()));
+  },
+  async bloqueo(){
+    const r='bl',a=await CH(r,'Bruno',2),x=await PE(r,0,0,'Eva'),J={m:'b',s:'moto',x:'',a:LA,o:LO,ta:LA-.05,to:LO,k:7.8,l:0,n:'Eva'};
+    x.M.bloquea(a.M.me,'Bruno','moto',CU('Bruno'));await HASTA(()=>x.M.li().length===1);SI('el bloqueado se ve en el mapa con marca',x.M.li()[0].bl===1);
+    await x.M.pone({...J});SI('solo queda el bloqueado: pregunta antes',await HASTA(()=>x.M.pg==='b')&&x.M.lb.length===1&&!a.M.LL);x.M.resp('b',[a.M.me]);SI('si lo marca, lo llama',await HASTA(()=>a.M.LL));x.M.quita();await HASTA(()=>!a.M.LL);
+    await x.M.pone({...J});await HASTA(()=>x.M.pg==='b');const b=await CH(r,'Nuevo',5);SI('si aparece otro, llama a ese y deja de preguntar',await HASTA(()=>b.M.LL)&&!x.M.pg&&!a.M.LL);x.M.quita();
+    const c=await PE(r,0,0,'Bruno');c.M.gu(LA,LO,1);await c.M.pone({m:'l',s:'moto',x:'',v:'otro',c:'',n:'Otro'});SI('misma cuenta en otro telefono sigue bloqueada',await HASTA(()=>x.M.li().filter(n=>n.bl).length===2));
+    a.M.bloquea(x.M.me,'Eva','moto',CU('Eva'));b.M.quita();c.M.quita();const n=a.s.length;await x.M.pone({...J});await HASTA(()=>x.M.pg==='b');x.M.resp('b',[a.M.me]);SI('al chofer le aparece el bloqueado sin sonido',await HASTA(()=>a.M.LL?.bl===1)&&!a.s.slice(n).includes(50));
+    await x.M.manda(a.M.me,'hola');await ES(300);SI('un bloqueado no puede escribir',!a.M.CH.size);x.M.quita();x.M.libera(x.M.QB[0]);SI('desbloquear',!x.M.li()[0].bl);
+  },
+  async baneado(){
+    const r='bn',a=await CH(r,'Banned',1),b=await CH(r,'Bueno',3),x=await PE(r);x.M.gu(LA,LO,1);await HASTA(()=>x.M.li().length===2);const k=AJ.llave;AJ.llave=N.getPublicKey(LK);
+    SI('lista de expulsados firmada',BN1(N.finalizeEvent({kind:21779,created_at:AH(),tags:[],content:JSON.stringify([CU('Banned')])},LK))===1&&BN1(N.finalizeEvent({kind:21779,created_at:AH()+5,tags:[],content:'[]'},SK))===0);AJ.llave=k;
+    SI('el expulsado desaparece',x.M.li().length===1&&x.M.li()[0].p===b.M.me);a.M.quita();const y=await CL(r,'Banned');await HASTA(()=>y.M.BS.size);await ES(600);SI('y sus pedidos no le suenan a nadie',!b.M.LL);y.M.quita();
+  },
+  async precio(){
+    const r='p',a=await CH(r,'P1',1),x=await CL(r,'Gil',{pr:1000});SI('si sube el precio pregunta antes de llamar',await HASTA(()=>x.M.pg==='p'&&x.M.my.pn===PC('moto',7.8))&&!a.M.LL);x.M.resp('p');SI('acepta y llama',await HASTA(()=>a.M.LL?.pr===PC('moto',7.8)));
+    x.M.cambia('coche');SI('cambiar a coche recalcula',x.M.my.pr===PC('coche',7.8)&&await HASTA(()=>!a.M.LL));x.M.quita();
+    const H=h=>Date.UTC(2027,0,2,h)/1e3;SI('noche: 23 a 4 hora del lugar',NH1('6ex0bb',H(2))===1&&NH1('6ex0bb',H(6))===1&&NH1('6ex0bb',H(7))===0&&NH1('6ex0bb',H(1))===0);SI('noche 50 % mas',PX1('6ex0bb','moto',7.8,H(3))===22500&&PX1('6ex0bb','moto',7.8,H(12))===15000);
+    const P=(a,o)=>PG1(GE1(a,o,6)),L=[['PY',-25.51,-54.62],['BR',-25.52,-54.57],['AR',-25.6,-54.57],['AR',-27.37,-55.9],['PY',-27.33,-55.87],['BO',-16.5,-68.15],['CL',-33.45,-70.66],['PE',-12.05,-77.04],['EC',-.2,-78.5],['CO',4.65,-74.1],['VE',10.48,-66.9],['PA',9,-79.5],['CR',9.93,-84.08],['NI',12.13,-86.25],['HN',14.08,-87.2],['SV',13.69,-89.2],['GT',14.63,-90.5],['MX',19.43,-99.13],['CU',23.11,-82.36],['DO',18.48,-69.9],['UY',-34.9,-56.17],['BR',-3.1,-60],['XX',40.4,-3.7],['XX',18.54,-72.33]];
+    SI('pais por el punto',L.every(([c,a,o])=>P(a,o)===c),L.filter(([c,a,o])=>P(a,o)!==c).join(' '));
   },
   async trampa(){
     const r='t',a=await CH(r,'T1',1),x=await CL(r,'Corto',{k:4.5});await HASTA(()=>a.M.LL);a.M.si();SI('distancia achicada: el chofer la mide y corta',await HASTA(()=>!a.M.VJ&&/no coincide/.test(a.M.ms)));SI('el cliente se entera y no sigue buscando',await HASTA(()=>!x.M.my&&/otra distancia/.test(x.M.ms)));
-    const y=await CL(r,'Lejos',{k:5.7});y.M.my.k=5.7;await HASTA(()=>a.M.LL?.n==='Lejos');a.M.LL.pr=99000;a.M.si();SI('chofer que cambia el precio: el cliente lo descarta',await HASTA(()=>/otro precio/.test(y.M.ms)&&!y.M.VJ&&!y.M.BS.has(a.M.me)));SI('y el chofer se entera',await HASTA(()=>!a.M.VJ&&/otro precio/.test(a.M.ms)));y.M.quita();
+    const y=await CL(r,'Lejos',{k:5.7});await HASTA(()=>a.M.LL?.n==='Lejos');a.M.LL.pr=99000;a.M.si();SI('chofer que cambia el precio: el cliente lo descarta',await HASTA(()=>/otro precio/.test(y.M.ms)&&!y.M.VJ&&!y.M.BS.has(a.M.me)));SI('y el chofer se entera',await HASTA(()=>!a.M.VJ&&/otro precio/.test(a.M.ms)));y.M.quita();
     const z=await CL(r,'Mueve');await HASTA(()=>a.M.LL?.n==='Mueve');z.M.my.ta=LA-.2;a.M.si();SI('destino cambiado al confirmar: se corta',await HASTA(()=>!a.M.VJ&&/no coincide/.test(a.M.ms)));
-    const A=[LA,LO],B=[LA-.05,LO];SI('sin mapa de calles coincide igual',await CK1(A,B,7.5,1)===1&&await CK1(A,B,5.6,1)===0);SI('mas corto que la linea recta nunca',await CK1(A,B,4,0,()=>{throw 1;})===0);SI('si el servidor no anda lo dice',await CK1(A,B,7.8,0,async()=>({k:9,l:1}))===2);
-    SI('tarifas',PX1('PY','moto',1)===6000&&PX1('PY','coche',10)===30000&&PX1('PY','coche',8.3)===26000&&PF1('XX',PX1('XX','moto',10))==='US$ 3,00'&&PF1('PY',1250000)==='Gs 1.250.000');
+    const A=[LA,LO],B=[LA-.05,LO];SI('sin mapa de calles coincide igual',await CK1(A,B,7.5,1)===1&&await CK1(A,B,5.6,1)===0);SI('mas corto que la linea recta nunca',await CK1(A,B,4,0,[()=>{throw 1;}])===0);SI('si el servidor no anda lo dice',await CK1(A,B,7.8,0,[async()=>null])===2);
+SI('tarifas',PC('moto',1)===6000*DIA&&PC('coche',10)===30000*DIA&&PF1('XX',300)==='US$ 3,00'&&PF1('PY',1250000)==='Gs 1.250.000');SI('otra forma de medir que si coincide alcanza',await CK1(A,B,7.5,0,[async()=>({k:9.5,l:0}),async()=>({k:7.6,l:0})])===1&&await CK1(A,B,7.5,0,[async()=>({k:9.5,l:0}),async()=>({k:9.4,l:0})])===0);
   },
   async malo(){
-    const r='x',a=await CH(r,'X1',1),m=await PE(r),{PV1,AM_G,SL_R1}=await import('../../P2P/1/p2p.js'+m.q);AM_G('Malo');const K=await PV1({local:1,P:SL_R1(),senal(){}}),i='a'.repeat(12),S=d=>K.senal(a.M.me,d);
-    for(const d of[{},{k:'q'},{k:'q',i:1},{k:'q',i,s:'avion',g:'6ex0aa'},{k:'q',i,s:'moto',g:'zz'},{k:'q',i,s:'moto',g:'6ex0bb',h:'6ex0bb',km:3,tf:'__proto__'},{k:'q',i,s:'moto',g:'6ex0bb',h:'6ex0bb',km:'3a',tf:'PY'},{k:'q',i,s:'moto',g:'6ex0bb',h:'6ex00b',km:.5,tf:'PY'},{k:'v',i,a:1,o:1},{k:'y',i},{k:'c',i},{k:'p',i,ok:1,a:1,o:1},{k:'g',i,a:'x',o:null},{k:'__proto__',i},{k:'e',i:'0'.repeat(12)}])await S(d);await ES(300);SI('basura no hace nada',!a.M.LL&&!a.M.VJ&&a.M.my.m==='l');
-    let c=0;for(let j=0;j<8;j++){await S({k:'q',i:'b'.repeat(11)+j,s:'moto',g:'6ex0bb',h:'6ex0bb',km:3,tf:'PY',n:'<img src=x onerror=alert(1)>',x:'y'.repeat(900)});await ES(60);if(a.M.LL){c++;SI('texto cortado '+j,a.M.LL.x.length<=120&&a.M.LL.n.length<=24);await S({k:'c',i:'b'.repeat(11)+j});await ES(60);}}SI('tope de timbres por persona',c===5);
+    const r='x',a=await CH(r,'X1',1),m=await PE(r),{PV1,AM_G,SL_R1}=await import('../../P2P/1/p2p.js'+m.q);AM_G('Malo');const HR=AH(),TN=TV();const K=await PV1({local:1,P:SL_R1(),senal(){}}),i='a'.repeat(12),S=d=>K.senal(a.M.me,d);
+    for(const d of[{},{k:'q'},{k:'q',i:1},{k:'q',i,s:'avion',g:'6ex0aa'},{k:'q',i,s:'moto',g:'zz'},{k:'q',i,s:'moto',g:'6ex0bb',h:'6ex0bb',km:3,hr:HR,tv:TN,v:{c:'__proto__'},s:'avion'},{k:'q',i,s:'moto',g:'6ex0bb',h:'6ex0bb',km:'3a',hr:HR,tv:TN},{k:'q',i,s:'moto',g:'6ex0bb',h:'6ex00b',km:.5,hr:HR,tv:TN},{k:'v',i,a:1,o:1},{k:'y',i},{k:'c',i},{k:'p',i,ok:1,a:1,o:1},{k:'g',i,a:'x',o:null},{k:'__proto__',i},{k:'q',i,s:'moto',g:'6ex0bb',h:'6ex0bb',km:3,hr:HR-2000,tv:TN},{k:'q',i,s:'moto',g:'6ex0bb',h:'6ex0bb',km:3,hr:HR,tv:'x'},{k:'T',i,e:{kind:21778,created_at:TN+9,pubkey:AJ.llave,content:'{}',tags:[],id:'0'.repeat(64),sig:'0'.repeat(128)}},{k:'t',i}])await S(d);await ES(300);SI('basura no hace nada',!a.M.LL&&!a.M.VJ&&a.M.my.m==='l');
+    let c=0;for(let j=0;j<8;j++){await S({k:'q',i:'b'.repeat(11)+j,s:'moto',g:'6ex0bb',h:'6ex0bb',km:3,hr:HR,tv:TN,n:'<img src=x onerror=alert(1)>',x:'y'.repeat(900)});await ES(60);if(a.M.LL){c++;SI('texto cortado '+j,a.M.LL.x.length<=120&&a.M.LL.n.length<=24);await S({k:'c',i:'b'.repeat(11)+j});await ES(60);}}SI('tope de timbres por persona',c===5);
     const z=await CL(r,'Fede');await HASTA(()=>a.M.LL);a.M.si();await HASTA(()=>z.M.VJ);await K.senal(z.M.me,{k:'c',i:z.M.my.i});await K.senal(z.M.me,{k:'g',i:z.M.my.i,a:1,o:1});await ES(300);SI('un tercero no puede cancelar ni mover el viaje',z.M.VJ?.n==='X1'&&z.M.VJ.a!==1);
   }
 };

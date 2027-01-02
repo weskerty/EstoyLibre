@@ -1,7 +1,10 @@
 /*! Estoy Libre - Copyright (c) 2027 Weskerty - LaWiskaPY - MIT */
+import{SL_NW as NW}from'p2p';
+import{AJ}from'./Ajustes.js';
 import{MT1,SV,CJ}from'./Motor.js';
-import{KT,KE,KM,MI}from'./Geo.js';
-import{PA1,PX1,PF1,RU1}from'./Tarifa.js';
+import{KT,KE,KM,MI,GE1}from'./Geo.js';
+import{PX1,PF1,PG1,NH1,RU1,TR1,TR2}from'./Tarifa.js';
+import{MP1,MP2,MP3,ME}from'./Mapa.js';
 import{CT1}from'./Chat.js';
 import{QV1,QL1}from'./Qr.js';
 import{D,$,E,BT,IB,CD,H,T,R,AB,CE,CT,OV,SY}from'./Ui.js';
@@ -27,13 +30,16 @@ const BS=()=>!!SB&&!SB.paused,BO=n=>{
   SB.play().catch(()=>{});
 };
 const AV1=t=>{if(D.hidden&&self.Notification?.permission==='granted')RG?.showNotification(t,{tag:'el',renotify:true,icon:'icono.png',requireInteraction:!!M.LL}).catch(()=>{});};
-const M=window.__EL=MT1({red:new URLSearchParams(location.search).get('red')?.slice(0,40),on:()=>{if(!TD)TD=setTimeout(()=>{TD=0;D1();},80);},suena:SU,avisa:AV1,oculto:()=>D.hidden,abierto:()=>C.abierto(),llamada:(p,d)=>C.llamada(p,d)}),C=CT1(M,SU,AV1);
-const NM=n=>n.n+' #'+n.p.slice(-4),IC=s=>SV[s][0],DS=n=>n.d==null?'':n.z?'distancia sin confirmar':'a '+(n.e?KE(n.d):KM(n.d)),TZ=PA1(),KK=k=>String(k).replace('.',',')+' km';
+const M=window.__EL=MT1({red:new URLSearchParams(location.search).get('red')?.slice(0,40),on:()=>{if(!TD)TD=setTimeout(()=>{TD=0;D1();},80);},suena:SU,avisa:AV1,abierto:()=>C.abierto(),llamada:(p,d)=>C.llamada(p,d)}),C=CT1(M,SU,AV1);
+const NM=n=>n.n+' #'+n.p.slice(-4),IC=s=>SV[s][0],DS=n=>n.d==null?'':n.z?'distancia sin confirmar':'a '+KM(n.d),KK=k=>String(k).replace('.',',')+' km';
+const GZ=()=>{const c=ST.p!=='l'&&ST.a!=null?[ST.a,ST.o]:M.gp||ST.ul||CJ.get('el_g')||[map.getCenter().lat,map.getCenter().wrap().lng];return GE1(...c,6);},PV=(s,k,g=GZ())=>PX1(g,s,k,NW()),PT=(v,g=GZ())=>PF1(PG1(g),v);
+const VR=(n,x)=>E('button',{type:'button',className:'VR'+(n.bl?' bl':n.cu?' ve':''),onclick:SVR,textContent:n.bl?'🚫 Lo bloqueaste':n.cu?'✓ Verificado':'Sin verificar'}),SVR=()=>OV('Cuentas verificadas',E('div',{className:'LS'},CD(H('✓ Verificado'),T('Entro con su cuenta de cheagana.com y confirmo su numero de telefono. El numero no se muestra a nadie, pero si hay un problema sabemos que cuenta es y la podemos expulsar.')),CD(H('Sin verificar'),T('Usa otra web compatible y no confirmo su numero con nosotros. Si hay un problema, no podemos ubicarlo. Revisa la chapa y comparti el viaje.'))));
+const NO2=w=>w.nc?' · 🌙 tarifa nocturna':'';
 const CB=(p,n)=>{const b=IB('💬','Chat',()=>C.abre(p,n));b.dataset.c=p;return b;},LB=(p,n)=>C.llama?IB('📞','Llamar',()=>C.llama(p,n)):null;
 const IN=(t,v,o)=>{const i=E('input',{value:v||'',autocomplete:'off',...o});return[E('label',{},t,i),i];};
 const IR=(a,o)=>R(...[['🗺️ Google Maps','https://www.google.com/maps/dir/?api=1&destination='+a+','+o],['🧭 Waze','https://waze.com/ul?ll='+a+','+o+'&navigate=yes']].map(([t,u])=>E('a',{href:u,target:'_blank',rel:'noopener',textContent:t,className:'B'})));
 const PD=(n,t)=>E('div',{className:'ST'},...Array.from({length:t},(_,i)=>E('i',{className:i<n?'on':''}))),AC=(...x)=>E('div',{className:'AC'},...x);
-const PZ=(w,t,g)=>CD(E('div',{className:'PX'},E('span',{textContent:t}),E('b',{textContent:PF1(w.tf,w.pr)})),E('small',{textContent:KK(w.k)+(w.l?' en linea recta':' por calle')+(g||'')}));
+const PZ=(w,t,g)=>CD(E('div',{className:'PX'},E('span',{textContent:t}),E('b',{textContent:PF1(w.tf,w.pr)})),E('small',{textContent:KK(w.k)+(w.l?' en linea recta':' por calle')+NO2(w)+(g||'')}));
 const PS1=(i,t,x,b)=>CD(E('div',{className:'DR'},E('span',{className:'AO',textContent:i}),E('div',{},E('b',{textContent:t}),x?E('small',{textContent:x}):null),b?E('span',{className:'CH',textContent:b}):null));
 
 const FR=()=>{const r=$('P').getBoundingClientRect(),w=innerWidth,h=innerHeight;return r.width<w*.7?{x:(r.right+w)/2,y:h/2,l:r.right,b:0}:{x:w/2,y:(70+r.top)/2,l:0,b:h-r.top};};
@@ -56,7 +62,7 @@ async function BD(f,i,r){
     r.replaceChildren(...(j.length?j.map(x=>({...x,t:String(x.display_name).split(',').slice(0,4).join(',')})).filter((x,i,l)=>l.findIndex(y=>y.t===x.t)===i).map(x=>BT('📍 '+x.t,()=>{MT=1;r.replaceChildren();VC([+x.lat,+x.lon],17);US.unshift({a:+x.lat,o:+x.lon,t:x.t.split(',').slice(0,2).join(',')});},'','li')):[T('No se encontro. Move el mapa')]));
   }catch(e){r.replaceChildren(T('Error Buscador. Move el mapa'));}
 }
-const PE=s=>{PS();Object.assign(ST,{s,pr:'',x:'',a:null,ta:null,ru:null});PA0(1);UB();};
+const PE=s=>{PS();Object.assign(ST,{s,x:'',a:null,ta:null,ru:null});PA0(1);UB();};
 const PA0=n=>{
   const v=ST.p;ST.p=n;AB(()=>{ST.p=v;if(v===1)ST.a=null;if(v===2)ST.ta=ST.ru=null;D1();VI();});D1();VI();
 };
@@ -67,18 +73,44 @@ const VI=()=>{
 const PO=()=>{
   if(map.getZoom()<13)return VC(CP(),15);
   const c=CP().wrap();
-  if(ST.p===1){ST.a=c.lat;ST.o=c.lng;ST.ul=[c.lat,c.lng];CJ.set('el_g',ST.ul);return PA0(2);}
+  if(ST.p===1){ST.a=c.lat;ST.o=c.lng;ST.ul=[c.lat,c.lng];CJ.set('el_g',ST.ul);MP2(ST.ul);return PA0(2);}
   if(KT(ST.a,ST.o,c.lat,c.lng)<.1)return SY('Move el mapa hasta tu destino');
-  ST.ta=c.lat;ST.to=c.lng;ST.ru=null;PA0(3);RU1([ST.a,ST.o],[ST.ta,ST.to]).then(r=>{if(ST.ta!==c.lat)return;ST.ru=r;D1();});
+  ST.ta=c.lat;ST.to=c.lng;PA0(3);ME1();
+};
+const ME1=()=>{const t=ST.ta;ST.ru=null;RU1([ST.a,ST.o],[ST.ta,ST.to]).then(r=>{if(ST.ta!==t)return;ST.ru=r;D1();});};
+const LG=async n=>{
+  if(!AJ.hosts.includes(location.hostname)||M.sello())return 1;
+  if(CJ.get('el_z')){SY('Revisando tu cuenta...');const r=await M.verifica();if(r.z)return 1;if(r.e===403){SY(r.m);return 0;}}
+  LO(n);return 0;
+};
+const LO=n=>{
+  const x=E('div',{className:'LS'},CD(H('👤 Entra con tu cuenta'),T('Para pedir o publicarte hace falta confirmar tu numero una sola vez, asi todos viajan con gente verificada. Es la misma cuenta de cheagana.com. Nadie ve tu numero: los demas solo ven "✓ Verificado".'),R(BT('Entrar o crear cuenta',()=>IR1(n),'','si gr'))));OV('Tu cuenta',x);
+};
+const IR1=n=>{
+  const e=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join(''),{p,s,a,o,ta,to,x,v,c}=ST;
+  CJ.set('el_v',{e,t:Date.now(),q:location.search,st:{p,s,a,o,ta,to,x,v,c,n}});location.href=AJ.cuenta+e;
+};
+const RV=/#v([0-9a-f]{48})\.([0-9a-f]{32})$/;
+const VU=async()=>{
+  const m=RV.exec(location.hash);if(!m)return;const v=CJ.get('el_v');
+  if(v&&v.q!==location.search&&v.e===m[2])return location.replace(location.pathname+v.q+m[0]);
+  history.replaceState(history.state,'',location.pathname+location.search);CJ.set('el_v',null);
+  if(!v||v.e!==m[2]||Date.now()-v.t>36e5)return SY('Ese enlace ya vencio, entra de nuevo');
+  SY('Entrando...');await M.nombra(v.st.n||M.nombre()||'Yo');const r=await M.verifica(m[1]);
+  if(!r.z)return SY(r.m||'Error Cuenta '+r.e);
+  SY('✓ Cuenta verificada');if(M.my)return;
+  const{p,...x}=v.st;Object.assign(ST,x);if(p===3){PA0(3);ME1();}else if(p==='l')PA0('l');
 };
 const BU=async()=>{
   const n=ST.n?.trim()||M.nombre();if(!n){SY('Falta tu nombre');return $('NO')?.focus();}if(!ST.ru)return SY('Midiendo el viaje...');
-  PS();const y={m:'b',s:ST.s,x:(ST.x||'').trim(),a:ST.a,o:ST.o,ta:ST.ta,to:ST.to,k:ST.ru.k,l:ST.ru.l,tf:TZ,pr:ST.pr||'',n};
+  PS();if(!await LG(n))return;
+  const g=GE1(ST.a,ST.o,6),y={m:'b',s:ST.s,x:(ST.x||'').trim(),a:ST.a,o:ST.o,ta:ST.ta,to:ST.to,k:ST.ru.k,l:ST.ru.l,pr:PV(ST.s,ST.ru.k,g),n};
+  if(!y.pr)return SY('Cargando precios...');
   CT();if(!await M.pone(y))SY('Error Nombre');
 };
 const PB=async()=>{
   const n=ST.n?.trim()||M.nombre(),v=(ST.v||'').trim();if(!n){SY('Falta tu nombre');return $('NO')?.focus();}if(!v){SY('Falta el vehiculo');return $('VE')?.focus();}
-  PS();const u={s:ST.s,v,c:(ST.c||'').trim(),x:(ST.x||'').trim()};CJ.set('el_u',u);
+  PS();const u={s:ST.s,v,c:(ST.c||'').trim(),x:(ST.x||'').trim()};CJ.set('el_u',u);if(!await LG(n))return;
   if(CJ.get('el_b'))BO(1);CT();UB();if(!await M.pone({m:'l',...u,n}))SY('Error Nombre');
 };
 const FO=()=>{const u=CJ.get('el_u')||{};Object.assign(ST,{s:SV[u.s]?u.s:'moto',v:u.v||'',c:u.c||'',x:u.x||''});PA0('l');};
@@ -86,33 +118,34 @@ const CO=async()=>{
   const w=M.VJ,y=M.my,x='Voy en '+w.s+' con '+NM(w)+': '+[w.v,w.c&&'chapa '+w.c].filter(Boolean).join(', ')+'. Sali a las '+new Date(w.t).toTimeString().slice(0,5)+' de https://www.google.com/maps?q='+y.a.toFixed(5)+','+y.o.toFixed(5)+' hacia https://www.google.com/maps?q='+y.ta.toFixed(5)+','+y.to.toFixed(5);
   try{if(navigator.share)await navigator.share({text:x});else{await navigator.clipboard.writeText(x);SY('Copiado');}}catch(e){if(e.name!=='AbortError')SY('Error Compartir');}
 };
-const ES=(p,n,s,r)=>{if(r==='b'&&!M.CO[p]?.f&&!confirm('Guardar a '+n+'? Si tambien te guarda, ve tu lugar exacto mientras estes libre'))return;M.estrella(p,n,s);};
-const OC=(p,n)=>{if(confirm('No ver mas a '+n+' ni recibir sus pedidos?')){M.oculta(p,n);return 1;}};
+const OC=(w,f)=>{if(confirm('Bloquear a '+w.n+'? No lo llamamos mas sin preguntarte antes')){M.bloquea(w.p,w.n,w.s,w.cu);f?.();}};
+const DN=w=>E('a',{className:'B IB',target:'_blank',rel:'noopener',ariaLabel:'Denunciar',href:'https://wa.me/'+AJ.denuncia+'?text='+encodeURIComponent('Denuncia Estoy Libre\nCuenta: '+(w.cu||'sin verificar '+w.p.slice(0,16))+'\nNombre: '+w.n+'\n'+[w.v,w.h||w.c].filter(x=>x&&typeof x==='string').join(', ')+'\n'+new Date(w.t>1e12?w.t:w.t*1e3).toLocaleString()+'\nQue paso: ')},E('span',{textContent:'⚠️'}),E('small',{textContent:'Denunciar'})),BQ=(w,f)=>M.bloqueado(w.p,w.cu)?IB('🚫','Bloqueado',()=>{M.libera(M.bloqueado(w.p,w.cu));f?.();},'on'):IB('🚫','Bloquear',()=>OC(w,f));
 const RQ=/#c(\d{4})$/,QT=p=>location.origin+location.pathname+location.search+'#c'+p;
 const QC=()=>{const m=RQ.exec(location.hash);if(!m)return;history.replaceState(history.state,'',location.pathname+location.search);if(M.my?.m==='l'&&(M.VJ?.et===1||M.VJ?.et===2))M.pin(m[1]);else SY('Ese QR es para el chofer de ese viaje');};
 const QG=p=>OV('Tu codigo',E('div',{className:'QG'},QV1(QT(p)),E('b',{textContent:p}),T('Mostraselo al chofer recien al subir')));
 
 function TA(n){
-  return CD(E('div',{className:'DR'},E('span',{className:'AO',textContent:IC(n.s)}),E('div',{},E('b',{textContent:NM(n)}),E('small',{textContent:[DS(n),n.x].filter(Boolean).join(' · ')})),BT('✕',()=>{SEL='';D1();},'Cerrar','x')),R(BT('Pedirle',()=>{PE(n.s);ST.pr=n.p;ST.pn=n.n;SEL='';D1();},'','si'),BT(M.CO[n.p]?.f?'⭐ Guardado':'⭐ Guardar',()=>ES(n.p,n.n,n.s)),BT('🚫',()=>OC(n.p,n.n),'Ocultar')));
+  const q=n.bl&&M.bloqueado(n.p,n.cu);
+  return CD(E('div',{className:'DR'},E('span',{className:'AO',textContent:IC(n.s)}),E('div',{},E('b',{textContent:SV[n.s][1]+' libre'}),E('small',{textContent:[DS(n),q&&q.n+', bloqueado el '+new Date(q.t*1e3).toLocaleDateString()].filter(Boolean).join(' · ')})),BT('✕',()=>{SEL='';D1();},'Cerrar','x')),R(VR(n),q?BT('Desbloquear',()=>M.libera(q)):null));
 }
 const CN=()=>IB('✖️','Cancelar',()=>{if(confirm('Cancelar el viaje?'))M.cancela();},'no'),KI=()=>E('p',{id:'KM',className:'GR'});
 function VJ(y,w){
   const c=y.m==='l',x=[PD(w.et===4?4:w.et+1,4)],lu=(a,o)=>{const t=NA(a,o);return t?T('📍 '+t):null;};
   if(c){
     if(!w.et)return[...x,H('Esperando a '+NM(w)),T('Le avisamos que aceptaste'),PZ(w,'Vas a cobrar')];
-    if(w.et===1)x.push(H('Anda a buscar a '+NM(w)),KI(),lu(w.a,w.o),w.x?T('📝 '+w.x):null,IR(w.a,w.o),R(BT('📍 Ya llegue',M.llegue,'','si gr')));
+    if(w.et===1)x.push(H('Anda a buscar a '+NM(w)),VR(w),KI(),lu(w.a,w.o),w.x?T('📝 '+w.x):null,IR(w.a,w.o),R(BT('📍 Ya llegue',M.llegue,'','si gr')));
     else if(w.et===2){
       const i=E('input',{id:'PN',inputMode:'numeric',maxLength:4,placeholder:'Codigo',autocomplete:'off'}),f=()=>{if(i.value.length===4)M.pin(i.value);else i.focus();};i.setAttribute('aria-label','Codigo del cliente');
       x.push(H('Llegaste. Le avisamos a '+w.n),T('Cuando suba, escanea su QR o escribi su codigo'),w.x?T('📝 '+w.x):null,navigator.mediaDevices?R(BT('📷 Escanear QR',()=>QL1(t=>{const m=RQ.exec(t);if(m)M.pin(m[1]);return m;}),'','gr')):null,E('form',{className:'R',onsubmit:e=>{e.preventDefault();f();}},i,E('button',{textContent:'▶️ Ya subio',className:'si'})));
     }
     else x.push(H('En viaje con '+NM(w)),KI(),lu(w.ta,w.to),IR(w.ta,w.to));
     x.push(PZ(w,w.et===3?'Cobrale':'Vas a cobrar',w.ok===1?' · ✓ medido por los dos':w.ok===2?' · sin mapa de calles para revisarlo':' · revisando...'));
-    if(w.et===3)x.push(R(BT('🏁 Terminado',()=>{UL={p:w.p,n:w.n,s:w.s};M.termina();},'','si gr')));
-    x.push(AC(CB(w.p,w.n),LB(w.p,w.n),w.et===2?IB('🏁','Sin codigo',()=>{if(confirm('Terminar sin codigo?')){UL={p:w.p,n:w.n,s:w.s};M.termina();}}):null,w.et<3?CN():null));
+    if(w.et===3)x.push(R(BT('🏁 Terminado',()=>{UL={p:w.p,n:w.n,s:w.s,cu:w.cu};M.termina();},'','si gr')));
+    x.push(AC(CB(w.p,w.n),LB(w.p,w.n),w.et===2?IB('🏁','Sin codigo',()=>{if(confirm('Terminar sin codigo?')){UL={p:w.p,n:w.n,s:w.s,cu:w.cu};M.termina();}}):null,w.et<3?CN():null));
     return x;
   }
-  if(w.et===4)return[...x,H('Viaje terminado'),PZ(w,'Pagale'),PS1(IC(w.s),NM(w),'Como te fue?'),R(BT(M.CO[w.p]?.f?'⭐ Guardado':'⭐ Guardar',()=>ES(w.p,w.n,w.s)),BT('🚫 No llamarlo mas',()=>{if(OC(w.p,w.n))M.termina();})),R(CB(w.p,w.n),BT('Listo',M.termina,'','si gr'))];
-  x.push(H(w.et===1?NM(w)+' va hacia vos':w.et===2?NM(w)+' llego, buscalo':'En viaje con '+NM(w)),KI(),PS1(IC(w.s),w.v||SV[w.s][1],w.n,w.c));
+  if(w.et===4)return[...x,H('Viaje terminado'),PZ(w,'Pagale'),PS1(IC(w.s),NM(w),[w.v,w.c].filter(Boolean).join(' · ')),AC(CB(w.p,w.n),BQ(w),DN(w)),R(BT('Listo',M.termina,'','si gr'))];
+  x.push(H(w.et===1?NM(w)+' va hacia vos':w.et===2?NM(w)+' llego, buscalo':'En viaje con '+NM(w)),KI(),PS1(IC(w.s),w.v||SV[w.s][1],[w.n,w.x].filter(Boolean).join(' · '),w.c),VR(w));
   if(w.et<3){const q=QV1(QT(y.pin));x.push(CD(E('button',{type:'button',className:'PI',onclick:()=>QG(y.pin),ariaLabel:'Agrandar QR'},E('div',{},E('small',{textContent:'Tu codigo'}),E('b',{textContent:y.pin}),E('small',{textContent:'Mostralo o decilo recien al subir'})),q)));}
   x.push(PZ(w,w.et===3?'Pagale al llegar':'Vas a pagar',' · ✓ calculado por los dos'));
   if(w.et===3)x.push(R(BT('🏁 Terminado',M.termina,'','si gr')));
@@ -122,44 +155,53 @@ function VJ(y,w){
 const VH=(s,f)=>{const b=E('button',{type:'button',className:'VH',onclick:f},E('span',{textContent:IC(s)}),E('b',{textContent:SV[s][1]}),E('em',{}),E('small',{}));b.dataset.s=s;return b;};
 function RS(Q){
   for(const b of D.querySelectorAll('.VH[data-s]')){
-    const s=b.dataset.s,l=Q.filter(n=>n.s===s),r=ST.p===3?ST.ru:0;b.children[2].textContent=ST.p==='l'?'':r?PF1(TZ,PX1(TZ,s,r.k)):r===0?'desde '+PF1(TZ,PX1(TZ,s,0)):'...';b.children[3].textContent=ST.p==='l'?'':!M.red()?'':l.length?l.length+(l.length>1?' libres':' libre')+(l[0].d==null?'':', '+DS(l[0])):M.listo()&&Date.now()-T0>5000?'nadie libre ahora':'buscando...';
+    const s=b.dataset.s,l=Q.filter(n=>n.s===s&&!n.bl),r=ST.p===3?ST.ru:0;b.children[2].textContent=ST.p==='l'?'':r?PT(PV(s,r.k)):r===0&&PV(s,0)?'desde '+PT(PV(s,0)):r===0?'':'...';b.children[3].textContent=ST.p==='l'?'':!M.red()?'':l.length?l.length+(l.length>1?' libres':' libre')+(l[0].d==null?'':', '+DS(l[0])):M.listo()&&Date.now()-T0>5000?'nadie libre ahora':'buscando...';
     if(ST.p)b.setAttribute('aria-pressed',ST.s===s);
   }
   if(ST.p!==3)return;const r=ST.ru;
-  $('RA').textContent=NA(ST.a,ST.o)||'Punto en el mapa';$('RB').textContent=NA(ST.ta,ST.to)||'Punto en el mapa';$('RK').textContent=r?KK(r.k)+(r.l?' en linea recta, sin mapa de calles':' por calle · unos '+r.m+' min'):'Midiendo el viaje...';$('BU').textContent='Pedir '+ST.s+(r?' · '+PF1(TZ,PX1(TZ,ST.s,r.k)):'');
+  $('RA').textContent=NA(ST.a,ST.o)||'Punto en el mapa';$('RB').textContent=NA(ST.ta,ST.to)||'Punto en el mapa';$('RK').textContent=r?KK(r.k)+(r.l?' en linea recta, sin mapa de calles':' por calle · unos '+r.m+' min')+NO2({nc:NH1(GZ(),NW())}):'Midiendo el viaje...';$('BU').textContent='Pedir '+ST.s+(r?' · '+PT(PV(ST.s,r.k)):'');
 }
 function PA(Q){
-  const y=M.my,w=M.VJ,l=M.LL,s=Q.find(n=>n.p===SEL),B=[...M.BS.values()],cm=Q.filter(n=>n.s==='moto').length,cc=Q.length-cm;
-  const K=JSON.stringify([ST.p,ST.p===3&&ST.pr,M.ms,y&&[y.m,y.s,y.r,y.a==null,M.gx],l?.i,w&&[w.i,w.p,w.et,w.ok,w.v,w.et&&y.m==='l'&&(w.et===3?NA(w.ta,w.to):NA(w.a,w.o))],ST.p?0:[s&&[s,M.CO[s.p]?.f],y?[cm,cc]:[!M.red(),!Q.length&&M.listo()&&Date.now()-T0>5000],B.map(b=>b.p+b.k)],UL&&[UL.p,M.CO[UL.p]?.f],BS(),w?.et===4&&M.CO[w.p]?.f]);
+  const y=M.my,w=M.VJ,l=M.LL,s=Q.find(n=>n.p===SEL),B=[...M.BS.values()],LI0=Q.filter(n=>!n.bl),cm=LI0.filter(n=>n.s==='moto').length,cc=LI0.length-cm;
+  const K=JSON.stringify([ST.p,M.ms,M.pg,M.pg==='b'&&M.lb.map(n=>n.p),y&&[y.m,y.s,y.r,y.a==null,M.gx,y.pr,y.pn,y.sv===0&&M.ns],l?.i,w&&[w.i,w.p,w.et,w.ok,w.v,w.et&&y.m==='l'&&(w.et===3?NA(w.ta,w.to):NA(w.a,w.o))],ST.p?0:[s,y?[cm,cc]:[!M.red(),!Q.length&&M.listo()&&Date.now()-T0>5000]],B.map(b=>b.p+b.k),BS(),w?.et===4&&!!M.bloqueado(w.p,w.cu)]);
   if(K===KP)return;KP=K;
-  const x=[],e=$('P');e.className=l?'al':y&&y.m==='l'&&y.a==null?'fa':'';
+  const x=[],e=$('P');e.className=l?'al':M.pg||y&&y.m==='l'&&y.a==null?'fa':'';
   if(M.ms&&!ST.p)x.push(T(M.ms,'MS'));
   if(l){
-    x.push(H('🔔 '+NM(l)+' pide '+l.s),PZ(l,'Vas a cobrar'),E('p',{className:'GR',textContent:'Te queda a '+KM(l.d)+(MI(l.d,l.s)?' · '+MI(l.d,l.s):'')}),l.x?T('📝 '+l.x):null,E('progress',{id:'TR',max:35}),R(BT('✅ Aceptar',M.si,'','si gr'),BT('✖️ No',M.no,'','no gr')),R(BT('🚫 No me llames mas',()=>OC(l.p,l.n))));
+    x.push(H('🔔 '+NM(l)+' pide '+l.s),VR(l),PZ(l,'Vas a cobrar'),E('p',{className:'GR',textContent:'Te queda a '+KM(l.d)+(MI(l.d,l.s)?' · '+MI(l.d,l.s):'')}),l.x?T('📝 '+l.x):null,E('progress',{id:'TR',max:35}),R(BT('✅ Aceptar',M.si,'','si gr'),BT('✖️ No',M.no,'','no gr')),l.bl?null:R(BT('🚫 Bloquear',()=>OC(l))));
   }
   else if(w)x.push(...VJ(y,w));
   else if(y&&y.m==='b'){
-    const q=y.s==='moto'?'coche':'moto',n=y.s==='moto'?cm:cc,z=q==='moto'?cm:cc;
-    x.push(H(B.length?'Llamando a '+B.length:'Buscando '+y.s),E('div',{className:'CA'}),...(B.length?B.map(b=>PS1(IC(b.s),NM(b),DS(b)+(b.k?' · le esta sonando 🔔':''))):[T(n?'Nadie acepto todavia, seguimos llamando':'No hay '+y.s+' libre ahora. Deja la pagina abierta: llamamos apenas aparezca')]),PZ({...y,pr:PX1(y.tf,y.s,y.k)},'Precio'),!B.length&&z?R(BT('Hay '+z+' '+q+' libre: pedir '+q+' por '+PF1(y.tf,PX1(y.tf,q,y.k)),()=>{y.s=q;D1();},'','si')):null,R(BT('✖️ Cancelar',M.quita,'','no')));
+    const q=y.s==='moto'?'coche':'moto',n=y.s==='moto'?cm:cc,z=q==='moto'?cm:cc,g=M.pg,hp=()=>E('button',{type:'button',className:'EN',textContent:'Que es sin verificar?',onclick:SVR});
+    x.push(H(B.length?'Llamando a '+B.length:'Buscando '+y.s),E('div',{className:'CA'}),...B.map(b=>PS1(IC(b.s),SV[b.s][1]+(b.cu?' ✓':''),[DS(b),!b.cu&&'sin verificar',b.bl&&'lo bloqueaste',b.k&&'le esta sonando 🔔'].filter(Boolean).join(' · '))));
+    if(g==='p')x.push(CD(H('El precio cambio'),T('Ahora sale '+PF1(y.tf,y.pn)+' (antes '+PF1(y.tf,y.pr)+'). Seguimos buscando?'),R(BT('Seguir',()=>M.resp('p'),'','si gr'))));
+    else if(g==='s')x.push(CD(H(B.length?'Nadie acepto todavia':'No hay verificados cerca'),T('Hay '+M.ns+' sin verificar. Lo'+(M.ns>1?'s':'')+' llamamos tambien?'),hp(),R(BT('Si, llamar',()=>M.resp('s',1),'','si'),BT('No, esperar',()=>M.resp('s',0)))));
+    else if(g==='b'){
+      const W=new Set(),bo=BT('Llamar a los marcados',()=>W.size?M.resp('b',[...W]):SY('Marca a quien llamar'),'','si');
+      x.push(CD(H('Solo quedan los que bloqueaste'),T('Marca a quien aceptas que llamemos esta vez. Siguen bloqueados para la proxima.'),...M.lb.map(n=>{const q=M.bloqueado(n.p,n.cu)||{n:'anon',t:0},i=E('input',{type:'checkbox',onchange:()=>{i.checked?W.add(n.p):W.delete(n.p);}});return E('label',{className:'CK'},i,E('span',{},E('b',{textContent:'🚫 '+q.n}),E('small',{textContent:[DS(n),'bloqueado el '+new Date(q.t*1e3).toLocaleDateString()].filter(Boolean).join(' · ')})));}),R(bo,BT('No, esperar a otro',()=>M.resp('b',[])))));
+    }
+    else if(!B.length)x.push(T(n?'Nadie acepto todavia, seguimos llamando':'No hay '+y.s+' libre ahora. Deja la pagina abierta: llamamos apenas aparezca'));
+    if(y.sv===0&&M.ns&&!g)x.push(R(BT('Llamar tambien a '+M.ns+' sin verificar',()=>M.resp('s',1))),hp());
+    x.push(PZ(y,'Precio'),!B.length&&!g&&z?R(BT('Hay '+z+' '+q+' libre: pedir '+q+' por '+PF1(y.tf,PV(q,y.k,y.g)),()=>M.cambia(q),'','si')):null,R(BT('✖️ Cancelar',M.quita,'','no')));
   }
   else if(y&&y.a==null)x.push(H('📍 Falta tu ubicacion'),T('Todavia no figuras libre. Permiti la ubicacion en el navegador, o toca el mapa donde estas'),R(BT('🔄 Reintentar',UB,'','si'),BT('Cancelar',M.quita)));
-  else if(y)x.push(H('🟢 Estas libre'),T(SV[y.s].join(' ')+(y.r===1?' · te suena el gato si te piden':y.r===2?' · ⚠️ sin conexion, reintentando':' · publicando...')),M.gx?null:T('📍 Tu ubicacion es aproximada: toca el mapa donde estas','MS'),self.Notification?.permission==='default'?R(BT('🔔 Avisarme aunque use otra app',()=>{KP='';Notification.requestPermission().then(()=>{KP='';D1();},()=>{});})):null,/Android/.test(navigator.userAgent)?R(Object.assign(BT(BS()?'📱 Suena con la pantalla apagada':'📱 Que suene con la pantalla apagada (pausa tu musica)',()=>{const n=!BS();CJ.set('el_b',n?1:null);BO(n);}),{ariaPressed:String(BS())})):null,UL&&!M.CO[UL.p]?.f?R(BT('⭐ Guardar a '+UL.n,()=>ES(UL.p,UL.n,UL.s,'b'))):null,R(BT('⏹️ Dejar de estar libre',()=>{UL=null;M.quita();},'','no')));
+  else if(y)x.push(H('🟢 Estas libre'),T(SV[y.s].join(' ')+(y.r===1?' · te suena el gato si te piden':y.r===2?' · ⚠️ sin conexion, reintentando':' · publicando...')),M.gx?null:T('📍 Tu ubicacion es aproximada: toca el mapa donde estas','MS'),self.Notification?.permission==='default'?R(BT('🔔 Avisarme aunque use otra app',()=>{KP='';Notification.requestPermission().then(()=>{KP='';D1();},()=>{});})):null,/Android/.test(navigator.userAgent)?R(Object.assign(BT(BS()?'📱 Suena con la pantalla apagada':'📱 Que suene con la pantalla apagada (pausa tu musica)',()=>{const n=!BS();CJ.set('el_b',n?1:null);BO(n);}),{ariaPressed:String(BS())})):null,UL&&!M.bloqueado(UL.p,UL.cu)?R(BT('🚫 Bloquear a '+UL.n,()=>OC(UL,()=>{UL=null;KP='';D1();}))):null,R(BT('⏹️ Dejar de estar libre',()=>{UL=null;M.quita();},'','no')));
   else if(ST.p===1||ST.p===2){
     const i=E('input',{placeholder:'Buscar calle o lugar',autocomplete:'off',enterKeyHint:'search'}),r=E('div',{className:'RE'});i.setAttribute('aria-label','Buscar calle o lugar');
     x.push(PD(ST.p,3),H(ST.p===1?'Donde te buscamos?':'A donde vas?'),T('Move el mapa hasta dejar el pin en el lugar, o buscalo','G'),E('form',{className:'SE',onsubmit:f=>BD(f,i,r)},i,E('button',{textContent:'🔎',ariaLabel:'Buscar'})),r,R(BT('←',CE,'Atras','x'),Object.assign(BT('',PO,'','si gr'),{id:'PO'})));
   }
   else if(ST.p===3||ST.p==='l'){
     const c=ST.p==='l',g=(k,t,v,o)=>{const[a,i]=IN(t,v,o);i.oninput=()=>{ST[k]=i.value;};return a;},n=g('n','Tu nombre',ST.n??M.nombre(),{id:'NO',maxLength:24}),v=E('div',{className:'GT'},...['moto','coche'].map(k=>VH(k,()=>{ST.s=k;D1();})));
-    if(c)x.push(H('Estoy libre'),n,v,g('v','Vehiculo y color',ST.v,{id:'VE',maxLength:40,placeholder:'Ej: Toyota Vitz gris'}),g('c','Chapa (opcional)',ST.c,{maxLength:16}),g('x','Detalle (opcional)',ST.x,{maxLength:80,placeholder:'Ej: con aire, 4 lugares'}),T('Todos ven tu nombre, el detalle y tu zona a 1 km. El vehiculo, la chapa y tu lugar exacto, solo el cliente que aceptes. Deja la pagina abierta'+(/Android/.test(navigator.userAgent)?'.':' y la pantalla prendida.'),'G'),R(BT('←',CE,'Atras','x'),BT('🟢 Publicar',PB,'','si gr')));
+    if(c)x.push(H('Estoy libre'),n,v,g('v','Vehiculo y color',ST.v,{id:'VE',maxLength:40,placeholder:'Ej: Toyota Vitz gris'}),g('c','Chapa (opcional)',ST.c,{maxLength:16}),g('x','Detalle (opcional)',ST.x,{maxLength:80,placeholder:'Ej: con aire, 4 lugares'}),T('Todos ven que hay una '+ST.s+' libre en tu zona, a 1 km. Tu nombre, el vehiculo, la chapa y tu lugar exacto, solo el cliente que aceptes. Deja la pagina abierta'+(/Android/.test(navigator.userAgent)?'.':' y la pantalla prendida.'),'G'),R(BT('←',CE,'Atras','x'),BT('🟢 Publicar',PB,'','si gr')));
     else{
       const o=g('x','Nota (opcional)',ST.x,{maxLength:120,placeholder:'Ej: porton verde, voy con valija'}),m=ST.n??M.nombre();
-      x.push(PD(3,3),H('Tu viaje'+(ST.pr?', primero a '+ST.pn:'')),CD(E('div',{className:'RT'},E('span',{id:'RA'}),E('span',{id:'RB'})),E('small',{id:'RK'})),v,m?E('details',{},E('summary',{textContent:'✏️ '+m+' · agregar nota'}),n,o):E('div',{},n,o),R(BT('←',CE,'Atras','x'),Object.assign(BT('',BU,'','si gr'),{id:'BU'})));
+      x.push(PD(3,3),H('Tu viaje'),CD(E('div',{className:'RT'},E('span',{id:'RA'}),E('span',{id:'RB'})),E('small',{id:'RK'})),v,m?E('details',{},E('summary',{textContent:'✏️ '+m+' · agregar nota'}),n,o):E('div',{},n,o),R(BT('←',CE,'Atras','x'),Object.assign(BT('',BU,'','si gr'),{id:'BU'})));
     }
   }
   else{
     if(s)x.push(TA(s));else x.push(H('Pedi moto o coche'));
     if(!M.red())x.push(T('Conectando...','G'));else if(!Q.length&&M.listo()&&Date.now()-T0>5000)x.push(T('Nadie libre ahora. Pedi igual: llamamos apenas aparezca uno','G'));
-    x.push(E('div',{className:'GT'},...['moto','coche'].map(k=>Object.assign(VH(k,()=>PE(k)),{ariaLabel:'Pedir '+k}))),R(BT('🟢 Tengo vehiculo: estoy libre',FO)));
+    x.push(E('p',{id:'MB',className:'G',hidden:true}),E('div',{className:'GT'},...['moto','coche'].map(k=>Object.assign(VH(k,()=>PE(k)),{ariaLabel:'Pedir '+k}))),R(BT('🟢 Tengo vehiculo: estoy libre',FO)));
   }
   e.replaceChildren(...x.filter(Boolean));e.scrollTop=0;
 }
@@ -174,8 +216,8 @@ function MP(Q=M.li()){
   MK('y',M.gp,c?IC(y.s):'',c?'IC yo':'YO');MK('a',c?null:A,'🙋',y&&!c&&!M.VJ?'PQ ra':'PQ');MK('b',B,'🏁','PQ fi');MK('s',u?.et===3&&c?null:S,S?c?'🙋':IC(w.s):'',c?'PQ':'IC on');
   const t=p===3&&!y?RG2(A,B):y&&!c?RG2(A,B):c&&u?RG2([u.a,u.o],[u.ta,u.to]):c&&S?[S,B]:null,v=S&&A&&(!u||u.et<3)?M.LL||u?[A,S]:null:null;
   LI(0,t,{color:'#0a1a2e',weight:9,opacity:.75});LI(1,t,{color:'#4aa3ff',weight:5});const q=u&&u.et<3;if(t)for(const i of[0,1])LN[i].setStyle({opacity:q?.3:i?1:.75});LI(2,v&&v.join()!==LN[2]?.g?.join()?v:v&&LN[2].g,{color:'#30d158',weight:4,dashArray:'2 9'});
-  const V=p?[]:y?w?[]:[...M.BS.values()]:Q.slice(0,60),K=V.map(n=>n.p+n.s+n.a+n.f+(n.p===SEL)).join();
-  if(K!==KM0){KM0=K;CG.clearLayers();V.forEach(n=>CG.addLayer(L.marker([n.a,n.o],{title:n.n,icon:L.divIcon({html:E('div',{className:'IC'+(n.p===SEL?' on':'')+(n.f?' f':'')},E('span',{textContent:IC(n.s)})),className:'',iconSize:[0,0]})}).on('click',()=>{SEL=n.p;D1();})));}
+  const V=p?[]:y?w?[]:[...M.BS.values()]:Q.slice(0,60),K=V.map(n=>n.p+n.s+n.a+n.bl+!!n.cu+(n.p===SEL)).join();
+  if(K!==KM0){KM0=K;CG.clearLayers();V.forEach(n=>CG.addLayer(L.marker([n.a,n.o],{title:SV[n.s][1],icon:L.divIcon({html:E('div',{className:'IC'+(n.p===SEL?' on':'')+(n.bl?' bl':n.cu?' ve':' sv')},E('span',{textContent:IC(n.s)})),className:'',iconSize:[0,0]})}).on('click',()=>{SEL=n.p;D1();})));}
   const k=[y?.m,w?.i,u?.et,p,!!M.gp].join()+(p?'':!!V.length);
   if(k!==KV){KV=k;if(w||p===3)MT=0;}
   const f=FR(),X=(y||p===3?[A,B&&(p===3||!c&&!u||u?.et===3||M.LL)?B:null,S,...p===3||u?.et===3?t||[]:[],...V.map(n=>[n.a,n.o])]:p?[]:[M.gp,...V.slice(0,M.gp?4:60).map(n=>[n.a,n.o])]).filter(Boolean),z=X.join()+k+(f.b/30|0);
@@ -187,6 +229,7 @@ function D1(){
   if(l&&$('TR'))$('TR').value=35-(Date.now()-l.t)/1e3;
   if(w&&$('KM')){const c=y.m==='l',s=w.lt?Math.round((Date.now()-w.lt)/1e3):0,d=w.et===3?c?KT(y.a,y.o,w.ta,w.to):KT(w.a,w.o,y.ta,y.to):w.d,m=d==null?'':MI(d,w.s);$('KM').textContent=(d==null||w.z?w.et===3?'':'Distancia sin confirmar':(w.et===3?'Faltan ':'A ')+KE(d)+(m?' · '+m:''))+(!c&&s>25?' · ubicacion de hace '+(s<90?s+' s':Math.round(s/60)+' min'):!c&&!w.lt?' · conectando':'');}
   for(const b of D.querySelectorAll('[data-c]')){const n=M.sin(b.dataset.c);if(n)b.dataset.n=n;else delete b.dataset.n;}
+  if($('MB')){const f=ME.t&&ME.b<ME.t&&!ME.e;$('MB').hidden=!f;if(f)$('MB').textContent='🗺️ Bajando el mapa de calles: '+Math.floor(ME.b/ME.t*100)+'% de '+Math.round(ME.t/1048576)+' MB. Ya podes pedir';}
   let n=0;for(const p of M.CH.keys())n+=M.sin(p);if(n)$('TC').dataset.n=n;else delete $('TC').dataset.n;
   D.title=(l?'🔔 '+l.n+' pide '+l.s+' - ':n?'💬 '+n+' - ':w?'✅ ':y?y.m==='l'?'🟢 ':'🔎 ':'')+TI0;
 }
@@ -199,23 +242,25 @@ function EF(){
 function UB(q){navigator.geolocation?.getCurrentPosition(p=>{M.ps(p.coords);if(ST.p===1&&!MT)VC(M.gp,16);},()=>{if(q===1)SY('Sin acceso a la ubicacion');},{enableHighAccuracy:true,maximumAge:10000,timeout:12000});}
 function GE(){
   const c=E('div',{className:'LS'}),F=()=>{
-    const Q=M.li(),l=Object.entries(M.CO).filter(([p,x])=>x.f||x.c||M.CH.has(p)).map(([p,x])=>({p,...x,q:Q.find(n=>n.p===p),k:M.sin(p)})).sort((a,b)=>!!b.k-!!a.k||!!b.q-!!a.q||(b.f||0)-(a.f||0)||b.t-a.t);
-    c.replaceChildren(...(l.length?l.map(x=>CD(E('div',{className:'DR'},E('span',{className:'AO'+(x.q?' li':''),textContent:x.r==='b'?'🙋':IC(x.s in SV?x.s:'moto')}),E('div',{},E('b',{textContent:x.n+' #'+x.p.slice(-4)}),E('small',{textContent:[x.q&&'libre '+DS(x.q),x.r==='b'?'cliente':x.v,x.c&&x.c+(x.c>1?' viajes':' viaje'),new Date(x.t*1e3).toLocaleDateString()].filter(Boolean).join(' · ')}))),AC(CB(x.p,x.n),x.f||x.c?LB(x.p,x.n):null,x.q&&!M.my?IB(IC(x.q.s),'Pedirle',()=>{CE();setTimeout(()=>{PE(x.q.s);ST.pr=x.p;ST.pn=x.n;},50);},'si'):null,IB('⭐',x.f?'Guardado':'Guardar',()=>{ES(x.p,x.n,x.s,x.r);F();},x.f?'on':''),IB('🚫','Ocultar',()=>{if(OC(x.p,x.n))F();})))):[T('Aca quedan tus viajes y los que guardes con ⭐. Si tu chofer guardado esta cerca y libre, lo llamamos primero.','G')]));D1();
+    const l=Object.entries(M.CO).map(([p,x])=>({p,...x,k:M.sin(p)})).sort((a,b)=>!!b.k-!!a.k||b.t-a.t),q=M.QB.filter(q=>!l.some(x=>x.p===q.p));
+    c.replaceChildren(...(l.length?l.map(x=>{const a=M.puede(x.p);return CD(E('div',{className:'DR'},E('span',{className:'AO',textContent:x.r==='b'?'🙋':IC(x.s in SV?x.s:'moto')}),E('div',{},E('b',{textContent:x.n+' #'+x.p.slice(-4)+(x.cu?' ✓':'')}),E('small',{textContent:[x.r==='b'?'cliente':x.v,x.h,x.c>1&&x.c+' viajes',new Date(x.t*1e3).toLocaleString([],{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})].filter(Boolean).join(' · ')}))),AC(a?CB(x.p,x.n):null,a&&x.c?LB(x.p,x.n):null,BQ(x,F),DN(x)));}):[T('Aca quedan tus viajes. Hasta 24 horas despues podes escribir o llamar, por si te olvidaste algo.','G')]),...q.length?[H('Bloqueados'),...q.map(x=>CD(E('div',{className:'DR'},E('span',{className:'AO',textContent:'🚫'}),E('div',{},E('b',{textContent:x.n}),E('small',{textContent:'desde el '+new Date(x.t*1e3).toLocaleDateString()})),BT('Desbloquear',()=>{M.libera(x);F();}))))]:[]);D1();
   };
-  const d=OV('Contactos y viajes',c),t=setInterval(F,5000);d.fin=()=>clearInterval(t);F();
+  const d=OV('Viajes',c),t=setInterval(F,5000);d.fin=()=>clearInterval(t);F();
 }
-const TT=s=>{const f=k=>PX1(TZ,s,k);return SV[s].join(' ')+': minimo '+PF1(TZ,f(0))+', 5 km '+PF1(TZ,f(5))+', 10 km '+PF1(TZ,f(10));};
-const AY=()=>OV('Como funciona',E('div',{className:'LS'},...[['🔎 Para pedir','Marca en el mapa donde te buscan y a donde vas. Llamamos a los tres mas cercanos a la vez; el primero que acepta viene. Lo ves acercarse en el mapa y hablas con el por chat, audio o llamada.'],['🟢 Para manejar','Toca "estoy libre" y deja la pagina abierta con la pantalla prendida; en Android hay un boton para que suene tambien con la pantalla apagada. Cuando te piden suena un gato: ves la distancia y lo que vas a cobrar, y decidis.'],['💵 El precio','Sale de la distancia por calle. '+TT('moto')+'. '+TT('coche')+'. Cada telefono mide y calcula por su cuenta: si no da lo mismo, el viaje se cancela solo. Se paga directo al chofer, nadie cobra comision.'],['🔢 El codigo','Al subir, el cliente muestra un QR o dice 4 numeros. Asi los dos saben que es la persona correcta.'],['🔒 Quien ve que','Del chofer, todos ven el nombre y la zona a 1 km. Los puntos exactos de salida y destino los ve solo quien acepta. Los mensajes van cifrados y pasan por servidores publicos de Nostr. El mapa, el buscador y la medicion del viaje son de OpenStreetMap: reciben los puntos que marcas, sin tu nombre.'],['⚠️ Cuidado','No verificamos a nadie. Mira que el vehiculo y la chapa coincidan y comparti el viaje con alguien.']].map(([a,b])=>CD(H(a),T(b))),R(E('a',{className:'B',href:'https://github.com/weskerty/EstoyLibre',target:'_blank',rel:'noopener',textContent:'Codigo libre'}),E('a',{className:'B',href:'https://cheagana.com/',textContent:'😻 Mas apps'}))));
+const TT=s=>{const f=k=>PT(PX1(GZ(),s,k,NW()));return SV[s].join(' ')+': minimo '+f(0)+', 5 km '+f(5)+', 10 km '+f(10);};
+const AY=()=>OV('Como funciona',E('div',{className:'LS'},...[['🔎 Para pedir','Marca en el mapa donde te buscan y a donde vas. Llamamos a los tres verificados mas cercanos a la vez; el primero que acepta viene. Si tardan o no hay, te preguntamos antes de llamar a alguien sin verificar o bloqueado. Lo ves acercarse en el mapa y hablas con el por chat, audio o llamada.'],['🟢 Para manejar','Toca "estoy libre" y deja la pagina abierta con la pantalla prendida; en Android hay un boton para que suene tambien con la pantalla apagada. Cuando te piden suena un gato: ves la distancia y lo que vas a cobrar, y decidis.'],['✓ Verificados','Son los que entraron con su cuenta y confirmaron su telefono. Nadie ve el numero. Los que usan otra web compatible aparecen "sin verificar".'],['💵 El precio','Sale de la distancia por calle y del pais donde empieza el viaje. Ahora: '+TT('moto')+'. '+TT('coche')+'. De 23 a 4 cuesta la mitad mas. Cada telefono mide y calcula por su cuenta: si no da lo mismo, el viaje se cancela solo. Se paga directo al chofer, nadie cobra comision.'],['🔢 El codigo','Al subir, el cliente muestra un QR o dice 4 numeros. Asi los dos saben que es la persona correcta.'],['🚫 Bloquear y denunciar','Estan al terminar el viaje y en la lista de viajes. Al bloqueado no lo llamamos sin preguntarte. La denuncia nos llega por WhatsApp; a quien expulsamos no aparece mas para nadie.'],['🗺️ El mapa','Las calles de toda Latinoamerica se guardan en tu telefono (una vez por mes se actualizan) y el viaje se mide ahi mismo, sin mandarlo a nadie.'],['🔒 Quien ve que','Todos ven que hay un vehiculo libre en una zona de 1 km, sin nombre. Los puntos exactos, el nombre y la chapa los ven solo los dos del viaje. Los mensajes van cifrados y pasan por servidores publicos de Nostr. El dibujo del mapa y el buscador son de OpenStreetMap: reciben la zona que miras y lo que buscas.'],['⚠️ Cuidado','Mira que el vehiculo y la chapa coincidan y comparti el viaje con alguien.']].map(([a,b])=>CD(H(a),T(b))),AJ.hosts.includes(location.hostname)?CD(H('👤 Tu cuenta'),T(M.sello()?'✓ Verificada en este telefono':'Todavia no entraste'),R(BT(M.sello()?'Cambiar de cuenta':'Entrar',()=>IR1(M.nombre())))):null,R(E('a',{className:'B',href:'https://www.openstreetmap.org/fixthemap',target:'_blank',rel:'noopener',textContent:'✏️ Falta una calle?'}),E('a',{className:'B',href:'https://github.com/weskerty/EstoyLibre',target:'_blank',rel:'noopener',textContent:'Codigo libre'}),E('a',{className:'B',href:'https://cheagana.com/',textContent:'😻 Mas apps'}))));
 
 const INI=()=>{
   navigator.locks?.request('estoylibre',{steal:true},()=>new Promise(()=>{})).catch(()=>{
-    CX=1;CT();SU(0);BO(0);C.corta();M.fin();if(wi!==null)navigator.geolocation.clearWatch(wi);WL?.release();D.title=TI0;
+    CX=1;CT();SU(0);BO(0);C.corta();M.fin();MP3();if(wi!==null)navigator.geolocation.clearWatch(wi);WL?.release();D.title=TI0;
     $('P').className='';$('P').replaceChildren(H('Seguis en otra pestana'),T('Lo abriste de nuevo y todo paso para alla'),R(BT('🔄 Usar esta',()=>location.reload(),'','si')));
   });
-  return M.ini().then(()=>{QC();D1();});
+  TR1(CJ).then(()=>{D1();TR2(CJ).then(D1);}).catch(()=>SY('Error Precios'));
+  const g=CJ.get('el_g');MP1(Array.isArray(g)?g:null,()=>{if(ST.p===0&&!M.my)D1();});
+  return M.ini().then(()=>{QC();D1();return VU();});
 };
 map=L.map('M',{minZoom:3,worldCopyJump:true,zoomControl:false});
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',maxZoom:19}).addTo(map);map.attributionControl.setPosition('topright').addAttribution('ruta: <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">FOSSGIS</a>, <a href="https://project-osrm.org/" target="_blank" rel="noopener">OSRM</a>');
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',maxZoom:19}).addTo(map);map.attributionControl.setPosition('topright').addAttribution('<a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">corregir</a>');
 CG=L.layerGroup().addTo(map);{const g=CJ.get('el_g');map.setView(Array.isArray(g)&&g.every(Number.isFinite)?g:[-25.3,-57.5],g?14:9);}
 map.on('click',e=>{if(ST.p===1||ST.p===2){MT=1;VC(e.latlng,map.getZoom(),1);}else if(M.my?.m==='l'&&!M.VJ&&!M.gx){const c=e.latlng.wrap();M.toca(c.lat,c.lng);}else if(SEL){SEL='';D1();}});
 map.on('zoomend',()=>MP());for(const k of['pointerdown','wheel'])$('M').addEventListener(k,()=>{MT=Date.now();},{passive:true});
@@ -225,4 +270,4 @@ D.addEventListener('visibilitychange',()=>{if(D.hidden||CX)return;M.vuelve();D1(
 addEventListener('pagehide',()=>M.sale());addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
 navigator.permissions?.query({name:'geolocation'}).then(p=>{if(p.state==='granted')UB();}).catch(()=>{});
 if(navigator.serviceWorker&&!/^(localhost|127\.)/.test(location.hostname))navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>{RG=r;}).catch(()=>{});
-setInterval(()=>{if(!D.hidden||M.my)D1();},1000);D1();INI().catch(()=>SY('Error de conexion'));
+setInterval(()=>{if(!D.hidden||M.my)D1();},1000);setInterval(()=>{if(!CX&&(!D.hidden||M.my))TR2(CJ).then(D1);},18e5);D1();INI().catch(()=>SY('Error de conexion'));

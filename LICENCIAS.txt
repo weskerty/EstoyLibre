@@ -53,7 +53,8 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-== Rutas: OSRM (BSD-2-Clause) en servidores de FOSSGIS e.V., datos de OpenStreetMap
-== Mapa y buscador: (c) colaboradores de OpenStreetMap, ODbL, https://www.openstreetmap.org/copyright
+== Rutas de respaldo: OSRM (BSD-2-Clause) en servidores de FOSSGIS e.V., datos de OpenStreetMap
+== Mapa, buscador, calles (mapas/) y fronteras (paises.json): (c) colaboradores de OpenStreetMap, ODbL 1.0, https://www.openstreetmap.org/copyright
+   Los paquetes de mapas/ son una base derivada y se publican con la misma licencia ODbL; el programa que los arma esta en el repo
 == P2P: MIT, https://github.com/weskerty/P2P (incluye noble y nostr-tools, MIT)
 == cat.mp3 e icono: cheagana.com, MIT
