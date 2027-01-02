@@ -8,11 +8,11 @@ Usar: https://git.cheagana.com/EstoyLibre/
 
 ## Que hace
 
-- El cliente marca en el mapa donde lo buscan y a donde va. La app llama a los 3 choferes verificados mas cercanos a la vez; el primero que acepta viene. A los 15 segundos sin respuesta suma mas.
+- El cliente marca en el mapa donde lo buscan y a donde va. La app llama a los 3 choferes verificados mas cercanos a la vez; el primero que acepta viene. A los 15 segundos sin respuesta suma mas. Si el siguiente queda mas lejos y el viaje sale mas, pregunta antes; a mas de 100 km no llama a nadie.
 - Si no hay verificados cerca, o nadie acepta en 45 segundos, pregunta antes de llamar a los que no estan verificados, y despues antes de llamar a los que el cliente bloqueo.
 - El chofer toca "estoy libre", y cuando lo piden suena un gato: ve la distancia, el largo del viaje y lo que va a cobrar, y decide.
 - El precio sale de la distancia por calle y del pais. Cada telefono mide y calcula por su cuenta; si no coinciden, el viaje se cancela solo. Se paga directo al chofer.
-- Las calles de toda Latinoamerica se guardan en el telefono: medir un viaje no usa ningun servidor.
+- Las calles de la zona se guardan en el telefono: medir un viaje no usa ningun servidor.
 - Viaje en vivo en el mapa, aviso de llegada, codigo de 4 numeros o QR al subir.
 - Chat con audios, fotos y llamada, hasta 24 horas despues del viaje.
 - Bloquear y denunciar.
@@ -73,7 +73,7 @@ Ningun lado confia en el otro:
 
 `.github/workflows/mapas.yml` corre el 3 de cada mes: baja de [Geofabrik](https://download.geofabrik.de) las regiones de `PAISES`, deja solo las calles para autos, las corta en cuadros de medio grado agrupados en paquetes y los publica en la rama `mapas`, con el SHA-256 de cada uno en `lista.json`. Otra region = cambiar `PAISES` y correrlo a mano desde Actions.
 
-El telefono guarda los paquetes en su disco (OPFS, 222 MB toda Latinoamerica; con el ahorro de datos prendido, solo su zona), primero los de su zona, comprueba cada uno y el mes siguiente baja los que cambiaron. Para medir abre solo los cuadros del viaje. Comparado con OSRM en 60 viajes por Asuncion: diferencia tipica 0,7 %, 9 de cada 10 menos de 9 %; entre ciudades, menos de 0,3 %.
+El telefono guarda los paquetes en su disco (OPFS): los que quedan a menos de 200 km de donde esta (50 km con el ahorro de datos prendido), de 2 a 20 MB segun el lugar; un viaje mas lejos baja los que le faltan. Toda Latinoamerica son 222 MB. Comprueba cada uno y el mes siguiente baja los que cambiaron. Para medir abre solo los cuadros del viaje. Comparado con OSRM en 60 viajes por Asuncion: diferencia tipica 0,7 %, 9 de cada 10 menos de 9 %; entre ciudades, menos de 0,3 %.
 
 Sin OPFS, fuera del mapa o a mas de 400 km se usan los servidores libres de rutas de OpenStreetMap; si tampoco responden, la linea recta por 1,35, y se avisa.
 
@@ -92,7 +92,7 @@ Pedido: nunca es publico. Mensajes cifrados de uno a uno (sobre `21059`, no se g
 
 | `k` | De | Datos |
 |---|---|---|
-| `q` | cliente | pide: `s`, `x` nota, `km` del viaje, `l` 1 = en linea recta, `hr` hora, `tv` version de los precios, `g` zona de salida, `h` zona de destino, `n` nombre, `v` sello |
+| `q` | cliente | pide: `s`, `x` nota, `km` del viaje, `l` 1 = en linea recta, `d` km que hace el chofer para buscarlo (3 si falta), `hr` hora, `tv` version de los precios, `g` zona de salida, `h` zona de destino, `n` nombre, `v` sello |
 | `t` / `T` | los dos | pide / manda la tabla de precios firmada |
 | `k` `n` `o` | chofer | le esta sonando / no quiere / ocupado |
 | `y` | chofer | acepta: `v` vehiculo, `c` chapa, `x` detalle, `n` nombre, `pr` precio que calculo |

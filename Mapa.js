@@ -1,6 +1,6 @@
 /*! Estoy Libre - Copyright (c) 2027 Weskerty - LaWiskaPY - MIT */
 import{AJ}from'./Ajustes.js';
-let W=null,n=0;const Q=new Map();
+let W=null,n=0,Z0=null;const Q=new Map();
 export const ME={b:0,t:0,f:'',e:''};
 const ZA=()=>{W?.terminate();W=null;for(const f of Q.values())f(null);Q.clear();};
 export function MP1(z,on){
@@ -9,7 +9,7 @@ export function MP1(z,on){
   W.onerror=()=>{ME.e='x';ZA();on();};
   W.onmessage=({data:d})=>{if(d.i){Q.get(d.i)?.(d.r);Q.delete(d.i);}else{Object.assign(ME,d);on();}};
   navigator.storage.persist?.().catch(()=>{});
-  W.postMessage({u:AJ.mapas.map(u=>new URL(u,location.href.split(/[?#]/)[0]).href),z,poco:navigator.connection?.saveData?1:0});
+  W.postMessage({u:AJ.mapas.map(u=>new URL(u,location.href.split(/[?#]/)[0]).href),z:Z0||z,poco:navigator.connection?.saveData?1:0});
 }
-export const MP2=z=>W?.postMessage({z}),MP3=ZA;
+export const MP2=z=>{Z0=z;W?.postMessage({z});},MP3=ZA;
 export const RL1=(a,b)=>W?new Promise(ok=>{const i=++n,t=setTimeout(()=>{Q.delete(i);ok(null);},25000);Q.set(i,r=>{clearTimeout(t);ok(r);});W.postMessage({i,a,b});}):Promise.resolve(null);

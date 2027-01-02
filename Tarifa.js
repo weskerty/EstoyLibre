@@ -4,7 +4,7 @@ import{AJ}from'./Ajustes.js';
 import{KT,GD1}from'./Geo.js';
 import{RL1}from'./Mapa.js';
 import{BN1}from'./Sello.js';
-const NC=[23,4,1.5],HZ={
+const NC=[23,4,1.5],IK=[3,.5],HZ={
   PY:-3,AR:-3,BO:-4,CO:-5,CR:-6,CU:'America/Havana',DO:-4,SV:-6,GT:-6,HN:-6,NI:-6,PA:-5,PE:-5,UY:-3,VE:-4,
   CL:a=>a<-49?-3:'America/Santiago',
   EC:(a,o)=>o<-85?-6:-5,
@@ -38,7 +38,8 @@ export const NH1=(g,h)=>{
   const[a,o]=GD1(g),f=HZ[PG1(g)]??Math.round(o/15),z=typeof f==='function'?f(a,o):f,H=typeof z==='string'?+new Intl.DateTimeFormat('en',{timeZone:z,hour:'numeric',hourCycle:'h23'}).format(h*1e3):((Math.floor(h/3600+z)%24)+24)%24;
   return H>=NC[0]||H<NC[1]?1:0;
 };
-export const PX1=(g,s,k,h)=>{const f=TB?.t[PG1(g)];if(!f)return 0;const[b,x,n]=f[s];return Math.ceil(Math.max(n,b+Math.round(x*k))*(NH1(g,h)?NC[2]:1)/f.r)*f.r;};
+export const VN1=(n,g)=>n.z?IK[0]:Math.max(IK[0],Math.round(KT(...GD1(n.g),...GD1(g))*1.35));
+export const PX1=(g,s,k,h,v=IK[0])=>{const f=TB?.t[PG1(g)];if(!f)return 0;const[b,x,n]=f[s];return Math.ceil((Math.max(n,b+Math.round(x*k))+Math.round(x*(v-IK[0])*IK[1]))*(NH1(g,h)?NC[2]:1)/f.r)*f.r;};
 export const PF1=(p,v)=>{const f=TB?.t[p];return f?f.m+' '+(v/10**f.d).toFixed(f.d).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.'):'...';};
 export async function TR1(C){
   const J=async(u,o)=>(await fetch(u,o)).json(),s=C.get('el_t');
@@ -68,8 +69,7 @@ export async function RU1(a,b){
   return{k:KL(L),l:1,m:Math.max(1,Math.round(L*3)),g:[a,b]};
 }
 export async function CK1(a,b,k,l,R=[ML,MS]){
-  const L=KT(...a,...b);let n=2;
-  if(l)return Math.abs(k-KL(L))<.15?1:0;
+  const L=KT(...a,...b);let n=!l||k>=KL(L)-.15?2:0;
   if(k<L*.95-.1)return 0;
   for(const f of R){const r=await f(a,b);if(r){if(k>=r.k*.9-.3)return 1;n=0;}}
   return n;
