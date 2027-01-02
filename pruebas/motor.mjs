@@ -115,8 +115,16 @@ SI('tarifas',PC('moto',1)===6000*DIA&&PC('coche',10)===30000*DIA&&PF1('XX',300)=
     const a=await CH(r,'Zoe',1),b=await CH(r,'Yan',2,'moto',{},1);SI('lista llena: entran nuevos',await HASTA(()=>x.M.AV.has(a.M.me)&&x.M.AV.has(b.M.me)));SI('los vencidos se borran',!x.M.AV.has('f3')&&x.M.AV.has('f500')&&x.M.AV.size<3000);SI('y salen los mas lejanos',!x.M.AV.has('f2999')||x.M.AV.size===2992);
   },
   async llegada(){
-    const r='ll',a=await CH(r,'K1',5),x=await CL(r,'Nora');await HASTA(()=>a.M.LL);a.M.si();await HASTA(()=>a.M.VJ?.et===1);a.M.gu(LA+.03,LO,1,0,10);SI('lejos no hay boton de llegue',!a.M.cerca());
-    a.M.gu(LA+.002,LO,1,0,10);SI('a 200 m aparece',a.M.cerca());await ES(1300);SI('y no avisa solo',a.M.VJ.et===1);a.M.gu(LA+.0002,LO,1,0,500);await ES(1300);SI('con mala senal tampoco',a.M.VJ.et===1&&a.M.cerca());a.M.gu(LA+.0002,LO,1,0,10);SI('a 30 m avisa solo',await HASTA(()=>a.M.VJ.et===2&&x.M.VJ.et===2)&&x.a.some(t=>/llego/.test(t)));
+    const r='ll',a=await CH(r,'K1',5),x=await CL(r,'Nora');await HASTA(()=>a.M.LL);a.M.si();await HASTA(()=>a.M.VJ?.et===1);a.M.gu(LA+.03,LO,1,0,10);SI('lejos pide confirmar',!a.M.cerca());
+    a.M.gu(LA+.002,LO,1,0,10);SI('a 200 m no pide',a.M.cerca());await ES(1300);SI('y no avisa solo',a.M.VJ.et===1);a.M.gu(LA+.0002,LO,1,0,500);await ES(1300);SI('con mala senal tampoco',a.M.VJ.et===1&&a.M.cerca());a.M.gu(LA+.0002,LO,1,0,10);SI('a 30 m avisa solo',await HASTA(()=>a.M.VJ.et===2&&x.M.VJ.et===2)&&x.a.some(t=>/llego/.test(t)));
+  },
+  async idafalsa(){
+    const N=async(r,km=18)=>{const a=await CH(r,'F'+r,km,'coche'),x=await CL(r,'C'+r,{s:'coche'});await HASTA(()=>a.M.LL,9000);return[a,x];},VA=(a,km,g=1)=>a.M.gu(LA+km/111,LO,g,0,10),PM=PC('coche',7.8);
+    const S=async()=>{const[a,x]=await N('f1'),l=a.M.LL.pr;a.M.si();await HASTA(()=>x.M.VJ?.lt&&a.M.VJ?.et===1);SI('lejos de verdad: viaja con la ida',x.M.VJ.pr===l&&l>PM);VA(a,.44);SI('salta de 18 km a 440 m: se cancela y avisa',await HASTA(()=>!x.M.VJ&&/no estaba donde dijo/.test(x.M.ms))&&x.M.my?.m==='b'&&!!await HASTA(()=>!a.M.VJ));await ES(7000);SI('no lo vuelve a llamar',!a.M.LL);};
+    const H=async()=>{const[a,x]=await N('f2');a.M.si();await HASTA(()=>x.M.VJ?.lt&&a.M.VJ?.et===1);x.M.VJ.t-=12e5;VA(a,.44);await HASTA(()=>x.M.VJ?.d<.5);SI('si tardo lo normal no se cancela',x.M.VJ?.et===1);a.M.llegue();SI('llegue a 440 m del punto',await HASTA(()=>x.M.VJ?.et===2&&!a.M.VJ.q)&&!a.M.cerca());a.M.pin(x.M.my.pin);SI('y el codigo entra',await HASTA(()=>a.M.VJ?.et===3&&x.M.VJ?.et===3));};
+    const Z=async()=>{const[a,x]=await N('f3');a.M.si();await HASTA(()=>x.M.VJ?.lt&&a.M.VJ?.et===1);x.M.VJ.z=1;a.M.gx=0;a.M.llegue();SI('llego sin mostrar donde esta: se cancela',await HASTA(()=>!x.M.VJ&&/no estaba donde dijo/.test(x.M.ms)));};
+    const M1=async()=>{const[a,x]=await N('f4');VA(a,.44);a.M.si();SI('se movio antes de aceptar: no acepta con el precio viejo',!a.M.VJ&&/precio corregido/.test(a.M.ms));SI('le vuelve a sonar con el precio de cerca',await HASTA(()=>a.M.LL?.pr===PM,40000));a.M.si();await HASTA(()=>x.M.VJ?.lt);await ES(500);SI('y viaja',x.M.VJ?.et===1&&x.M.VJ.pr===PM);};
+    await Promise.all([S(),H(),Z(),M1()]);
   },
   async buscar(){
     const{IX1,CI1,BU2,RV2}=await import('../Buscar.js'),a=(LA+.3)*1e4|0,B=IX1([[-11,-24,{s:'Avenida Mariscal López\nPalma\nCoronel Oviedo',x:[[0,0,1],[1,2,1],[a+275000-3000,10,20],[24000,0,30]],p:'Mercado 4\n<b>Kiosco</b>',q:[[a+275000-3000,5],[24000,5]]}]]),C=CI1({p:'Encarnación',q:[[-273300],[-558700]]}),Q=(q)=>BU2(B,C,q,[LA,LO]);
@@ -130,5 +138,5 @@ SI('tarifas',PC('moto',1)===6000*DIA&&PC('coche',10)===30000*DIA&&PF1('XX',300)=
     const z=await CL(r,'Fede');await HASTA(()=>a.M.LL);a.M.si();await HASTA(()=>z.M.VJ);await K.senal(z.M.me,{k:'c',i:z.M.my.i});await K.senal(z.M.me,{k:'g',i:z.M.my.i,a:1,o:1});await ES(300);SI('un tercero no puede cancelar ni mover el viaje',z.M.VJ?.n==='X1'&&z.M.VJ.a!==1);
   }
 };
-await Promise.all(Object.entries(E).filter(([k])=>RJ.size?RJ.has(k):k!=='servidores').map(([k,f])=>f().catch(e=>SI(k+' '+(e.stack||e).slice(0,300),0))));
+await Promise.all(Object.entries(E).filter(([k])=>RJ.size?RJ.has(k):!/^(servidores|idafalsa)$/.test(k)).map(([k,f])=>f().catch(e=>SI(k+' '+(e.stack||e).slice(0,300),0))));
 console.log((Date.now()-T0)/1e3|0,'s');FIN();

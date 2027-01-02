@@ -91,6 +91,8 @@ export function MT1(o){
   };
   const MA=w=>{GS(w.p,'c',w.i,{d:1});RJ.add(w.i);M.VJ=null;M.ms='⚠️ La distancia que mando '+w.n+' no coincide: cancelado';AV1(1,M.ms);PU();GU();UP();};
   const VE=async w=>{const r=await CK1([w.a,w.o],[w.ta,w.to],w.k,w.l,o.ruta&&[o.ruta]).catch(()=>2);if(M.VJ!==w)return;if(!r)return MA(w);w.ok=r;GU();UP();};
+  const LF=(v,g)=>M.gx&&v-VN1({g:GE1(M.my.a,M.my.o,6)},g)>VT,FA=(w,c)=>w.va-(c?VN1({g:GE1(w.a,w.o,6)},M.my.g):3)>VT+(Date.now()-w.t)/3.6e6*150;
+  const IF=w=>{GS(w.p,'c',w.i,{d:1});NO.set(w.p,1/0);M.VJ=null;M.ms='⚠️ '+w.n+' no estaba donde dijo, seguimos buscando';AV1(1,M.ms);BR();GU();UP();};
   const BR=()=>{const y=M.my,t=Date.now();y.w=t+6e3;y.f=Math.max(y.f,t+36e5);y.t0=0;M.BS.clear();LI();TI();};
   const OR=n=>n.cu&&!n.bl&&n.d<10?0:1,QB=w=>{for(const p of M.BS.keys())if(p!==w)SE(p,'c',M.my.i,w?{w:1}:{});M.BS.clear();};
   const BU=t=>{
@@ -146,11 +148,12 @@ export function MT1(o){
         if(l&&(l.p===p||l.cu||!cu))return SE(p,l.p===p&&l.i===i?'k':'o',i);
         if(!cu&&M.nv||!Number.isInteger(va)||va<3||va>DM*1.4||RJ.has(i)||BN2(p,cu)||d.s!==y.s||!GH.test(d.g)||!GH.test(d.h)||!(Math.abs(NW()-d.hr)<900)||!Number.isSafeInteger(d.tv)||!(u>0&&u<2e3)||u<KT(...GD1(d.g),...GD1(d.h))-1.5)return SE(p,'n',i);
         if(VN1(y,d.g)-va>VT+3)return SE(p,'o',i);
+        if(LF(va,d.g)){PU();return SE(p,'o',i);}
         const t=Date.now(),r=(RC.get(cu)||[]).filter(x=>t-x<6e5);if(r.length>4)return SE(p,'n',i);
         if(d.tv!==TV()){const x=(TX.get(p)||0)+1;if(x>6)return SE(p,'n',i);if(TX.size>500)TX.clear();TX.set(p,x);return d.tv>TV()?SE(p,'t',i):SE(p,'T',i,{e:TE()});}
         const pr=PX1(d.g,y.s,u,d.hr,va);if(!pr)return SE(p,'n',i);if(l)SE(l.p,'o',l.i);r.push(t);RC.set(cu,r);if(RC.size>500)RC.clear();
         const[a,b]=GD1(d.g),h=GD1(d.h);
-        M.LL={p,i,n:AM_T(d.n,24)||'anon',x:AM_T(d.x,120),s:y.s,a,o:b,t,d:KT(y.a,y.o,a,b),ta:h[0],to:h[1],g:d.g,h:d.h,k:u,l:d.l?1:0,tf:PG1(d.g),pr,nc:NH1(d.g,d.hr),cu,bl:QF(p,cu)?1:0};
+        M.LL={p,i,n:AM_T(d.n,24)||'anon',x:AM_T(d.x,120),s:y.s,a,o:b,t,d:KT(y.a,y.o,a,b),ta:h[0],to:h[1],g:d.g,h:d.h,k:u,l:d.l?1:0,va,tf:PG1(d.g),pr,nc:NH1(d.g,d.hr),cu,bl:QF(p,cu)?1:0};
         M.ms='';SE(p,'k',i);AV1(M.LL.bl?0:50,(M.LL.bl?'🚫 ':'🔔 ')+M.LL.n+' pide '+y.s+(M.LL.bl?' (lo bloqueaste)':''));
       }
       else if(k==='c'&&l&&l.p===p&&l.i===i){M.LL=null;SU(0);M.ms=d.w?'A '+l.n+' ya lo lleva otro':l.n+' cancelo';}
@@ -187,9 +190,10 @@ export function MT1(o){
       else if(v&&k==='g'&&OC(d)&&w.et<4){
         if(w.q?.k==='v')w.q=null;
         Object.assign(w,{a:d.a,o:d.o,z:d.z?1:0,lt:Date.now(),d:KT(y.a,y.o,d.a,d.o)});
+        if(w.et===1&&!w.z&&FA(w,1))return IF(w);
         if(w.et===1&&!w.z&&w.d<.2&&!w.ll){w.ll=1;AV1(4,'📍 '+w.n+' esta llegando');}
       }
-      else if(v&&k==='l'){SE(p,'r',i);if(w.et!==1)return;w.et=2;AV1(4,'📍 '+w.n+' llego');}
+      else if(v&&k==='l'){SE(p,'r',i);if(w.et!==1)return;if((!w.lt||w.z)&&FA(w,0))return IF(w);w.et=2;AV1(4,'📍 '+w.n+' llego');}
       else if(v&&k==='p'){
         if(d.n===y.pin||w.et===3){if(w.et<3){w.et=3;AV1(1,'▶️ Viaje en curso');}SE(p,'p',i,{ok:1});}
         else{w.px=w.px||[];if(!w.px.includes(d.n))w.px.push(String(d.n).slice(0,8));if(w.px.length>5)return;SE(p,'p',i,{ok:0});}
@@ -235,8 +239,8 @@ export function MT1(o){
     if(M.LL)SE(M.LL.p,'n',M.LL.i);QB();
     if(!M.VJ)PU('x');PU_FIN(ti);SU(0);M.my=M.LL=M.VJ=null;M.pg=M.ms='';GU();LI();UP();
   };
-  M.si=()=>{const l=M.LL,y=M.my;if(!l)return;M.VJ={...l,et:0};M.LL=null;M.ms='';SU(0);PD('y',{n:Y.n,v:y.v,c:y.c,x:y.x,pr:l.pr},5);GU();UP();};
-  M.no=()=>{const l=M.LL;if(!l)return;RJ.add(l.i);SE(l.p,'n',l.i);M.LL=null;SU(0);UP();};
+  M.si=()=>{const l=M.LL,y=M.my;if(!l)return;if(LF(l.va,l.g)){M.no(1);PU();M.ms='Te moviste desde que te pidieron. Si sigue buscando te vuelve a sonar con el precio corregido';return UP();}M.VJ={...l,et:0};M.LL=null;M.ms='';SU(0);PD('y',{n:Y.n,v:y.v,c:y.c,x:y.x,pr:l.pr},5);GU();UP();};
+  M.no=o=>{const l=M.LL;if(!l)return;if(o!==1)RJ.add(l.i);SE(l.p,o===1?'o':'n',l.i);M.LL=null;SU(0);UP();};
   M.cerca=()=>!M.gx||ga>200||Date.now()-gt>6e4||M.VJ.d<.3;
   M.recibe=v=>{M.nv=v?0:1;C.set('el_nv',M.nv||null);if(!v&&M.LL&&!M.LL.cu)M.no();UP();};
   M.llegue=()=>{const w=M.VJ;if(w?.et!==1)return;w.et=2;LV();PD('l',0,20);GU();UP();};

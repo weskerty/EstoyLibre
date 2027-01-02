@@ -145,7 +145,7 @@ function VJ(y,w){
   const c=y.m==='l',x=[PD(w.et===4?4:w.et+1,4)],lu=(a,o)=>{const t=NA(a,o);return t?T('📍 '+t):null;};
   if(c){
     if(!w.et)return[...x,H('Esperando a '+NM(w)),T('Le avisamos que aceptaste'),PZ(w,'Vas a cobrar')];
-    if(w.et===1)x.push(H('Anda a buscar a '+NM(w)),VR(w),KI(),lu(w.a,w.o),w.x?T('📝 '+w.x):null,IR(w.a,w.o),M.cerca()?R(BT('📍 Ya llegue',M.llegue,'','si gr')):T('Al llegar le avisamos solo','G'));
+    if(w.et===1)x.push(H('Anda a buscar a '+NM(w)),VR(w),KI(),lu(w.a,w.o),w.x?T('📝 '+w.x):null,IR(w.a,w.o),R(BT('📍 Ya llegue',()=>{if(M.cerca()||confirm('Estas a '+KE(w.d)+' del punto. Avisar igual?'))M.llegue();},'',M.cerca()?'si gr':'gr')),M.cerca()?null:T('Al llegar le avisamos solo','G'));
     else if(w.et===2){
       const i=E('input',{id:'PN',inputMode:'numeric',maxLength:4,placeholder:'Codigo',autocomplete:'off'}),f=()=>{if(i.value.length===4)M.pin(i.value);else i.focus();};i.setAttribute('aria-label','Codigo del cliente');
       x.push(H('Llegaste. Le avisamos a '+w.n),T('Cuando suba, escanea su QR o escribi su codigo'),w.x?T('📝 '+w.x):null,navigator.mediaDevices?R(BT('📷 Escanear QR',()=>QL1(t=>{const m=RQ.exec(t);if(m)M.pin(m[1]);return m;}),'','gr')):null,E('form',{className:'R',onsubmit:e=>{e.preventDefault();f();}},i,E('button',{textContent:'▶️ Ya subio',className:'si'})));

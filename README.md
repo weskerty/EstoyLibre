@@ -104,7 +104,7 @@ Pedido: nunca es publico. Mensajes cifrados de uno a uno (sobre `21059`, no se g
 | `k` `n` `o` | chofer | le esta sonando / no quiere / ocupado |
 | `y` | chofer | acepta: `v` vehiculo, `c` chapa, `x` detalle, `n` nombre, `pr` precio que calculo |
 | `v` | cliente | confirma con los puntos exactos de salida `a`,`o` y destino `ta`,`to` |
-| `g` | chofer | posicion en vivo `a`,`o`, cada `segundos.marcha` o `segundos.parado` |
+| `g` | chofer | posicion en vivo `a`,`o`, cada `segundos.marcha` o `segundos.parado`; si avanza mas rapido que 4 km + 150 km/h contra la `d` del pedido, el cliente cancela con `d` 1 y sigue buscando |
 | `l` / `r` | chofer / cliente | llegue / recibido |
 | `p` | chofer, cliente | codigo `n` / `ok` 1 o 0 |
 | `f` `c` | los dos | termino / cancelo (se guardan 6 horas). `w` 1 = lo lleva otro, `d` 1 = no coincide el precio o la distancia |
