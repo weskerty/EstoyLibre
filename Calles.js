@@ -9,6 +9,20 @@ export function CU1(a,b,m){
 }
 export const IN1=b=>{const h=new DataView(b),n=h.getInt32(0,true),L=[];for(let i=0;i<n;i++)L.push([0,4,8,12].map(k=>h.getInt32(4+i*16+k,true)));return L;};
 const MO=(x,y)=>{let r=0;for(let i=15;i>=0;i--)r=r*4+((x>>i&1)<<1|y>>i&1);return r;};
+const CF=(n,d,L,A,B)=>{
+  const U=new Int32Array(n).fill(-1),I=new Uint32Array(n),W=new Uint32Array(n),P=d.slice(0,n),S=[],C=[];let t=0;
+  const en=v=>{I[v]=W[v]=++t;S.push(v);C.push(v);};
+  for(let r=0;r<n;r++){
+    if(I[r])continue;en(r);
+    while(C.length){
+      const i=C[C.length-1];
+      if(P[i]<d[i+1]){const e=L[P[i]++],v=e&1?A[e>>1]:B[e>>1];if(!I[v])en(v);else if(U[v]<0)W[i]=Math.min(W[i],I[v]);continue;}
+      C.pop();if(C.length){const p=C[C.length-1];W[p]=Math.min(W[p],W[i]);}
+      if(W[i]===I[i]){let v;do{v=S.pop();U[v]=i;}while(v!==i);}
+    }
+  }
+  return U;
+};
 export function GR1(C){
   const la=[],lo=[],A=[],B=[],V=[],M=[],G=[],T=new Map(),P=[];
   for(const[ca,co,b]of C){
@@ -33,18 +47,18 @@ export function GR1(C){
     if(r<0){const k=x+'_'+y;r=E.get(k);if(r==null){E.set(k,r=la.length);la.push(x);lo.push(y);}}
     B[i]=r;
   }
-  const n=la.length,e=A.length,d=new Uint32Array(n+1),U=Int32Array.from({length:n},(_,i)=>i),fi=i=>{while(U[i]!==i)i=U[i]=U[U[i]];return i;};
-  for(let i=0;i<e;i++){d[A[i]+1]++;if(!(V[i]&32))d[B[i]+1]++;U[fi(A[i])]=fi(B[i]);}
-  for(let i=0;i<n;i++){d[i+1]+=d[i];U[i]=fi(i);}
+  const n=la.length,e=A.length,d=new Uint32Array(n+1);
+  for(let i=0;i<e;i++){d[A[i]+1]++;if(!(V[i]&32))d[B[i]+1]++;}
+  for(let i=0;i<n;i++)d[i+1]+=d[i];
   const w=d.slice(),L=new Uint32Array(d[n]);for(let i=0;i<e;i++){L[w[A[i]]++]=i*2;if(!(V[i]&32))L[w[B[i]]++]=i*2+1;}
-  return{n,e,U,G,d,L,la:Float64Array.from(la,x=>x/1e5),lo:Float64Array.from(lo,x=>x/1e5),A:Uint32Array.from(A),B:Uint32Array.from(B),V:Uint8Array.from(V),M:Float64Array.from(M)};
+  return{n,e,U:CF(n,d,L,A,B),G,d,L,la:Float64Array.from(la,x=>x/1e5),lo:Float64Array.from(lo,x=>x/1e5),A:Uint32Array.from(A),B:Uint32Array.from(B),V:Uint8Array.from(V),M:Float64Array.from(M)};
 }
 const AL=.02;
 const PU=(g,i)=>{const p=[[g.la[g.A[i]],g.lo[g.A[i]]]],l=g.G[i];if(l)for(let k=0;k<l.length;k+=2)p.push([l[k]/1e5,l[k+1]/1e5]);p.push([g.la[g.B[i]],g.lo[g.B[i]]]);return p;};
 function CE1(g,[a,o],r){
   const c=Math.cos(a*R),K=new Map(),x=r/LE;
   for(let i=0;i<g.e;i++){
-    const f=g.A[i],t=g.B[i],m=g.M[i]/LE,u=g.U[f],b=K.get(u),l=b?b.d:x;
+    const f=g.A[i],t=g.B[i],m=g.M[i]/LE,u=g.U[f],b=K.get(u),l=b?b.d:x;if(u!==g.U[t])continue;
     if(Math.min(Math.abs(g.la[f]-a),Math.abs(g.la[t]-a))>l+m||Math.min(Math.abs(g.lo[f]-o),Math.abs(g.lo[t]-o))*c>l+m)continue;
     const P=PU(g,i);let s=0,d=l,h=-1,y=0;
     for(let k=1;k<P.length;k++){
