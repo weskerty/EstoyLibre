@@ -86,7 +86,9 @@ Falta una calle? Se agrega en [OpenStreetMap](https://www.openstreetmap.org/fixt
 
 Libre: evento Nostr `30078` (se reemplaza), firmado por el chofer, vence a los 10 minutos y se renueva cada 4.
 
-Servidores, en `Ajustes.js`: `nostr` para choferes libres y pedidos, todos a la vez (dos copias de la app se ven si comparten al menos uno); `vivo` para la ubicacion en viaje, que es casi todo el trafico: uno de cada cinco avisos va igual por todos, y si `vivo` no anda van todos; `chat` para los mensajes, que se guardan 30 dias. `mc.cheagana.com` es de cheagana.com: con mucho uso, pone el tuyo (acepta los tipos 21059 y 30078).
+Servidores, en `Ajustes.js`: `nostr` para choferes libres y pedidos, todos a la vez (dos copias de la app se ven si comparten al menos uno); `vivo` para la ubicacion en viaje, que es casi todo el trafico: cada `segundos.todos` un aviso va igual por todos, y si `vivo` no anda van todos; `chat` para los mensajes, que se guardan 30 dias. `mc.cheagana.com` es de cheagana.com: con mucho uso, pone el tuyo (acepta los tipos 21059 y 30078).
+
+Cada cuanto manda la ubicacion el chofer, tambien en `Ajustes.js`: `segundos:{marcha:15,parado:30,todos:45}`. Entre aviso y aviso el coche se desliza en el mapa del cliente.
 
 - Etiquetas: `d` y `t` = `estoylibre:2`, `g` = geohash de 6 letras a 1 (la mas fina, ~1 km), `expiration`.
 - Contenido: `{"m":"l","s":"moto","z":0,"v":{sello}}`. `m` `l` libre, `x` dejo de estar. `s` `moto` o `coche`. `z` 1 = ubicacion aproximada. `v` falta si no esta verificado.
@@ -102,7 +104,7 @@ Pedido: nunca es publico. Mensajes cifrados de uno a uno (sobre `21059`, no se g
 | `k` `n` `o` | chofer | le esta sonando / no quiere / ocupado |
 | `y` | chofer | acepta: `v` vehiculo, `c` chapa, `x` detalle, `n` nombre, `pr` precio que calculo |
 | `v` | cliente | confirma con los puntos exactos de salida `a`,`o` y destino `ta`,`to` |
-| `g` | chofer | posicion en vivo `a`,`o`, cada 4 a 12 segundos |
+| `g` | chofer | posicion en vivo `a`,`o`, cada `segundos.marcha` o `segundos.parado` |
 | `l` / `r` | chofer / cliente | llegue / recibido |
 | `p` | chofer, cliente | codigo `n` / `ok` 1 o 0 |
 | `f` `c` | los dos | termino / cancelo (se guardan 6 horas). `w` 1 = lo lleva otro, `d` 1 = no coincide el precio o la distancia |

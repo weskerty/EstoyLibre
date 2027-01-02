@@ -11,5 +11,6 @@ export const AJ={
   nostr:['mc.cheagana.com','offchain.pub','relay.primal.net','no.str.cr'],
   vivo:'mc.cheagana.com',
   chat:['relay.damus.io','relay.primal.net','no.str.cr','offchain.pub','relay.ditto.pub'],
+  segundos:{marcha:15,parado:30,todos:45},
   correo:'info@cheagana.com'
 };

@@ -12,7 +12,7 @@ const CU=n=>Buffer.from(n.padEnd(8,'.')).toString('hex').slice(0,16);
 const PE=async(red,caja,v,nom)=>{const q=v||'?'+ ++n,{MT1}=await import('../Motor.js'+q),K=caja||new Map(),K0=0;let z={q,K,s:[],a:[],l:[]};z.o={red,caja:{get:k=>K.has(k)?JSON.parse(K.get(k)):null,set:(k,v)=>v==null?K.delete(k):K.set(k,JSON.stringify(v))},suena:x=>z.s.push(x),avisa:x=>z.a.push(x),llamada:(p,d)=>z.l.push([p,d]),ruta:async(a,b)=>(z.r=(z.r||0)+1,RUTA(a,b))};if(nom){const{AM_G,AM_Y}=await import('../../P2P/1/p2p.js'+q);AM_G(nom);const y=await AM_Y();K.set('el_z',JSON.stringify({p:y.d,z:SE(y.d,CU(nom),2e6)}));}z=Object.assign(z,{M:MT1(z.o)});await z.M.ini();return z;};
 const CH=async(r,nom,km,s='moto',o,lib)=>{const z=await PE(r,0,0,lib?'':nom);z.M.gu(LA+km/111,LO,1);await z.M.pone({m:'l',s,x:'con aire',v:'Vehiculo '+nom,c:'ABC'+nom,n:nom,...o});return z;};
 const CL=async(r,nom,o,lib)=>{const z=await PE(r,0,0,lib?'':nom);await z.M.pone({m:'b',s:'moto',x:'porton verde',a:LA,o:LO,ta:LA-.05,to:LO,k:7.8,l:0,n:nom,...o});return z;};
-SOLO[AJ.vivo]=[20000,20001,21059,30078];
+AJ.segundos={marcha:4,parado:12,todos:20};SOLO[AJ.vivo]=[20000,20001,21059,30078];
 const E={
   async servidores(){
     const r='sv',a=await CH(r,'A',3),x=await CL(r,'Ana');await HASTA(()=>a.M.LL);a.M.si();await HASTA(()=>x.M.VJ?.et===1&&a.M.VJ?.et===1&&x.M.VJ.lt&&!a.M.VJ.q);await ES(1500);

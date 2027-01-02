@@ -79,7 +79,7 @@ export function MT1(o){
     P.p(v,AJ.nostr,m?null:r=>{if(M.my===y){y.r=r;UP();}});GU();
   };
   const LA=b=>{const y=M.my;b.va=Math.min(y.va,VN1(b,y.g));b.pr=PX1(y.g,y.s,y.k,y.h,b.va);b.nc=y.nc;SE(b.p,'q',y.i,{s:y.s,x:y.x,km:y.k,l:y.l,d:b.va,hr:y.h,tv:TV(),g:y.g,h:GE1(y.ta,y.to,6),n:Y.n,v:ZS()});b.u=Date.now();};
-  const LV=()=>{const w=M.VJ,y=M.my;if(y.a==null)return;LT=Date.now();LP=[y.a,y.o];const e=LT-LG>2e4||!P.o(AJ.vivo);if(e)LG=LT;SE(w.p,'g',w.i,{a:+y.a.toFixed(5),o:+y.o.toFixed(5),z:M.gx?0:1},0,e?AJ.nostr.filter(P.o):[AJ.vivo]);};
+  const LV=()=>{const w=M.VJ,y=M.my;if(y.a==null)return;LT=Date.now();LP=[y.a,y.o];const e=LT-LG>AJ.segundos.todos*1e3||!P.o(AJ.vivo);if(e)LG=LT;SE(w.p,'g',w.i,{a:+y.a.toFixed(5),o:+y.o.toFixed(5),z:M.gx?0:1},0,e?AJ.nostr.filter(P.o):[AJ.vivo]);};
   const PD=(k,d,m)=>{M.VJ.q={k,d:d||{},n:0,m,u:0};PR(Date.now());};
   const PR=t=>{
     const w=M.VJ,q=w.q;if(!q||t-q.u<3500)return;
@@ -122,7 +122,7 @@ export function MT1(o){
     if(w){
       PR(t);if(M.VJ!==w)return;
       if(y.m==='l'&&w.et===1&&M.gx&&ga<60&&w.d<.03){M.llegue();AV1(1,'📍 Llegaste, le avisamos a '+w.n);}
-      if(y.m==='l'&&w.et&&w.et<4&&t-LT>(KT(y.a,y.o,...LP)>.01?4e3:12e3))LV();
+      if(y.m==='l'&&w.et&&w.et<4&&t-LT>AJ.segundos[KT(y.a,y.o,...LP)>.01?'marcha':'parado']*1e3)LV();
       if(!(t/1e3%5|0))UP();return;
     }
     if(t>y.f)return M.quita();
