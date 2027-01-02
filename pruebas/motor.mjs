@@ -51,8 +51,8 @@ const E={
     const r='ve',a=await CH(r,'Vera',6),b=await CH(r,'Suelto',1,'moto',{},1),x=await CL(r,'Eva');
     SI('llama al verificado aunque haya otro mas cerca',await HASTA(()=>a.M.LL)&&!b.M.LL&&x.M.BS.size===1&&!x.M.pg);a.M.no();
     SI('sin verificados cerca pregunta',await HASTA(()=>x.M.pg==='s'&&x.M.ns===1)&&!b.M.LL);x.M.resp('s',1);SI('si quiere, llama al sin verificar',await HASTA(()=>b.M.LL)&&!x.M.pg);
-    b.M.si();SI('y se ve sin sello',await HASTA(()=>x.M.VJ?.n==='Suelto'&&x.M.VJ.cu===''));x.M.quita();a.M.quita();
-    const c=await CH(r,'Lejano',14),y=await CL(r,'Ivo',{},1);SI('verificado lejos: lo llama y pregunta igual',await HASTA(()=>c.M.LL&&y.M.pg==='s'));SI('el chofer ve que el cliente no esta verificado',c.M.LL.cu===''&&c.s.includes(50));y.M.resp('s',0);await ES(1500);SI('si no quiere, no lo llama ni insiste',!b.M.LL&&!y.M.pg);y.M.quita();
+    b.M.si();SI('y se ve sin sello',await HASTA(()=>x.M.VJ?.n==='Suelto'&&x.M.VJ.cu===''));x.M.cancela();a.M.quita();await HASTA(()=>!b.M.VJ);
+    const c=await CH(r,'Lejano',14),y=await CL(r,'Ivo',{},1);SI('verificado lejos: lo llama y pregunta igual',await HASTA(()=>c.M.LL&&y.M.pg==='s',9000));SI('el chofer ve que el cliente no esta verificado',c.M.LL.cu===''&&c.s.includes(50));y.M.resp('s',0);await ES(1500);SI('si no quiere, no lo llama ni insiste',!b.M.LL&&!y.M.pg);y.M.quita();
     const z=await PE(r);z.K.set('el_z',JSON.stringify({p:'0'.repeat(64),z:SE('0'.repeat(64),CU('Ana'))}));const w=await PE(r,z.K,z.q);SI('sello de otra llave no vale',!!w.M.sello()===true&&(await w.M.pone({m:'l',s:'moto',x:'',v:'v',c:'',n:'Trucho'}),!w.M.sello()));
   },
   async bloqueo(){
