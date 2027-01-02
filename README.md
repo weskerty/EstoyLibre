@@ -2,7 +2,7 @@
 
 Pedi moto o coche - Alternativa a Taxi/Bolt/Uber. Gratis, sin comision y sin servidor que maneje los viajes.
 
-Usar: https://git.cheagana.com/EstoyLibre/
+Usar: https://estoy.cheagana.com/
 
 *Free ride hailing on the web. No fees, no dispatch server: drivers and riders find each other over public Nostr relays, and trips are measured on the phone with OpenStreetMap roads for all of Latin America. Accounts are optional and only add a verified badge. Anyone can host a copy and it joins the same network. MIT.*
 
@@ -41,15 +41,15 @@ Sin compilar y sin dependencias que instalar: HTML, CSS y modulos de JavaScript.
 | `Geo.js` | zonas del mapa (geohash) y distancias |
 | `Ui.js` | botones y ventanas |
 
-La conexion, el cifrado y el chat son de [P2P](https://github.com/weskerty/P2P), que se carga de `../P2P/1/p2p.js`.
+La conexion, el cifrado y el chat son de [P2P](https://github.com/weskerty/P2P), incluida en `lib/p2p/`.
 
-Probar: clonar este repo y P2P uno al lado del otro, `python3 -m http.server` en la carpeta que los contiene y abrir `/EstoyLibre/?red=prueba` (`red` = lista aparte, para no aparecer en la real). `node pruebas/motor.mjs` corre las pruebas; con un nombre (`viaje`, `siguiente`, `recarga`, `mudo`, `verificar`, `bloqueo`, `baneado`, `precio`, `trampa`, `malo`) corre una sola.
+Probar: `python3 -m http.server` en la carpeta y abrir `/?red=prueba` (`red` = lista aparte, para no aparecer en la real). `node pruebas/motor.mjs` corre las pruebas (pide [P2P](https://github.com/weskerty/P2P) clonado al lado); con un nombre (`viaje`, `siguiente`, `recarga`, `mudo`, `verificar`, `bloqueo`, `baneado`, `precio`, `trampa`, `malo`) corre una sola.
 
-Copia propia: bifurcar este repo y P2P, o cambiar en `index.html` la direccion de `p2p` por `https://git.cheagana.com/P2P/1/p2p.js`. Mientras `ET` de `Motor.js` sea igual, todas las copias comparten choferes y clientes.
+Copia propia: bifurcar este repo y prender Pages (Source: GitHub Actions). Anda en la raiz de un dominio o en una carpeta. En `Ajustes.js`, `espejo` = otra direccion con la MISMA copia, o `''`. Mientras `ET` de `Motor.js` sea igual, todas las copias comparten choferes y clientes.
 
 ## Cuentas
 
-En `git.cheagana.com` hay que entrar con una cuenta para pedir o publicarse. Las copias no lo necesitan (`hosts` de `Ajustes.js`): funcionan igual y su gente aparece "sin verificar".
+En `estoy.cheagana.com` hay que entrar con una cuenta para pedir o publicarse. Las copias no lo necesitan (`hosts` de `Ajustes.js`): funcionan igual y su gente aparece "sin verificar".
 
 - La cuenta confirma el numero de telefono una vez. El servidor firma un sello con un codigo de cuenta al azar y la llave del telefono, y vale 30 dias. Ni el sello ni la red llevan el numero.
 - Cada telefono comprueba el sello del otro con la llave publica `sello`, sin preguntarle al servidor. Si el servidor cae, los que ya entraron siguen funcionando.
@@ -70,9 +70,15 @@ Ningun lado confia en el otro:
 - El chofer acepta con su precio. Si no es igual al que calculo el cliente, el cliente lo descarta y sigue buscando.
 - Al confirmar, el chofer recibe los puntos exactos, controla que esten en las zonas del pedido y mide el viaje por su cuenta. Si el cliente achico la distancia, se cancela antes de salir.
 
+## Donde vive
+
+`estoy.cheagana.com` (Cloudflare Pages) tiene la app y los mapas. GitHub Pages lleva un espejo de la app sola, por si el otro cae.
+
+La app entera queda guardada en el telefono. `sw.js` pide cada archivo al sitio; con error o a los 3 segundos usa la copia del telefono, y lo que falte lo saca del espejo.
+
 ## Mapa de calles
 
-`.github/workflows/mapas.yml` corre el 3 de cada mes: baja de [Geofabrik](https://download.geofabrik.de) las regiones de `PAISES`, deja solo las calles para autos, las corta en cuadros de medio grado agrupados en paquetes y los publica en la rama `mapas`, con el SHA-256 de cada uno en `lista.json`. Otra region = cambiar `PAISES` y correrlo a mano desde Actions.
+`.github/workflows/mapas.yml` corre el 3 de cada mes: baja de [Geofabrik](https://download.geofabrik.de) las regiones de `PAISES`, deja solo las calles para autos, las corta en cuadros de medio grado agrupados en paquetes y los deja en un solo `mapas.tar` en el Release `mapas`, que se reemplaza, con el SHA-256 de cada uno en `lista.json`. La app los busca en las direcciones de `mapas` de `Ajustes.js`, en orden: la carpeta `mapas/` del sitio y estoy.cheagana.com, asi que una copia anda sin publicar los suyos; para usarlos, descomprimirlos ahi. Otra region = cambiar `PAISES` y correrlo a mano desde Actions.
 
 El telefono guarda los paquetes en su disco (OPFS): los que quedan a menos de 200 km de donde esta (50 km con el ahorro de datos prendido), de 3 a 27 MB segun el lugar, nombres incluidos; un viaje mas lejos baja los que le faltan. Toda Latinoamerica son 301 MB. Comprueba cada uno y el mes siguiente baja los que cambiaron. Para medir abre solo los cuadros del viaje. Comparado con OSRM en 60 viajes por Asuncion: diferencia tipica 0,7 %, 9 de cada 10 menos de 9 %; entre ciudades, menos de 0,3 %.
 

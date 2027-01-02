@@ -7,7 +7,6 @@ env:
   PAISES: south-america central-america north-america/mexico
 permissions:
   contents: write
-  actions: write
 concurrency:
   group: mapas
 jobs:
@@ -37,14 +36,12 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          U="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY"
-          git config --global user.name 'github-actions[bot]'
-          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          cd /tmp/o
-          echo '© OpenStreetMap contributors, ODbL 1.0 - https://www.openstreetmap.org/copyright' > LICENSE.txt
-          git init -qb mapas && git add -A && git commit -qm "Mapas $(date +%F)" && git push -qf "$U" mapas
-          cd "$GITHUB_WORKSPACE"
+          echo '© OpenStreetMap contributors, ODbL 1.0 - https://www.openstreetmap.org/copyright' > /tmp/o/LICENSE.txt
+          tar cf /tmp/mapas.tar -C /tmp/o .
+          gh release view mapas > /dev/null 2>&1 || gh release create mapas --latest=false -t Mapas -n 'Calles y nombres para Estoy Libre. © OpenStreetMap contributors, ODbL 1.0. Se reemplaza el 3 de cada mes.'
+          gh release upload mapas /tmp/mapas.tar --clobber
           date +%F > mapas/fecha.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add mapas/fecha.txt
           git diff --cached --quiet || { git commit -qm "Mapas al $(date +%F)"; git pull -q --rebase; git push -q; }
-          gh workflow run web.yml --ref main

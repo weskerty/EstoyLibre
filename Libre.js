@@ -285,5 +285,5 @@ $('GP').onclick=()=>{MT=0;MP.z='';if(M.gp&&!M.VJ)VC(M.gp,16);UB(1);D1();};$('TC'
 D.addEventListener('visibilitychange',()=>{if(D.hidden||CX)return;M.vuelve();D1();RG?.getNotifications?.({tag:'el'}).then(l=>l.forEach(n=>n.close())).catch(()=>{});});
 addEventListener('pagehide',()=>M.sale());addEventListener('pageshow',e=>{if(e.persisted)location.reload();});
 navigator.permissions?.query({name:'geolocation'}).then(p=>{if(p.state==='granted')UB();}).catch(()=>{});
-if(navigator.serviceWorker&&!/^(localhost|127\.)/.test(location.hostname))navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>{RG=r;}).catch(()=>{});
+if(navigator.serviceWorker&&!/^(localhost|127\.)/.test(location.hostname))navigator.serviceWorker.register('sw.js'+(AJ.espejo?'?e='+encodeURIComponent(AJ.espejo):'')).then(()=>navigator.serviceWorker.ready).then(r=>{RG=r;}).catch(()=>{});
 setInterval(()=>{if(!D.hidden||M.my)D1();},1000);setInterval(()=>{if(!CX&&(!D.hidden||M.my))TR2(CJ).then(()=>{D1();M.revisa();});},18e5);D1();INI().catch(()=>SY('Error de conexion'));
