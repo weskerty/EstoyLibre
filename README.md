@@ -74,7 +74,7 @@ Ningun lado confia en el otro:
 
 `.github/workflows/mapas.yml` corre el 3 de cada mes: baja de [Geofabrik](https://download.geofabrik.de) las regiones de `PAISES`, deja solo las calles para autos, las corta en cuadros de medio grado agrupados en paquetes y los publica en la rama `mapas`, con el SHA-256 de cada uno en `lista.json`. Otra region = cambiar `PAISES` y correrlo a mano desde Actions.
 
-El telefono guarda los paquetes en su disco (OPFS): los que quedan a menos de 200 km de donde esta (50 km con el ahorro de datos prendido), de 2 a 20 MB segun el lugar; un viaje mas lejos baja los que le faltan. Toda Latinoamerica son 222 MB. Comprueba cada uno y el mes siguiente baja los que cambiaron. Para medir abre solo los cuadros del viaje. Comparado con OSRM en 60 viajes por Asuncion: diferencia tipica 0,7 %, 9 de cada 10 menos de 9 %; entre ciudades, menos de 0,3 %.
+El telefono guarda los paquetes en su disco (OPFS): los que quedan a menos de 200 km de donde esta (50 km con el ahorro de datos prendido), de 3 a 27 MB segun el lugar, nombres incluidos; un viaje mas lejos baja los que le faltan. Toda Latinoamerica son 301 MB. Comprueba cada uno y el mes siguiente baja los que cambiaron. Para medir abre solo los cuadros del viaje. Comparado con OSRM en 60 viajes por Asuncion: diferencia tipica 0,7 %, 9 de cada 10 menos de 9 %; entre ciudades, menos de 0,3 %.
 
 Sin OPFS, fuera del mapa o a mas de 400 km se usan los servidores libres de rutas de OpenStreetMap; si tampoco responden, la linea recta por 1,35, y se avisa.
 
