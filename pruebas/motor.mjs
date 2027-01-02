@@ -3,7 +3,7 @@ import{readFileSync}from'node:fs';
 import{EV,ES,SI,HASTA,FIN}from'../../P2P/pruebas/rele.mjs';
 registerHooks({resolve:(s,c,n)=>s==='p2p'?{url:new URL('../../P2P/1/p2p.js'+new URL(c.parentURL).search,import.meta.url).href,shortCircuit:true}:n(s,c)});
 Object.defineProperty(globalThis,'localStorage',{value:{getItem(){throw new Error('x');},setItem(){throw new Error('x');},removeItem(){throw new Error('x');}},configurable:true});
-let n=0;const LA=-25.3,LO=-57.6,{PX1,PF1,PG1,NH1,CK1,TB1,TV,PS1}=await import('../Tarifa.js'),{AJ}=await import('../Ajustes.js'),{BN1}=await import('../Sello.js'),{SL_N:N}=await import('../../P2P/1/p2p.js'),{GE1}=await import('../Geo.js'),KL=(a,b)=>{const r=Math.PI/180,s=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;return 12742*Math.asin(Math.sqrt(s));},RUTA=async(a,b)=>({k:Math.round(KL(a,b)*14)/10,l:0}),T0=Date.now(),RJ=new Set(process.argv.slice(2));
+let n=0;const LA=-25.3,LO=-57.6,{PX1,PF1,PG1,NH1,CK1,TB1,TV,PS1}=await import('../Tarifa.js'),{AJ}=await import('../Ajustes.js'),{BN1,SE1}=await import('../Sello.js'),{SL_N:N}=await import('../../P2P/1/p2p.js'),{GE1}=await import('../Geo.js'),KL=(a,b)=>{const r=Math.PI/180,s=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;return 12742*Math.asin(Math.sqrt(s));},RUTA=async(a,b)=>({k:Math.round(KL(a,b)*14)/10,l:0}),T0=Date.now(),RJ=new Set(process.argv.slice(2));
 const U8=h=>Uint8Array.from({length:32},()=>h),SK=U8(7),LK=U8(9),AH=()=>Date.now()/1e3|0,LE=f=>JSON.parse(readFileSync(new URL(f,import.meta.url)));
 AJ.sello=N.getPublicKey(SK);PS1(LE('../paises.json'));SI('tabla de precios firmada',TB1(LE('../precios.json').t)===1&&PG1(GE1(LA,LO,6))==='PY');
 const DIA=(h=>h>=2&&h<7)(new Date().getUTCHours())?1.5:1,PC=(s,k)=>Math.ceil(PX1('6ex0bb',s,k,1798920000)*DIA/500)*500;
@@ -65,9 +65,10 @@ const E={
     await x.M.manda(a.M.me,'hola');await ES(300);SI('un bloqueado no puede escribir',!a.M.CH.size);x.M.quita();x.M.libera(x.M.QB[0]);SI('desbloquear',!x.M.li()[0].bl);
   },
   async baneado(){
-    const r='bn',a=await CH(r,'Banned',1),b=await CH(r,'Bueno',3),x=await PE(r);x.M.gu(LA,LO,1);await HASTA(()=>x.M.li().length===2);const k=AJ.llave;AJ.llave=N.getPublicKey(LK);
-    SI('lista de expulsados firmada',BN1(N.finalizeEvent({kind:21779,created_at:AH(),tags:[],content:JSON.stringify([CU('Banned')])},LK))===1&&BN1(N.finalizeEvent({kind:21779,created_at:AH()+5,tags:[],content:'[]'},SK))===0);AJ.llave=k;
+    const r='bn',a=await CH(r,'Banned',1),b=await CH(r,'Bueno',3),x=await PE(r);x.M.gu(LA,LO,1);await HASTA(()=>x.M.li().length===2);const k=AJ.llave,LF=(t,b,r,K=LK)=>BN1(N.finalizeEvent({kind:21779,created_at:AH()+t,tags:[],content:JSON.stringify({b,r})},K));AJ.llave=N.getPublicKey(LK);
+    SI('lista de expulsados firmada',LF(0,[CU('Banned')],{})===1&&LF(5,[],{},SK)===0);
     SI('el expulsado desaparece',x.M.li().length===1&&x.M.li()[0].p===b.M.me);a.M.quita();const y=await CL(r,'Banned');await HASTA(()=>y.M.BS.size);await ES(600);SI('y sus pedidos no le suenan a nadie',!b.M.LL);y.M.quita();
+    const z={c:CU('Bueno'),t:AH(),x:AH()+999},f={kind:21777,created_at:z.t,tags:[['p',b.M.me],['c',z.c],['expiration',String(z.x)]],content:''};z.s=N.finalizeEvent(f,SK).sig;const g=SE1(z,b.M.me)===z.c;LF(6,[CU('Banned')],{[z.c]:z.t});SI('cuenta cerrada: el sello viejo no vale',g&&SE1(z,b.M.me)==='');LF(7,[CU('Banned')],{[z.c]:z.t-1});SI('y el nuevo si',SE1(z,b.M.me)===z.c);AJ.llave=k;
   },
   async precio(){
     const r='p',a=await CH(r,'P1',1),x=await CL(r,'Gil',{pr:1000});SI('si sube el precio pregunta antes de llamar',await HASTA(()=>x.M.pg==='p'&&x.M.my.pn===PC('moto',7.8))&&!a.M.LL);x.M.resp('p');SI('acepta y llama',await HASTA(()=>a.M.LL?.pr===PC('moto',7.8)));

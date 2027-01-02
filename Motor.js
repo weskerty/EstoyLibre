@@ -30,8 +30,14 @@ export function MT1(o){
   M.sello=()=>Y?ZS()?.c||'':ZE?.z?.x>NW()?ZE.z.c:'';
   M.verifica=async v=>{
     if(!await ID())return{e:0};const r=await SP1(Y,v);
-    if(r.z){ZE={p:Y.d,z:r.z};C.set('el_z',ZE);if(M.my?.m==='l'&&!M.VJ)PU();}else if(r.e===403||r.e===404&&!ZS()){ZE=null;C.set('el_z',null);}
+    if(r.z){ZE={p:Y.d,z:r.z};C.set('el_z',ZE);if(M.my?.m==='l'&&!M.VJ)PU();}else if(r.e===410||r.e===403||r.e===404&&!ZS()){if(ZE)o.fuera?.(r.m);OZ();}
     UP();return r;
+  };
+  const OZ=()=>{ZE=null;C.set('el_z',null);if(M.my&&!M.VJ)M.quita();};
+  M.cierra=async()=>{
+    if(M.VJ)return 0;
+    if(Y)await SP1(Y,'','salir');
+    OZ();M.CO={};for(const k of['el_c','el_l','el_u'])C.set(k,null);UP();return 1;
   };
 
   const IV=v=>{
@@ -241,7 +247,7 @@ export function MT1(o){
       if(M.my.m==='l'&&M.my.a!=null&&!M.gp){M.gp=[M.my.a,M.my.o];M.gx=M.my.z?0:1;}
       if(M.VJ)LQ.set(M.VJ.p,M.VJ);if(M.my.m==='l'&&M.VJ?.et&&!M.VJ.ok)VE(M.VJ);AR();
     }else C.set('el_s',null);
-    if(ZE&&ZE.z.x-NW()<1296e3)M.verifica();UP();
+    if(ZE)M.verifica();UP();
   };
   M.fin=()=>{M.my=M.LL=M.VJ=null;PU_FIN(ti);K?.fin();P?.fin();};
   return M;
