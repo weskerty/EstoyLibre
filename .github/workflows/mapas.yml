@@ -26,7 +26,7 @@ jobs:
           mkdir /tmp/p
           for p in $PAISES; do
             f=$(echo "$p" | tr / -)
-            curl -fsSL --retry 5 -o /tmp/r.pbf "https://download.geofabrik.de/$p-latest.osm.pbf"
+            curl -fsSL --retry 10 --retry-delay 60 --retry-all-errors -o /tmp/r.pbf "https://download.geofabrik.de/$p-latest.osm.pbf"
             osmium tags-filter --no-progress -o "/tmp/p/$f.osm.pbf" /tmp/r.pbf w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link,secondary,secondary_link,tertiary,tertiary_link,unclassified,residential,living_street,service nw/name
             rm /tmp/r.pbf
           done
